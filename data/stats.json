@@ -1,64 +1,64 @@
 {
-  "generated": "2026-12-03T05:07:34.405Z",
+  "generated": "2026-12-04T05:59:48.639Z",
   "totals": {
-    "stars": 1632,
-    "downloads": 1740193,
-    "releases": 316
+    "stars": 1654,
+    "downloads": 1777192,
+    "releases": 319
   },
   "repos": {
     "ps5upload": {
-      "stars": 1621,
-      "forks": 103,
-      "downloads": 1737848,
-      "releases": 267,
-      "latest": "v13.0.21"
+      "stars": 1643,
+      "forks": 105,
+      "downloads": 1774806,
+      "releases": 269,
+      "latest": "v13.1.0"
     },
     "ns2bench": {
       "stars": 7,
       "forks": 0,
-      "downloads": 1316,
+      "downloads": 1338,
       "releases": 34,
       "latest": "v0.0.35"
     },
     "ps5term": {
       "stars": 3,
       "forks": 1,
-      "downloads": 997,
+      "downloads": 1014,
       "releases": 6,
       "latest": "00.001.005"
     },
     "ava1": {
       "stars": 1,
       "forks": 0,
-      "downloads": 32,
-      "releases": 9,
-      "latest": "v1.0.13"
+      "downloads": 34,
+      "releases": 10,
+      "latest": "v1.0.14"
     }
   },
   "log": [
     {
       "repo": "ps5upload",
-      "tag": "v13.0.21",
-      "at": "2026-12-03T00:05:27Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.0.21"
+      "tag": "v13.1.0",
+      "at": "2026-12-04T01:29:11Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.0"
+    },
+    {
+      "repo": "ava1",
+      "tag": "v1.0.14",
+      "at": "2026-12-03T23:09:30Z",
+      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.14"
     },
     {
       "repo": "ps5upload",
-      "tag": "v13.0.20",
-      "at": "2026-12-02T19:39:43Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.0.20"
+      "tag": "v13.0.22",
+      "at": "2026-12-03T07:51:01Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.0.22"
     },
     {
       "repo": "ava1",
       "tag": "v1.0.13",
       "at": "2026-11-26T16:53:05Z",
       "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.13"
-    },
-    {
-      "repo": "ava1",
-      "tag": "v1.0.12",
-      "at": "2026-11-22T19:03:52Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.12"
     },
     {
       "repo": "ns2bench",
