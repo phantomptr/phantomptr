@@ -1,29 +1,29 @@
 {
-  "generated": "2026-12-07T17:06:55.796Z",
+  "generated": "2026-12-08T16:48:31.802Z",
   "totals": {
-    "stars": 1717,
-    "downloads": 1915723,
-    "releases": 334
+    "stars": 1729,
+    "downloads": 1953383,
+    "releases": 340
   },
   "repos": {
     "ps5upload": {
-      "stars": 1706,
+      "stars": 1718,
       "forks": 109,
-      "downloads": 1913233,
-      "releases": 282,
-      "latest": "v13.1.13"
+      "downloads": 1950818,
+      "releases": 287,
+      "latest": "v13.1.18"
     },
     "ns2bench": {
       "stars": 7,
       "forks": 0,
-      "downloads": 1382,
-      "releases": 35,
-      "latest": "v0.0.36"
+      "downloads": 1442,
+      "releases": 36,
+      "latest": "v0.0.37"
     },
     "ps5term": {
       "stars": 3,
       "forks": 1,
-      "downloads": 1070,
+      "downloads": 1085,
       "releases": 6,
       "latest": "00.001.005"
     },
@@ -38,15 +38,21 @@
   "log": [
     {
       "repo": "ps5upload",
-      "tag": "v13.1.13",
-      "at": "2026-12-07T12:35:11Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.13"
+      "tag": "v13.1.18",
+      "at": "2026-12-08T13:34:08Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.18"
+    },
+    {
+      "repo": "ns2bench",
+      "tag": "v0.0.37",
+      "at": "2026-12-08T12:11:53Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.37"
     },
     {
       "repo": "ps5upload",
-      "tag": "v13.1.12",
-      "at": "2026-12-07T06:37:25Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.12"
+      "tag": "v13.1.17",
+      "at": "2026-12-08T10:02:44Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.17"
     },
     {
       "repo": "ava1",
@@ -65,12 +71,6 @@
       "tag": "v1.0.14",
       "at": "2026-12-03T23:09:30Z",
       "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.14"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.35",
-      "at": "2026-11-22T08:10:09Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.35"
     }
   ]
 }
