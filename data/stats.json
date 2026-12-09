@@ -1,29 +1,29 @@
 {
-  "generated": "2026-12-08T16:48:31.802Z",
+  "generated": "2026-12-09T19:01:49.060Z",
   "totals": {
-    "stars": 1729,
-    "downloads": 1953383,
-    "releases": 340
+    "stars": 1744,
+    "downloads": 1989812,
+    "releases": 342
   },
   "repos": {
     "ps5upload": {
-      "stars": 1718,
-      "forks": 109,
-      "downloads": 1950818,
-      "releases": 287,
-      "latest": "v13.1.18"
+      "stars": 1733,
+      "forks": 110,
+      "downloads": 1986759,
+      "releases": 289,
+      "latest": "v13.1.20"
     },
     "ns2bench": {
       "stars": 7,
       "forks": 0,
-      "downloads": 1442,
+      "downloads": 1919,
       "releases": 36,
       "latest": "v0.0.37"
     },
     "ps5term": {
       "stars": 3,
       "forks": 1,
-      "downloads": 1085,
+      "downloads": 1096,
       "releases": 6,
       "latest": "00.001.005"
     },
@@ -38,21 +38,21 @@
   "log": [
     {
       "repo": "ps5upload",
-      "tag": "v13.1.18",
-      "at": "2026-12-08T13:34:08Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.18"
+      "tag": "v13.1.20",
+      "at": "2026-12-08T23:47:57Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.20"
+    },
+    {
+      "repo": "ps5upload",
+      "tag": "v13.1.19",
+      "at": "2026-12-08T18:37:10Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.19"
     },
     {
       "repo": "ns2bench",
       "tag": "v0.0.37",
       "at": "2026-12-08T12:11:53Z",
       "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.37"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v13.1.17",
-      "at": "2026-12-08T10:02:44Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.17"
     },
     {
       "repo": "ava1",
