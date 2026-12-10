@@ -155,7 +155,7 @@ function showRepo(repo, { stars: n, latest, downloads }) {
   const v = $(`${repo}-version`);
   if (v && latest) v.textContent = t("projects.latest", "Latest {tag}", { tag: latest });
   const d = $(`downloads-${repo}`);
-  if (d && downloads >= 1000) d.textContent = `↓ ${compact(downloads)}`;
+  if (d && downloads >= 100) d.textContent = `↓ ${compact(downloads)}`;
 }
 
 ready.then(async () => {

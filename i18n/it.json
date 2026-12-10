@@ -2,6 +2,7 @@
   "activity.push": "Ultimo push: {when}, su {repo}.",
   "alt.ns2bench": "NS2Bench che mostra il menu HOME della console con i Joy-Con a schermo, i pannelli Comandi e Video e i log",
   "alt.play": "Gioca: un gioco PS5 trasmesso in PS5Upload su un computer, con la sua barra dei comandi.",
+  "alt.ps4home": "Home: la PS4 connessa, con temperature, spazio libero e giochi installati di recente.",
   "alt.shell": "PS5Term su una PS5: una shell Linux che esegue uname, free, curl via HTTPS e df.",
   "ava1.text": "Un protocollo di trasferimento file veloce, cifrato e riprendibile, progettato per inviare file a una PS5 e pensato per due dispositivi qualsiasi: corsie parallele che si adattano a ciò che è più lento in quel momento, ripresa da dove si era fermato e ogni file verificato con BLAKE3. Una specifica scritta, vettori di test e implementazioni in Rust e C testate l'una contro l'altra. Porta ogni trasferimento di PS5Upload e PS4Upload.",
   "bio": "Ciao, sono un <strong>ingegnere software full stack</strong> e mi piace rilasciare cose che la gente usa davvero. Ultimamente sono nel pieno della mia era <strong>vibe coding</strong>: un nuovo viaggio in cui costruisco con l'IA in cicli rapidi di idea, prototipo, rompere, aggiustare, rilasciare, ripetere. Accetto sfide che vanno oltre quello che so, le trasformo in progetti e cerco di lasciare buon software e soluzioni vere.",

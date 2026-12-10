@@ -2,6 +2,7 @@
   "activity.push": "Utolsó push: {when}, ide: {repo}.",
   "alt.ns2bench": "NS2Bench a konzol HOME menüjével, képernyőn megjelenő Joy-Conokkal, a vezérlés és a videó paneljével és a naplóval.",
   "alt.play": "Játék: egy PS5-játék a számítógépen futó PS5Uploadba streamelve, a vezérlősávval.",
+  "alt.ps4home": "Kezdőlap: a csatlakoztatott PS4 a hőmérsékletekkel, a szabad hellyel és a nemrég telepített játékokkal.",
   "alt.shell": "PS5Term egy PS5-ön: egy Linux-shell, amely uname, free, HTTPS-es curl és df parancsokat futtat.",
   "ava1.text": "Gyors, titkosított, folytatható fájlátviteli protokoll, PS5-re való fájlküldéshez tervezve, de bármely két eszköz között működik: párhuzamos sávok, amelyek mindig az éppen leglassabb láncszemhez igazodnak, folytatás ott, ahol megszakadt, és minden fájl BLAKE3-mal ellenőrizve. Írott specifikáció, tesztvektorok, valamint egymás ellen tesztelt Rust és C implementációk. A PS5Upload és a PS4Upload minden átvitelét ez viszi.",
   "bio": "Szia, <strong>full stack szoftvermérnök</strong> vagyok, és szeretek olyan dolgokat kiadni, amiket az emberek tényleg használnak. Mostanában nyakig benne vagyok a <strong>vibe coding</strong> korszakomban: új utazás, ahol az MI-vel építek gyors ciklusokban: ötlet, prototípus, elromlik, megjavítom, kiadom, újra. Olyan kihívásokat vállalok, amik túlmutatnak azon, amit tudok, projekteket csinálok belőlük, és igyekszem jó szoftvert és valódi megoldásokat hagyni magam után.",
