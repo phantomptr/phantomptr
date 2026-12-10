@@ -105,10 +105,24 @@ const api = (path) =>
     r.ok ? r.json() : Promise.reject(new Error(String(r.status))),
   );
 /** 1066285 → "1.1M", in the visitor's language. */
-const compact = (n) => new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1 }).format(n);
+const compact = (n) => new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1, roundingMode: "floor" }).format(n); // floor: 1.99M is not 2M yet
 const stars = (n) => `★ ${compact(n)}`;
-const REPOS = { ps5upload: "PS5Upload", ns2bench: "NS2Bench", ps5term: "PS5Term", ava1: "AVA1" };
+const REPOS = { ps5upload: "PS5Upload", ps4upload: "PS4Upload", ns2bench: "NS2Bench", ps5term: "PS5Term", ava1: "AVA1" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** "Next stop: 2M downloads": how far along the way to the next round number. */
+function showMilestone(n) {
+  const el = $("milestone");
+  if (!el || !n) return;
+  const step = n < 1e6 ? 1e5 : 5e5;
+  const goal = (Math.floor(n / step) + 1) * step;
+  $("milestone-bar").value = n / goal;
+  $("milestone-text").textContent = t("milestone", "Next stop: {goal} downloads. {left} to go.", {
+    goal: compact(goal),
+    left: new Intl.NumberFormat(lang).format(goal - n),
+  });
+  el.hidden = false;
+}
 
 /** Counts a figure up to its value once, the first time it is on screen. */
 function countUp(el, value) {
@@ -154,6 +168,7 @@ ready.then(async () => {
       const el = $(`stat-${key}`);
       if (el && stats.totals[key]) countUp(el, stats.totals[key]);
     }
+    showMilestone(stats.totals.downloads);
     const list = $("log-list");
     if (list && stats.log.length) {
       for (const r of stats.log) {
@@ -265,12 +280,12 @@ ready.then(() => {
   ready.then(() => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "shell-fab";
+    btn.className = $("dock") ? "dock-shell" : "shell-fab";
     btn.textContent = ">_";
     btn.title = t("shell.open", "Open the terminal");
     btn.setAttribute("aria-label", btn.title);
     btn.addEventListener("click", open);
-    document.body.append(btn);
+    ($("dock") ?? document.body).append(btn); // the 404 page has no dock
   });
   addEventListener("keydown", (e) => {
     if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -291,6 +306,119 @@ if ($("crash-path")) {
   $("crash-path").textContent = path.slice(0, 60);
 }
 
+// The dock: marks the project that is on screen.
+if ($("dock") && "IntersectionObserver" in window) {
+  const links = [...$("dock").querySelectorAll("a")];
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const a = links.find((l) => l.hash === `#${e.target.id}`);
+        if (e.isIntersecting) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      }
+    },
+    { rootMargin: "-45% 0px -54% 0px" },
+  );
+  links.forEach((a) => io.observe($(a.hash.slice(1))));
+}
+
+/** A shower of pointers (and one coffee in eight). */
+function confetti() {
+  if (reduceMotion) return;
+  const box = document.createElement("div");
+  box.className = "confetti";
+  box.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 40; i++) {
+    const bit = document.createElement("span");
+    bit.textContent = i % 8 === 0 ? "☕" : ["*", "&", "->", "**", "0x"][i % 5];
+    bit.style.cssText = `left:${Math.random() * 100}%;--d:${Math.random() * 0.8}s;--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg;--c:${["#5eb0ff", "#8a7dff", "#ff6b68", "#5eead4"][i % 4]}`;
+    box.append(bit);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 4200);
+}
+
+// The phantom pointer: the ghost from the branding, watching the mouse from beside the avatar.
+// Catch it and it hides behind one of the cards below; catch it five times to win.
+{
+  const intro = document.querySelector(".intro");
+  if (intro && $("dock")) {
+    const TOTAL = 5;
+    const QUIPS = ["*ptr", "0xDEADBEEF", "SIGSEGV", "use-after-free", "free(ghost)"];
+    let caught = 0;
+    let spots = [];
+    let last = null;
+    const ghost = document.createElement("button");
+    ghost.type = "button";
+    ghost.className = "ghost";
+    ghost.innerHTML = `<svg viewBox="120 90 272 360" aria-hidden="true"><defs><linearGradient id="ghost-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eb0ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#ff6b68"/></linearGradient></defs><path d="M136 250C136 160 190 104 256 104s120 56 120 146v160q-20 30-40 0t-40 0-40 0-40 0-40 0-40 0Z" fill="url(#ghost-g)"/><g class="ghost-eyes" fill="none" stroke="#0b1120" stroke-width="15" stroke-linecap="round"><path d="M212 228v48m-21-36 42 24m-42 0 42-24M300 228v48m-21-36 42 24m-42 0 42-24"/></g></svg>`;
+    const eyes = ghost.querySelector(".ghost-eyes");
+    const say = document.createElement("div");
+    say.className = "toast";
+    say.setAttribute("role", "status");
+    let sayTimer;
+    const speak = (text) => {
+      say.textContent = text;
+      say.classList.add("on");
+      clearTimeout(sayTimer);
+      sayTimer = setTimeout(() => say.classList.remove("on"), 4500);
+    };
+    const home = () => {
+      ghost.classList.remove("hiding");
+      intro.append(ghost);
+    };
+    const hide = () => {
+      if (!spots.length) {
+        spots = [...document.querySelectorAll("article.card, #connect")].filter((c) => c !== last);
+        for (let i = spots.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [spots[i], spots[j]] = [spots[j], spots[i]];
+        }
+      }
+      last = spots.pop();
+      ghost.classList.add("hiding");
+      last.prepend(ghost);
+    };
+    ghost.addEventListener("click", (e) => {
+      const quip = QUIPS[caught % QUIPS.length];
+      caught++;
+      if (caught >= TOTAL) {
+        caught = 0;
+        spots = [];
+        home();
+        confetti();
+        speak(t("ghost.win", "You caught the phantom pointer. It was never null, just shy."));
+      } else {
+        hide();
+        speak(`${quip} · ${t("ghost.found", "Caught {n} of {total}. It ran off to hide behind a card.", { n: caught, total: TOTAL })}`);
+      }
+      if (e.detail === 0) ghost.focus(); // by keyboard: the focus follows it
+    });
+    let queued = false;
+    addEventListener("pointermove", (e) => {
+      if (queued || reduceMotion) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        const r = ghost.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 3);
+        const far = Math.hypot(dx, dy) || 1;
+        eyes.style.transform = `translate(${(dx / far) * 22}px, ${(dy / far) * 22}px)`;
+      });
+    }, { passive: true });
+    ready.then(() => {
+      ghost.title = t("ghost.label", "Catch the ghost");
+      ghost.setAttribute("aria-label", ghost.title);
+      home();
+      document.body.append(say);
+    });
+  }
+}
+
+// For whoever opens the console.
+console.log("%c*phantomptr%c  Segmentation fault (core dumped). Just kidding. Press / for the terminal.", "color:#8a7dff;font-weight:bold", "");
+
 // Konami code. You know the one.
 {
   const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
@@ -299,6 +427,7 @@ if ($("crash-path")) {
     document.body.classList.remove("party");
     void document.body.offsetWidth; // restart the animation
     document.body.classList.add("party");
+    confetti();
     const el = $("tagline");
     if (el) {
       el.dataset.locked = "1"; // stops the typing loop below
@@ -314,7 +443,7 @@ if ($("crash-path")) {
   addEventListener("phantomptr:party", party); // the terminal's "konami"
 }
 
-// Taglines that type themselves out, one at a time.
+// Taglines that type themselves out, one at a time: once around, then it rests on the first.
 const taglines = () => [
   t("tagline.0", "Works until it doesn't."),
   t("tagline.1", "Full stack. Full send."),
@@ -332,7 +461,7 @@ if (taglineEl && !reduceMotion) {
     await sleep(2800);
     const TAGLINES = taglines();
     const locked = () => taglineEl.dataset.locked === "1";
-    while (!locked()) {
+    for (let n = 0; n < TAGLINES.length && !locked(); n++) {
       const next = TAGLINES[(i = (i + 1) % TAGLINES.length)];
       while (taglineEl.textContent.length && !locked()) {
         taglineEl.textContent = taglineEl.textContent.slice(0, -1);
@@ -345,5 +474,6 @@ if (taglineEl && !reduceMotion) {
       }
       await sleep(3600);
     }
+    taglineEl.nextElementSibling.classList.add("done"); // the cursor stops blinking
   })();
 }

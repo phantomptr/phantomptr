@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PhantomPtr · PS5Upload, NS2Bench, PS5Term, AVA1</title>
+  <title>PhantomPtr · PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="PhantomPtr is a full stack software engineer who ships open-source tools and is vibe coding through a fast build-learn-ship cycle with AI." />
-  <link rel="canonical" href="https://phantomptr.com/" />
+  <link rel="canonical" id="canonical" href="https://phantomptr.com/" />
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://phantomptr.com/" />
   <meta property="og:site_name" content="PhantomPtr" />
-  <meta property="og:title" content="PhantomPtr · PS5Upload, NS2Bench, PS5Term, AVA1" />
+  <meta property="og:title" content="PhantomPtr · PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1" />
   <meta property="og:description" data-i18n-attr="content:meta.og" content="Full stack engineer, open-source builder, vibe coder. Works until it doesn't." />
   <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -22,6 +22,7 @@
   <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
   <meta name="color-scheme" content="light dark" />
   <link rel="alternate" type="application/atom+xml" title="PS5Upload releases" href="https://github.com/phantomptr/ps5upload/releases.atom" />
+  <link rel="alternate" type="application/atom+xml" title="PS4Upload releases" href="https://github.com/phantomptr/ps4upload/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="NS2Bench releases" href="https://github.com/phantomptr/ns2bench/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="PS5Term releases" href="https://github.com/phantomptr/ps5term/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="AVA1 releases" href="https://github.com/phantomptr/ava1/releases.atom" />
@@ -55,6 +56,8 @@
       var root = document.documentElement;
       root.lang = lang;
       root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      // Each language's address is its own page to a search engine (the hreflang list below).
+      if (/[?&]lang=/.test(location.search)) document.getElementById("canonical").href = "https://phantomptr.com/?lang=" + lang;
       if (lang !== "en") {
         root.classList.add("i18n-wait");
         setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
@@ -116,6 +119,16 @@
       },
       {
         "@type": "SoftwareApplication",
+        "name": "PS4Upload",
+        "url": "https://ps4upload.phantomptr.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS, Windows, Linux, Android, iOS",
+        "description": "Send games, apps and homebrew to a jailbroken PS4, and manage the console from your computer, phone or browser.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://phantomptr.com/#me" }
+      },
+      {
+        "@type": "SoftwareApplication",
         "name": "NS2Bench",
         "url": "https://ns2bench.phantomptr.com/",
         "applicationCategory": "DeveloperApplication",
@@ -160,10 +173,14 @@
         solutions.
       </p>
       <dl class="stats" id="stats">
-        <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">1M+</dd></div>
-        <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">1.2k</dd></div>
-        <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">200</dd></div>
+        <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">2M+</dd></div>
+        <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">1.7k</dd></div>
+        <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">350+</dd></div>
       </dl>
+      <div class="milestone" id="milestone" hidden>
+        <progress id="milestone-bar" max="1" value="0" aria-labelledby="milestone-text"></progress>
+        <p id="milestone-text"></p>
+      </div>
       <ul class="chips" data-i18n-attr="aria-label:chips.label" aria-label="Currently">
         <li data-i18n="chips.stack">🧑‍💻 Full stack</li>
         <li data-i18n="chips.vibe">🤖 Vibe coding with AI</li>
@@ -173,7 +190,7 @@
       </ul>
       <p class="now">
         <strong data-i18n="now.label">Now:</strong>
-        <span data-i18n="now.text">just launched NS2Bench, and shipping the next PS5Upload release.</span>
+        <span data-i18n="now.text">just launched PS4Upload, and shipping the next PS5Upload release.</span>
         <a href="#connect-title" class="muted" data-i18n="now.link">Hiring, or want to work together?</a>
       </p>
       <nav class="links" data-i18n-attr="aria-label:nav.label" aria-label="Elsewhere">
@@ -203,7 +220,7 @@
     <section aria-labelledby="projects-title">
       <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
 
-      <article class="card featured">
+      <article class="card featured" id="ps5upload">
         <div class="card-head">
           <img src="assets/ps5upload.png" alt="" width="56" height="56" />
           <div>
@@ -230,7 +247,27 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="ps4upload">
+        <div class="card-head">
+          <img src="assets/ps4upload.svg" alt="" width="56" height="56" />
+          <div>
+            <h3><a href="https://ps4upload.phantomptr.com/">PS4Upload</a></h3>
+            <p class="meta">
+              <span id="ps4upload-version" data-i18n="ps5upload.meta">Desktop · Mobile · Browser</span>
+              <span class="stars" id="stars-ps4upload"></span>
+            </p>
+          </div>
+        </div>
+        <p data-i18n="ps4upload.text">
+          The PS4 sibling of PS5Upload: send games, apps and homebrew to a jailbroken PS4, with uploads that pick up where they stopped, and manage its packages, games, files and saves from your computer or browser. An early version, tested on a PS4 Pro with firmware 9.00 so far. Free and open source.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://ps4upload.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
+          <a class="btn" href="https://github.com/phantomptr/ps4upload" data-i18n="projects.source">Source on GitHub</a>
+        </div>
+      </article>
+
+      <article class="card" id="ns2bench">
         <div class="card-head">
           <img src="assets/ns2bench.svg" alt="" width="56" height="56" />
           <div>
@@ -259,7 +296,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="ps5term">
         <div class="card-head">
           <img src="assets/ps5term.svg" alt="" width="56" height="56" />
           <div>
@@ -284,7 +321,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="ava1">
         <div class="card-head">
           <img src="assets/ava1.svg" alt="" width="56" height="56" />
           <div>
@@ -300,7 +337,7 @@
           PS5 and built for any two devices: parallel lanes that adapt to whatever is slowest,
           pick-up-where-it-stopped resume, and every file verified with BLAKE3. A written spec,
           test vectors, and matching Rust and C implementations. It carries every transfer in
-          PS5Upload.
+          PS5Upload and PS4Upload.
         </p>
         <button class="snippet" type="button" id="copy-ava1" data-copy="cargo add ava1" data-i18n-attr="title:copy" title="Copy">
           <code>cargo add ava1</code>
@@ -323,7 +360,7 @@
 
     <section aria-labelledby="connect-title">
       <h2 id="connect-title" data-i18n="connect.title">Work with me</h2>
-      <div class="card connect">
+      <div class="card connect" id="connect">
         <p class="lead" data-i18n="connect.lead">
           Hiring, or need something built? I'm a full stack engineer who ships fast with AI and
           takes ownership from idea to production. Open to:
@@ -352,6 +389,13 @@
       <span class="muted shell-hint" data-i18n="shell.hint">Press <kbd>/</kbd> for a terminal.</span>
     </footer>
   </main>
+  <nav class="dock" id="dock" data-i18n-attr="aria-label:projects.title" aria-label="Projects">
+    <a href="#ps5upload" title="PS5Upload" aria-label="PS5Upload"><img src="assets/ps5upload.png" alt="" width="40" height="40" /></a>
+    <a href="#ps4upload" title="PS4Upload" aria-label="PS4Upload"><img src="assets/ps4upload.svg" alt="" width="40" height="40" /></a>
+    <a href="#ns2bench" title="NS2Bench" aria-label="NS2Bench"><img src="assets/ns2bench.svg" alt="" width="40" height="40" /></a>
+    <a href="#ps5term" title="PS5Term" aria-label="PS5Term"><img src="assets/ps5term.svg" alt="" width="40" height="40" /></a>
+    <a href="#ava1" title="AVA1" aria-label="AVA1"><img src="assets/ava1.svg" alt="" width="40" height="40" /></a>
+  </nav>
   <script src="app.js" defer></script>
 </body>
 </html>

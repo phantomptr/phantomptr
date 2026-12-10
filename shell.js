@@ -3,6 +3,7 @@
 // prints from the page (about.txt, the project texts) is in the visitor's language.
 const PROJECTS = {
   ps5upload: { name: "PS5Upload", url: "https://ps5upload.phantomptr.com/", text: "ps5upload.text" },
+  ps4upload: { name: "PS4Upload", url: "https://ps4upload.phantomptr.com/", text: "ps4upload.text" },
   ns2bench: { name: "NS2Bench", url: "https://ns2bench.phantomptr.com/", text: "ns2bench.text" },
   ps5term: { name: "PS5Term", url: "https://ps5term.phantomptr.com/", text: "ps5term.text" },
   ava1: { name: "AVA1", url: "https://github.com/phantomptr/ava1", text: "ava1.text" },
@@ -52,12 +53,13 @@ const COMMANDS = {
     for (const [cmd, what] of [
       ["whoami", "who runs this place"],
       ["projects", "what I have built"],
-      ["open <project>", "ps5upload, ns2bench, ps5term, ava1"],
+      ["open <project>", "ps5upload, ps4upload, ns2bench, ps5term, ava1"],
       ["stats", "stars, downloads, releases"],
       ["ls, cat <file>", "look around"],
       ["contact", "hire me, or say hi"],
       ["coffee", "keep the tokens flowing"],
       ["lang <code>", "read the site in another language"],
+      ["fortune", "wisdom from the trenches"],
       ["neofetch", "because every terminal has one"],
       ["clear, exit", "tidy up, leave"],
     ]) print(`  ${cmd.padEnd(16)} ${what}`);
@@ -142,6 +144,22 @@ const COMMANDS = {
   konami() {
     dispatchEvent(new Event("phantomptr:party"));
     print("Cheat code accepted.", "hi");
+  },
+  fortune() {
+    const all = [
+      "There are 2 hard problems: naming things, cache invalidation, and off-by-one errors.",
+      "A phantom pointer is just an address with commitment issues.",
+      "It compiled on the first try. Be afraid.",
+      "The agent said it was done. The agent was not done.",
+      "Today's workaround is tomorrow's architecture.",
+      "null: the gift that keeps on not giving.",
+      "You will soon find a bug. It has already found you.",
+      "Weeks of coding can save you hours of planning.",
+    ];
+    print(all[Math.floor(Math.random() * all.length)]);
+  },
+  ghost() {
+    print("It is on the page, not in here. Close the terminal and look around.", "dim");
   },
   sudo(arg, all) {
     if (/hire/.test(all)) return COMMANDS.contact();
