@@ -1,36 +1,36 @@
 {
-  "generated": "2026-12-16T01:16:54.341Z",
+  "generated": "2026-12-16T16:01:24.617Z",
   "totals": {
-    "stars": 1830,
-    "downloads": 2184770,
+    "stars": 1836,
+    "downloads": 2197568,
     "releases": 385
   },
   "repos": {
     "ps5upload": {
-      "stars": 1785,
+      "stars": 1791,
       "forks": 117,
-      "downloads": 2176408,
+      "downloads": 2188925,
       "releases": 307,
       "latest": "v13.1.38"
     },
     "ps4upload": {
       "stars": 33,
       "forks": 4,
-      "downloads": 5121,
+      "downloads": 5395,
       "releases": 22,
       "latest": "v0.0.23"
     },
     "ns2bench": {
       "stars": 7,
       "forks": 0,
-      "downloads": 2028,
+      "downloads": 2031,
       "releases": 36,
       "latest": "v0.0.37"
     },
     "ps5term": {
       "stars": 3,
       "forks": 1,
-      "downloads": 1169,
+      "downloads": 1173,
       "releases": 6,
       "latest": "00.001.005"
     },
