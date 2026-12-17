@@ -1,36 +1,36 @@
 {
-  "generated": "2026-12-16T16:01:24.617Z",
+  "generated": "2026-12-17T11:43:28.056Z",
   "totals": {
-    "stars": 1836,
-    "downloads": 2197568,
-    "releases": 385
+    "stars": 1845,
+    "downloads": 2215346,
+    "releases": 388
   },
   "repos": {
     "ps5upload": {
-      "stars": 1791,
-      "forks": 117,
-      "downloads": 2188925,
-      "releases": 307,
-      "latest": "v13.1.38"
+      "stars": 1799,
+      "forks": 119,
+      "downloads": 2206052,
+      "releases": 308,
+      "latest": "v13.1.39"
     },
     "ps4upload": {
-      "stars": 33,
+      "stars": 34,
       "forks": 4,
-      "downloads": 5395,
-      "releases": 22,
-      "latest": "v0.0.23"
+      "downloads": 5969,
+      "releases": 23,
+      "latest": "v0.0.24"
     },
     "ns2bench": {
       "stars": 7,
       "forks": 0,
-      "downloads": 2031,
-      "releases": 36,
-      "latest": "v0.0.37"
+      "downloads": 2102,
+      "releases": 37,
+      "latest": "v0.0.38"
     },
     "ps5term": {
       "stars": 3,
       "forks": 1,
-      "downloads": 1173,
+      "downloads": 1179,
       "releases": 6,
       "latest": "00.001.005"
     },
@@ -43,6 +43,24 @@
     }
   },
   "log": [
+    {
+      "repo": "ps4upload",
+      "tag": "v0.0.24",
+      "at": "2026-12-17T04:25:47Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.24"
+    },
+    {
+      "repo": "ps5upload",
+      "tag": "v13.1.39",
+      "at": "2026-12-17T02:37:26Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.39"
+    },
+    {
+      "repo": "ns2bench",
+      "tag": "v0.0.38",
+      "at": "2026-12-16T21:10:40Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.38"
+    },
     {
       "repo": "ps4upload",
       "tag": "v0.0.23",
@@ -60,24 +78,6 @@
       "tag": "v1.0.18",
       "at": "2026-12-14T10:07:46Z",
       "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.18"
-    },
-    {
-      "repo": "ps4upload",
-      "tag": "v0.0.22",
-      "at": "2026-12-14T05:45:45Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.22"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v13.1.37",
-      "at": "2026-12-14T04:01:58Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.37"
-    },
-    {
-      "repo": "ava1",
-      "tag": "v1.0.17",
-      "at": "2026-12-09T22:33:44Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.17"
     }
   ]
 }
