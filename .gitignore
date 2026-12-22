@@ -1,0 +1,12 @@
+# Everything tracked here is served on the web, so local-only files stay out.
+.claude/
+.playwright-mcp/
+.DS_Store
+.env
+.env.*
+*.local
+*.local.*
+*.pem
+*.key
+*.log
+node_modules/
