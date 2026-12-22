@@ -1,0 +1,10 @@
+# Found a security problem in one of the projects? Please report it privately, on GitHub:
+Contact: https://github.com/phantomptr/ps5upload/security/advisories/new
+Contact: https://github.com/phantomptr/ps4upload/security/advisories/new
+Contact: https://github.com/phantomptr/ns2bench/security/advisories/new
+Contact: https://github.com/phantomptr/ps5term/security/advisories/new
+Contact: https://github.com/phantomptr/ava1/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://phantomptr.com/.well-known/security.txt
+Policy: https://github.com/phantomptr/ps5upload/blob/main/SECURITY.md

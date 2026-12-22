@@ -1,4 +1,5 @@
-# Every language has every string, every page carries its security policy, and the scripts parse.
+# Every language has every string, every page carries its security policy, every link leads
+# somewhere, the scripts parse, and the pages open in a browser without an error.
 name: check
 on:
   push:
@@ -10,11 +11,23 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node scripts/site-i18n.mjs
       - run: node scripts/site-csp.mjs
-      - run: for f in app.js shell.js pad.js quest.js daily.js scripts/stats.mjs scripts/guestbook.mjs scripts/site-csp.mjs; do node --check "$f"; done
+      - run: node scripts/site-links.mjs
+      - run: for f in app.js shell.js pad.js quest.js daily.js scripts/stats.mjs scripts/guestbook.mjs scripts/site-csp.mjs scripts/site-links.mjs scripts/site-smoke.mjs; do node --check "$f"; done
       - run: node -e "for (const f of ['stats', 'history', 'guestbook']) JSON.parse(require('fs').readFileSync('data/' + f + '.json', 'utf8'))"
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright@1.66.1 @axe-core/playwright@4.14.1
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: node scripts/site-smoke.mjs

@@ -1443,6 +1443,12 @@ article.card:hover {
   margin: 10px 0 0;
   padding-inline-start: 22px;
 }
+/* In the middle of a sentence, color alone does not say "link". */
+.note p a,
+.note li a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .note code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 14px;

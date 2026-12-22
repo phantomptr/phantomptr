@@ -1,12 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://phantomptr.com/feed.xml</id>
-  <title>PhantomPtr: everything shipped</title>
-  <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1</subtitle>
+  <title>PhantomPtr: releases and notes</title>
+  <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-22T11:43:47Z</updated>
+  <updated>2026-12-22T20:51:06Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42</id>
+    <title>NS2Bench v0.0.42</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42" />
+    <updated>2026-12-22T20:51:06Z</updated>
+    <category term="ns2bench" />
+    <summary>Change keys and buttons</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.21</id>
+    <title>AVA1 v1.0.21</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.21" />
+    <updated>2026-12-22T20:04:59Z</updated>
+    <category term="ava1" />
+    <summary>ava1servercfgt.onrpcfail: an application can decide which failed RPCs are worth a log line</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.36</id>
+    <title>PS4Upload v0.0.36</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.36" />
+    <updated>2026-12-22T13:33:47Z</updated>
+    <category term="ps4upload" />
+    <summary>Clear steps for GoldHEN and nexHEN (#188)</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55</id>
     <title>PS5Upload v13.1.55</title>
@@ -56,6 +80,30 @@
     <summary>Play in a background tab or app no longer restarts its picture every few seconds</summary>
   </entry>
   <entry>
+    <id>https://phantomptr.com/notes#2026-in-review</id>
+    <title>2026 in review</title>
+    <link href="https://phantomptr.com/notes#2026-in-review" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="note" />
+    <summary>One project in January, five in December. The short version, by date:</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/notes#why-ava1</id>
+    <title>Why AVA1 exists</title>
+    <link href="https://phantomptr.com/notes#why-ava1" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="note" />
+    <summary>Sending a game to a console sounds like a solved problem: open a connection, write bytes. Then the Wi-Fi drops at 80 GB, or the game turns out to be thousands of tiny files, or the drive is slower than the network.</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/notes#how-a-friend-joins</id>
+    <title>How a friend ends up on your PS5</title>
+    <link href="https://phantomptr.com/notes#how-a-friend-joins" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="note" />
+    <summary>You open a Play Room and send a link. Your friend opens it in a browser, picks up a controller, and is Player 2 on your console. This is what happens in between.</summary>
+  </entry>
+  <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35</id>
     <title>PS4Upload v0.0.35</title>
     <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35" />
@@ -94,6 +142,14 @@
     <updated>2026-12-21T00:53:06Z</updated>
     <category term="ps5upload" />
     <summary>Installs started on the PS5 itself now show in the app and the web UI (#1299)</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/notes#three-months-by-the-numbers</id>
+    <title>Three months, by the numbers</title>
+    <link href="https://phantomptr.com/notes#three-months-by-the-numbers" />
+    <updated>2026-12-21T00:00:00Z</updated>
+    <category term="note" />
+    <summary>A snapshot, for the record.</summary>
   </entry>
   <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.33</id>
@@ -222,29 +278,5 @@
     <updated>2026-12-18T12:25:48Z</updated>
     <category term="ps4upload" />
     <summary>Installing from an https link is faster</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.41</id>
-    <title>PS5Upload v13.1.41</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.41" />
-    <updated>2026-12-18T09:29:01Z</updated>
-    <category term="ps5upload" />
-    <summary>The OpenCode card works with OpenCode 2</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.25</id>
-    <title>PS4Upload v0.0.25</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.25" />
-    <updated>2026-12-17T22:24:11Z</updated>
-    <category term="ps4upload" />
-    <summary>Minion: find saves faster</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.40</id>
-    <title>PS5Upload v13.1.40</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.40" />
-    <updated>2026-12-17T20:17:45Z</updated>
-    <category term="ps5upload" />
-    <summary>A PS5 that loads its own payloads at start is left alone while it does (#1265)</summary>
   </entry>
 </feed>

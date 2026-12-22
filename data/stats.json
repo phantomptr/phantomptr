@@ -1,63 +1,63 @@
 {
-  "generated": "2026-12-22T12:44:46.701Z",
+  "generated": "2026-12-22T21:20:24.101Z",
   "totals": {
-    "stars": 1899,
-    "downloads": 1181750,
-    "releases": 418
+    "stars": 1904,
+    "downloads": 1188324,
+    "releases": 421
   },
   "repos": {
     "ps5upload": {
-      "stars": 1848,
-      "forks": 123,
-      "downloads": 1172708,
+      "stars": 1853,
+      "forks": 124,
+      "downloads": 1179082,
       "releases": 323,
       "latest": "v13.1.55"
     },
     "ps4upload": {
       "stars": 37,
       "forks": 4,
-      "downloads": 5584,
-      "releases": 34,
-      "latest": "v0.0.35"
+      "downloads": 5717,
+      "releases": 35,
+      "latest": "v0.0.36"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2188,
-      "releases": 39,
-      "latest": "v0.0.41"
+      "downloads": 2247,
+      "releases": 40,
+      "latest": "v0.0.42"
     },
     "ps5term": {
       "stars": 4,
-      "forks": 1,
-      "downloads": 1244,
+      "forks": 2,
+      "downloads": 1249,
       "releases": 6,
       "latest": "00.001.005"
     },
     "ava1": {
       "stars": 2,
       "forks": 0,
-      "downloads": 26,
-      "releases": 16,
-      "latest": "v1.0.20"
+      "downloads": 29,
+      "releases": 17,
+      "latest": "v1.0.21"
     }
   },
   "community": {
-    "discord": 1539,
-    "crates": 18881
+    "discord": 1545,
+    "crates": 18957
   },
   "platforms": {
-    "windows": 647313,
-    "mac": 124157,
-    "linux": 131912,
-    "android": 150727,
-    "ios": 15938,
-    "console": 111457,
-    "other": 246
+    "windows": 650677,
+    "mac": 124847,
+    "linux": 132709,
+    "android": 151421,
+    "ios": 16044,
+    "console": 112374,
+    "other": 252
   },
-  "checks": 1190887,
+  "checks": 1197056,
   "status": {
-    "checked": "2026-12-22T12:44:46.701Z",
+    "checked": "2026-12-22T21:20:24.101Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -67,6 +67,27 @@
     }
   },
   "log": [
+    {
+      "repo": "ns2bench",
+      "tag": "v0.0.42",
+      "at": "2026-12-22T20:51:06Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42",
+      "note": "Change keys and buttons"
+    },
+    {
+      "repo": "ava1",
+      "tag": "v1.0.21",
+      "at": "2026-12-22T20:04:59Z",
+      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.21",
+      "note": "ava1servercfgt.onrpcfail: an application can decide which failed RPCs are worth a log line"
+    },
+    {
+      "repo": "ps4upload",
+      "tag": "v0.0.36",
+      "at": "2026-12-22T13:33:47Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.36",
+      "note": "Clear steps for GoldHEN and nexHEN (#188)"
+    },
     {
       "repo": "ps5upload",
       "tag": "v13.1.55",
@@ -87,30 +108,12 @@
       "at": "2026-12-22T06:36:08Z",
       "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.20",
       "note": "Files deleted from a finished upload or download are sent again when the same job is run again"
-    },
-    {
-      "repo": "ava1",
-      "tag": "v1.0.19",
-      "at": "2026-12-22T03:06:42Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.19",
-      "note": "After a power cut, a file that could not be written back yet (a full or read-only drive, no free descriptors) was given up: its log, the on…"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.39",
-      "at": "2026-12-22T03:01:09Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.39",
-      "note": "Mac: NS2Bench keeps working when its window is hidden"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v13.1.53",
-      "at": "2026-12-22T02:59:45Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.53",
-      "note": "Play in a background tab or app no longer restarts its picture every few seconds"
     }
   ],
   "recent": [
+    1797972666,
+    1797969899,
+    1797946427,
     1797939827,
     1797936752,
     1797921368,
@@ -259,13 +262,11 @@
     1795497292,
     1795442386,
     1795420949,
-    1795392149,
-    1795379264,
-    1795374232
+    1795392149
   ],
   "trend": [],
   "calendar": {
-    "2026-12-22": 6,
+    "2026-12-22": 9,
     "2026-12-21": 5,
     "2026-12-20": 6,
     "2026-12-19": 6,

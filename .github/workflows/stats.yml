@@ -1,6 +1,6 @@
 # Rewrites the site's numbers once a day, so the page reads one file of its own instead of every
 # visitor asking the GitHub API: data/stats.json (stars, downloads, releases, the calendar, the
-# trend), data/history.json, and what is made from them (hi, llms.txt, feed.xml, README.md).
+# trend), data/history.json, and what is made from them (hi, llms.txt, feed.xml, README.md, the figures in index.html).
 name: stats
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit if the numbers moved
         run: |
-          git add data/stats.json data/history.json hi llms.txt feed.xml README.md
+          git add data/stats.json data/history.json hi llms.txt feed.xml README.md index.html
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

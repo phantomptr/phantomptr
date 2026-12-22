@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+// Opens every page in a real browser, in English, German and Arabic (right to left), and fails on
+// a script error, a console error, a request that failed, something the security policy blocked,
+// a page wider than its window, or an accessibility problem axe calls serious. Then it uses the
+// terminal, the daily bug and the game once. Nothing leaves this machine: GitHub's API and the
+// other sites are answered here.
+//
+//   npm install --no-save playwright@1.66.1 @axe-core/playwright@4.14.1
+//   npx playwright install chromium
+//   node scripts/site-smoke.mjs            CHROME=/path/to/chrome uses that browser instead
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, normalize } from "node:path";
+import { AxeBuilder } from "@axe-core/playwright";
+import { chromium } from "playwright";
+
+const root = new URL("../", import.meta.url).pathname;
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
+
+// The way GitHub Pages serves it: /now is now.html, anything unknown is 404.html with a 404.
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^\/+/, "") || "index.html";
+  for (const [file, code] of [[path, 200], [`${path}.html`, 200], ["404.html", 404]]) {
+    try {
+      const body = await readFile(root + file);
+      res.writeHead(code, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" });
+      return void res.end(body);
+    } catch {
+      /* the next one */
+    }
+  }
+  res.writeHead(500).end();
+});
+await new Promise((done) => server.listen(0, "127.0.0.1", done));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+const problems = [];
+
+/** A page that reports everything that goes wrong on it. */
+async function open(path, { lang = "en", width = 1280, scheme = "light" } = {}) {
+  const at = `${path} ${lang} ${width}px ${scheme}`;
+  const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: "reduce", locale: lang });
+  await context.route((url) => url.origin !== base, (route) => {
+    const url = new URL(route.request().url());
+    const json = url.host === "api.github.com" && url.pathname.endsWith("/events/public") ? [{ type: "PushEvent", public: true, repo: { name: "phantomptr/ava1" }, created_at: new Date().toISOString() }] : [];
+    return route.fulfill({ json, headers: { "Access-Control-Allow-Origin": "*" } });
+  });
+  const page = await context.newPage();
+  page.on("pageerror", (e) => problems.push(`${at}: ${e.message}`));
+  page.on("console", (m) => {
+    // The 404 page is itself answered with a 404, which the browser writes down.
+    if (m.type() === "error" && !(path === "/nowhere" && m.location().url === `${base}/nowhere?lang=${lang}`)) problems.push(`${at}: console: ${m.text()}`);
+  });
+  page.on("requestfailed", (r) => problems.push(`${at}: ${r.url()} ${r.failure()?.errorText}`));
+  await page.goto(`${base}${path}?lang=${lang}`, { waitUntil: "networkidle" });
+  return page;
+}
+
+/** One page, one language, one window. */
+async function look(path, lang, width, scheme) {
+  const fail = (msg) => problems.push(`${path} ${lang} ${width}px ${scheme}: ${msg}`);
+  const page = await open(path, { lang, width, scheme });
+  const state = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    dir: document.documentElement.dir,
+    waiting: document.documentElement.classList.contains("i18n-wait"),
+    over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    h1: document.querySelector("h1, .tagline")?.textContent.trim(),
+  }));
+  if (state.lang !== lang || state.dir !== (lang === "ar" ? "rtl" : "ltr")) fail(`came up as ${state.lang} ${state.dir}`);
+  if (state.waiting) fail("still waits for its words");
+  if (state.over > 0) fail(`${state.over}px wider than the window`);
+  if (!state.h1) fail("no heading");
+  if ((path === "/" || path === "/now") && !(await page.locator("#log-list li").count())) fail("no releases in the list");
+  if (path === "/" && !/\d/.test(await page.locator("#stat-downloads").textContent())) fail("no downloads figure");
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  for (const v of violations.filter((x) => ["serious", "critical"].includes(x.impact))) fail(`axe ${v.id} (${v.impact}): ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
+  await page.context().close();
+}
+
+/** The parts that load on first use: the terminal (shell.js), the daily bug and the game. */
+async function useTerminal() {
+  const fail = (msg) => problems.push(`the terminal: ${msg}`);
+  const page = await open("/");
+  await page.keyboard.press("/");
+  const input = page.locator("dialog.shell input");
+  await input.waitFor({ timeout: 5000 });
+  const out = page.locator("dialog.shell .shell-out");
+  for (const [line, answer] of [["whoami", /phantomptr/i], ["projects", /PS5Upload/], ["daily", /bug #\d+/], ["q", /still be here/], ["play", /HEAP CRAWL/], ["down", /\/dev\/null/], ["quit", /leave the process/]]) {
+    await input.fill(line);
+    await input.press("Enter");
+    await out.filter({ hasText: answer }).waitFor({ timeout: 5000 }).catch(() => fail(`"${line}" did not answer ${answer}`));
+  }
+  await page.keyboard.press("Escape");
+  if (await page.locator("dialog.shell[open]").count()) fail("Escape does not close it");
+}
+
+const jobs = [useTerminal];
+for (const path of ["/", "/now", "/uses", "/notes", "/nowhere"]) {
+  for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
+}
+try {
+  // Four at a time: a small runner has that many cores.
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let job; (job = jobs.shift()); ) await job();
+  }));
+} catch (e) {
+  problems.push(e.message);
+} finally {
+  await browser.close();
+  server.close();
+}
+
+for (const p of problems) console.error(p);
+console.log(problems.length ? `${problems.length} problems` : "every page opens, and the terminal answers");
+process.exit(problems.length ? 1 : 0);

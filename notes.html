@@ -15,13 +15,21 @@
   <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
   <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="stylesheet" href="/style.css" />
   <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
        for its words instead of flashing English, and right-to-left languages lay out that way
@@ -66,6 +74,53 @@
 
     <!-- A note is an <article> here, newest first: an id for its link, a date, a title, paragraphs. -->
     <section lang="en" dir="ltr">
+      <article class="card note" id="2026-in-review">
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time></p>
+        <h3><a href="#2026-in-review">2026 in review</a></h3>
+        <p>One project in January, five in December. The short version, by date:</p>
+        <ul>
+          <li><strong>January 10:</strong> the PS5Upload repository opens.</li>
+          <li><strong>October 5:</strong> PS5Upload 6.0 moves everything onto one encrypted connection, AVA1.</li>
+          <li><strong>October 28:</strong> AVA1 gets a repository of its own, with a written spec.</li>
+          <li><strong>November 3:</strong> PS5Upload 11.0 lets friends join your game as Player 2, 3 and 4.</li>
+          <li><strong>November 8:</strong> PS5Term, a terminal on the PS5's own screen.</li>
+          <li><strong>November 15:</strong> NS2Bench, which sees, hears and drives a Switch 2.</li>
+          <li><strong>November 28:</strong> PS5Upload 13.0 brings Play Rooms, and an app to join them from another PS5.</li>
+          <li><strong>December 8:</strong> PS4Upload, the PS4 sibling.</li>
+        </ul>
+        <p>The releases on GitHub start on September 27. Since then there have been 421 of them, on 80 different days, and they have been downloaded more than 1.18 million times. November was the busiest month, with 179.</p>
+        <p>The projects have 1,904 stars between them. Thank you for every one, and for every bug report: "works until it doesn't" only works when somebody says that it didn't.</p>
+      </article>
+
+      <article class="card note" id="why-ava1">
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time></p>
+        <h3><a href="#why-ava1">Why AVA1 exists</a></h3>
+        <p>Sending a game to a console sounds like a solved problem: open a connection, write bytes. Then the Wi-Fi drops at 80 GB, or the game turns out to be thousands of tiny files, or the drive is slower than the network.</p>
+        <p>AVA1 is the protocol PS5Upload has used for every transfer since 6.0, and PS4Upload uses it too. It has an answer for each of those:</p>
+        <ul>
+          <li><strong>It resumes.</strong> The console keeps a journal of what is safely on its drive. After a dropped connection or a restart, both sides read the journal and only the rest is sent.</li>
+          <li><strong>It adapts.</strong> A transfer starts on two lanes. Another one is added only while the network is the bottleneck, and stays only if it made things faster, up to eight.</li>
+          <li><strong>It checks.</strong> Every file is hashed with BLAKE3 in pieces of 1 MiB. A file that does not match is not kept; it is sent again.</li>
+          <li><strong>It is encrypted.</strong> Every frame, also on your own network.</li>
+        </ul>
+        <p>What did that buy? Measured on two PS5s over gigabit when 6.0 came out, against the version before it: a real game of 7 GiB in 1,018 files went from 88 to 108 MB/s, and resuming after the console's side was killed went from about 67 to about 95 MB/s. Not everything got faster: one 4 GiB file was a touch slower, and so were thousands of tiny files to the internal drive.</p>
+        <p>It lives in <a href="https://github.com/phantomptr/ava1">its own repository</a> because nothing in it is about consoles. There is a spec, test vectors, and one implementation in Rust and one in C that are tested against each other on every change.</p>
+      </article>
+
+      <article class="card note" id="how-a-friend-joins">
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time></p>
+        <h3><a href="#how-a-friend-joins">How a friend ends up on your PS5</a></h3>
+        <p>You open a Play Room and send a link. Your friend opens it in a browser, picks up a controller, and is Player 2 on your console. This is what happens in between.</p>
+        <ul>
+          <li><strong>The introduction.</strong> Your PS5Upload and your friend's browser both connect to a small server, the hub. It passes a few messages between them so that they can find each other.</li>
+          <li><strong>The connection.</strong> From there they talk directly, over WebRTC. Picture, sound, chat and voice go straight between you; the hub does not carry them.</li>
+          <li><strong>The route.</strong> There can be more than one way to reach you: the same home network, Tailscale, or the internet. The app picks the best one, and shows how good it is.</li>
+          <li><strong>The seat.</strong> You say who comes in. Each friend gets a controller of their own on the PS5, and a short drop does not lose their place.</li>
+        </ul>
+        <p>There is no relay in the middle, and that is a trade. Nobody else handles your game's picture, and the way between you is as short as it can be. But if two networks refuse to talk to each other directly, there is no server to fall back on. Tailscale is the way around that.</p>
+        <p>As for how it feels: under 20 ms there and back is like the same couch, under 40 is fine for every game, and past 80 you will notice.</p>
+      </article>
+
       <article class="card note" id="three-months-by-the-numbers">
         <p class="meta"><time datetime="2026-12-21">December 21, 2026</time></p>
         <h3><a href="#three-months-by-the-numbers">Three months, by the numbers</a></h3>

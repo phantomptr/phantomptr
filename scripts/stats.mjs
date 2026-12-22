@@ -8,7 +8,8 @@
 //   data/history.json  one row a day: [when, downloads, stars]; the trend is made from it
 //   hi                 the site as a terminal card:  curl -L phantomptr.com/hi
 //   llms.txt           the site for AI agents (llmstxt.org)
-//   feed.xml           every project's releases in one Atom feed
+//   feed.xml           every project's releases, and the notes of notes.html, in one Atom feed
+//   index.html         the three figures in its HTML, for readers without JavaScript
 //   README.md          the lines between <!-- stats:start --> and <!-- stats:end -->
 //
 //   node scripts/stats.mjs      rewrite them (GITHUB_TOKEN or GH_TOKEN raises the limit)
@@ -251,17 +252,17 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 ## Machine-readable
 
 - [Numbers](${SITE}/data/stats.json): stars, downloads, releases, the release calendar and the download trend, rewritten daily
-- [Every release, one Atom feed](${SITE}/feed.xml)
+- [Every release and note, one Atom feed](${SITE}/feed.xml)
 - [The site as a terminal card](${SITE}/hi): \`curl -L phantomptr.com/hi\`
 `,
 );
 
-// feed.xml: the 30 newest releases of all the projects.
+// feed.xml: the 30 newest releases of all the projects, and the 10 newest notes.
 {
   const x = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   // XML 1.0 has no place for most control characters, and release notes are pasted text.
   const text = (s) => x(s.replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD]/g, ""));
-  const entries = shipped.slice(0, 30).map((r) => {
+  const releases = shipped.slice(0, 30).map((r) => {
     // Release notes open with a table of downloads; the feed wants the words after it.
     const notes = r.notes
       .replace(/\r/g, "")
@@ -273,7 +274,7 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
     // The headline of the release, as the homepage shows it; without one, its notes with the
     // comments and headings taken out (they are markup for GitHub, not words for a reader).
     const said = notes.replace(/<!--[\s\S]*?-->/g, "").replace(/^#+ .*$/gm, "").replace(/\n{2,}/g, "\n").trim();
-    return `  <entry>
+    const xml = `  <entry>
     <id>${x(r.url)}</id>
     <title>${x(`${PROJECTS[r.repo].name} ${r.tag}`)}</title>
     <link href="${x(r.url)}" />
@@ -281,22 +282,52 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
     <category term="${r.repo}" />
     <summary>${text(gist(r.notes) ?? (said.length > 300 ? `${said.slice(0, 300)}…` : said || `${PROJECTS[r.repo].name} ${r.tag}`))}</summary>
   </entry>`;
+    return { at: r.at, xml };
   });
+  // The notes: each <article> of notes.html, with its first paragraph as the summary. The words
+  // are HTML already, so only the tags are taken out and the rest is escaped once.
+  const words = (html) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const notes = [...read("notes.html").matchAll(/<article class="card note" id="([^"]+)">([\s\S]*?)<\/article>/g)].slice(0, 10).map(([, id, html]) => {
+    const at = `${html.match(/<time datetime="([\d-]+)"/)[1]}T00:00:00Z`;
+    const url = `${SITE}/notes#${id}`;
+    const xml = `  <entry>
+    <id>${url}</id>
+    <title>${text(words(html.match(/<h3>([\s\S]*?)<\/h3>/)[1]))}</title>
+    <link href="${url}" />
+    <updated>${at}</updated>
+    <category term="note" />
+    <summary>${text(words(html.match(/<p>([\s\S]*?)<\/p>/)[1]))}</summary>
+  </entry>`;
+    return { at, xml };
+  });
+  const entries = [...releases, ...notes].sort((a, b) => b.at.localeCompare(a.at));
   write(
     "feed.xml",
     `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${SITE}/feed.xml</id>
-  <title>PhantomPtr: everything shipped</title>
-  <subtitle>Releases of ${Object.values(PROJECTS).map((p) => p.name).join(", ")}</subtitle>
+  <title>PhantomPtr: releases and notes</title>
+  <subtitle>Releases of ${Object.values(PROJECTS).map((p) => p.name).join(", ")}, and short posts</subtitle>
   <link href="${SITE}/" />
   <link rel="self" href="${SITE}/feed.xml" />
-  <updated>${shipped[0]?.at ?? now.toISOString()}</updated>
+  <updated>${entries[0]?.at ?? now.toISOString()}</updated>
   <author><name>PhantomPtr</name><uri>${SITE}/</uri></author>
-${entries.join("\n")}
+${entries.map((e) => e.xml).join("\n")}
 </feed>
 `,
   );
+}
+
+// index.html: the figures a reader without JavaScript sees (app.js puts the live ones over them).
+{
+  const page = read("index.html");
+  let next = page;
+  for (const key of ["downloads", "stars", "releases"]) {
+    const figure = new RegExp(`(<dd id="stat-${key}">)[^<]*(</dd>)`);
+    if (!figure.test(next)) throw new Error(`index.html: no figure for ${key}`);
+    next = next.replace(figure, `$1${short(totals[key])}$2`);
+  }
+  if (next !== page) write("index.html", next);
 }
 
 // README.md (the GitHub profile): the numbers and the newest releases, between two markers.
