@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-22T21:20:24.101Z",
+  "generated": "2026-12-22T21:24:04.433Z",
   "totals": {
-    "stars": 1904,
-    "downloads": 1188324,
+    "stars": 1905,
+    "downloads": 1188370,
     "releases": 421
   },
   "repos": {
     "ps5upload": {
-      "stars": 1853,
+      "stars": 1854,
       "forks": 124,
-      "downloads": 1179082,
+      "downloads": 1179128,
       "releases": 323,
       "latest": "v13.1.55"
     },
@@ -47,17 +47,17 @@
     "crates": 18957
   },
   "platforms": {
-    "windows": 650677,
-    "mac": 124847,
-    "linux": 132709,
-    "android": 151421,
+    "windows": 650690,
+    "mac": 124852,
+    "linux": 132715,
+    "android": 151433,
     "ios": 16044,
-    "console": 112374,
+    "console": 112384,
     "other": 252
   },
-  "checks": 1197056,
+  "checks": 1197057,
   "status": {
-    "checked": "2026-12-22T21:20:24.101Z",
+    "checked": "2026-12-22T21:24:04.433Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,

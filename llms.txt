@@ -2,7 +2,7 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-22: 1,188,324 downloads · 1,904 stars · 421 releases.
+As of 2026-12-22: 1,188,370 downloads · 1,905 stars · 421 releases.
 
 ## Projects
 
