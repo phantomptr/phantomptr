@@ -5,8 +5,24 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-22T06:36:08Z</updated>
+  <updated>2026-12-22T11:43:47Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55</id>
+    <title>PS5Upload v13.1.55</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55" />
+    <updated>2026-12-22T11:43:47Z</updated>
+    <category term="ps5upload" />
+    <summary>Copying a save to another PS5 no longer fails on the first try (#1101)</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.41</id>
+    <title>NS2Bench v0.0.41</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.41" />
+    <updated>2026-12-22T10:52:32Z</updated>
+    <category term="ns2bench" />
+    <summary>New: Tests &amp; clips</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.20</id>
     <title>AVA1 v1.0.20</title>
@@ -230,21 +246,5 @@
     <updated>2026-12-17T20:17:45Z</updated>
     <category term="ps5upload" />
     <summary>A PS5 that loads its own payloads at start is left alone while it does (#1265)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.24</id>
-    <title>PS4Upload v0.0.24</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.24" />
-    <updated>2026-12-17T04:25:47Z</updated>
-    <category term="ps4upload" />
-    <summary>Minion: putting saves back works again</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.39</id>
-    <title>PS5Upload v13.1.39</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.39" />
-    <updated>2026-12-17T02:37:26Z</updated>
-    <category term="ps5upload" />
-    <summary>Save Data: search, sort, and sync on each save (#1244)</summary>
   </entry>
 </feed>

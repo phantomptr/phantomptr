@@ -1,36 +1,36 @@
 {
-  "generated": "2026-12-22T07:54:25.579Z",
+  "generated": "2026-12-22T12:44:46.701Z",
   "totals": {
-    "stars": 1898,
-    "downloads": 1178903,
-    "releases": 416
+    "stars": 1899,
+    "downloads": 1181750,
+    "releases": 418
   },
   "repos": {
     "ps5upload": {
-      "stars": 1847,
-      "forks": 122,
-      "downloads": 1169955,
-      "releases": 322,
-      "latest": "v13.1.53"
+      "stars": 1848,
+      "forks": 123,
+      "downloads": 1172708,
+      "releases": 323,
+      "latest": "v13.1.55"
     },
     "ps4upload": {
       "stars": 37,
       "forks": 4,
-      "downloads": 5552,
+      "downloads": 5584,
       "releases": 34,
       "latest": "v0.0.35"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2129,
-      "releases": 38,
-      "latest": "v0.0.39"
+      "downloads": 2188,
+      "releases": 39,
+      "latest": "v0.0.41"
     },
     "ps5term": {
       "stars": 4,
       "forks": 1,
-      "downloads": 1241,
+      "downloads": 1244,
       "releases": 6,
       "latest": "00.001.005"
     },
@@ -44,20 +44,20 @@
   },
   "community": {
     "discord": 1539,
-    "crates": 18703
+    "crates": 18881
   },
   "platforms": {
-    "windows": 645635,
-    "mac": 123872,
-    "linux": 131668,
-    "android": 150453,
-    "ios": 15890,
-    "console": 111144,
-    "other": 241
+    "windows": 647313,
+    "mac": 124157,
+    "linux": 131912,
+    "android": 150727,
+    "ios": 15938,
+    "console": 111457,
+    "other": 246
   },
-  "checks": 1187962,
+  "checks": 1190887,
   "status": {
-    "checked": "2026-12-22T07:54:25.579Z",
+    "checked": "2026-12-22T12:44:46.701Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -67,6 +67,20 @@
     }
   },
   "log": [
+    {
+      "repo": "ps5upload",
+      "tag": "v13.1.55",
+      "at": "2026-12-22T11:43:47Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55",
+      "note": "Copying a save to another PS5 no longer fails on the first try (#1101)"
+    },
+    {
+      "repo": "ns2bench",
+      "tag": "v0.0.41",
+      "at": "2026-12-22T10:52:32Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.41",
+      "note": "New: Tests & clips"
+    },
     {
       "repo": "ava1",
       "tag": "v1.0.20",
@@ -94,23 +108,11 @@
       "at": "2026-12-22T02:59:45Z",
       "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.53",
       "note": "Play in a background tab or app no longer restarts its picture every few seconds"
-    },
-    {
-      "repo": "ps4upload",
-      "tag": "v0.0.35",
-      "at": "2026-12-21T23:31:44Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35",
-      "note": "A Play Together picture that freezes on an iPhone starts again by itself"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v13.1.52",
-      "at": "2026-12-21T07:40:50Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52",
-      "note": "Play lowers the picture quality a little instead of getting choppy"
     }
   ],
   "recent": [
+    1797939827,
+    1797936752,
     1797921368,
     1797908802,
     1797908469,
@@ -259,12 +261,11 @@
     1795420949,
     1795392149,
     1795379264,
-    1795374232,
-    1795335009
+    1795374232
   ],
   "trend": [],
   "calendar": {
-    "2026-12-22": 4,
+    "2026-12-22": 6,
     "2026-12-21": 5,
     "2026-12-20": 6,
     "2026-12-19": 6,

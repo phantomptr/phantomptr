@@ -2,24 +2,24 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-22: 1,178,903 downloads · 1,898 stars · 416 releases.
+As of 2026-12-22: 1,181,750 downloads · 1,899 stars · 418 releases.
 
 ## Projects
 
-- [PS5Upload](https://ps5upload.phantomptr.com/): PS5Upload streams your PS5 to your computer, phone or browser, lets friends join your game from a link, and manages the console from there: play, install, move games and saves, all in one app. Free and open source for macOS, Windows, Linux, Android, iPhone and Docker. Latest release: v13.1.53. Source: https://github.com/phantomptr/ps5upload
+- [PS5Upload](https://ps5upload.phantomptr.com/): PS5Upload streams your PS5 to your computer, phone or browser, lets friends join your game from a link, and manages the console from there: play, install, move games and saves, all in one app. Free and open source for macOS, Windows, Linux, Android, iPhone and Docker. Latest release: v13.1.55. Source: https://github.com/phantomptr/ps5upload
 - [PS4Upload](https://ps4upload.phantomptr.com/): The PS4 sibling of PS5Upload: send games, apps and homebrew to a jailbroken PS4, with uploads that pick up where they stopped, and manage its packages, games, files and saves from your computer or browser. An early version, tested on a PS4 Pro with firmware 9.00 so far. Free and open source. Latest release: v0.0.35. Source: https://github.com/phantomptr/ps4upload
-- [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or by AI agents. Live video and sound from a capture card, keyboard, mouse and gamepad input through a small USB input device, an MCP server and an HTTP API for agents, and repeatable tests, while the console stays offline. For macOS, Windows and Linux. Latest release: v0.0.39. Source: https://github.com/phantomptr/ns2bench
+- [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or by AI agents. Live video and sound from a capture card, keyboard, mouse and gamepad input through a small USB input device, an MCP server and an HTTP API for agents, and repeatable tests, while the console stays offline. For macOS, Windows and Linux. Latest release: v0.0.41. Source: https://github.com/phantomptr/ns2bench
 - [PS5Term](https://ps5term.phantomptr.com/): A terminal for a jailbroken PS5, right on the console's screen: a native shell for the PS5's own files, a real Linux shell with curl, nano, tmux and htop, and SSH and SFTP from your computer. Works with a keyboard, a mouse or a controller alone. Latest release: 00.001.005. Source: https://github.com/phantomptr/ps5term
 - [AVA1](https://github.com/phantomptr/ava1): A fast, encrypted, resumable file-transfer protocol, designed for sending files to a PS5 and built for any two devices: parallel lanes that adapt to whatever is slowest, pick-up-where-it-stopped resume, and every file verified with BLAKE3. A written spec, test vectors, and matching Rust and C implementations. It carries every transfer in PS5Upload and PS4Upload. Latest release: v1.0.20. Source: https://github.com/phantomptr/ava1
 
 ## Shipped lately
 
+- 2026-12-22: [PS5Upload v13.1.55](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55)
+- 2026-12-22: [NS2Bench v0.0.41](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.41)
 - 2026-12-22: [AVA1 v1.0.20](https://github.com/phantomptr/ava1/releases/tag/v1.0.20)
 - 2026-12-22: [AVA1 v1.0.19](https://github.com/phantomptr/ava1/releases/tag/v1.0.19)
 - 2026-12-22: [NS2Bench v0.0.39](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.39)
 - 2026-12-22: [PS5Upload v13.1.53](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.53)
-- 2026-12-21: [PS4Upload v0.0.35](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35)
-- 2026-12-21: [PS5Upload v13.1.52](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52)
 
 ## Work with me
 
