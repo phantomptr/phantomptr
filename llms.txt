@@ -1,0 +1,37 @@
+# PhantomPtr
+
+> PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
+
+As of 2026-12-22: 2,359,392 downloads · 1,894 stars · 412 releases.
+
+## Projects
+
+- [PS5Upload](https://ps5upload.phantomptr.com/): PS5Upload streams your PS5 to your computer, phone or browser, lets friends join your game from a link, and manages the console from there: play, install, move games and saves, all in one app. Free and open source for macOS, Windows, Linux, Android, iPhone and Docker. Latest release: v13.1.52. Source: https://github.com/phantomptr/ps5upload
+- [PS4Upload](https://ps4upload.phantomptr.com/): The PS4 sibling of PS5Upload: send games, apps and homebrew to a jailbroken PS4, with uploads that pick up where they stopped, and manage its packages, games, files and saves from your computer or browser. An early version, tested on a PS4 Pro with firmware 9.00 so far. Free and open source. Latest release: v0.0.35. Source: https://github.com/phantomptr/ps4upload
+- [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or by AI agents. Live video and sound from a capture card, keyboard, mouse and gamepad input through a small USB input device, an MCP server and an HTTP API for agents, and repeatable tests, while the console stays offline. For macOS, Windows and Linux. Latest release: v0.0.38. Source: https://github.com/phantomptr/ns2bench
+- [PS5Term](https://ps5term.phantomptr.com/): A terminal for a jailbroken PS5, right on the console's screen: a native shell for the PS5's own files, a real Linux shell with curl, nano, tmux and htop, and SSH and SFTP from your computer. Works with a keyboard, a mouse or a controller alone. Latest release: 00.001.005. Source: https://github.com/phantomptr/ps5term
+- [AVA1](https://github.com/phantomptr/ava1): A fast, encrypted, resumable file-transfer protocol, designed for sending files to a PS5 and built for any two devices: parallel lanes that adapt to whatever is slowest, pick-up-where-it-stopped resume, and every file verified with BLAKE3. A written spec, test vectors, and matching Rust and C implementations. It carries every transfer in PS5Upload and PS4Upload. Latest release: v1.0.18. Source: https://github.com/phantomptr/ava1
+
+## Shipped lately
+
+- 2026-12-21: [PS4Upload v0.0.35](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35)
+- 2026-12-21: [PS5Upload v13.1.52](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52)
+- 2026-12-21: [PS4Upload v0.0.34](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34)
+- 2026-12-21: [PS5Upload v13.1.51](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51)
+- 2026-12-16: [NS2Bench v0.0.38](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.38)
+- 2026-12-14: [AVA1 v1.0.18](https://github.com/phantomptr/ava1/releases/tag/v1.0.18)
+
+## Work with me
+
+Hiring, or need something built? I'm a full stack engineer who ships fast with AI and takes ownership from idea to production. Open to: Full-time roles, founding or early engineer at a startup, contract and consulting, and advising on AI-assisted development.
+
+- Email: phantomptr@gmail.com
+- X: https://x.com/phantomptr
+- GitHub: https://github.com/phantomptr
+- Discord (UndefinedLab, help and releases for every project): https://discord.gg/fzK3xddtrM
+
+## Machine-readable
+
+- [Numbers](https://phantomptr.com/data/stats.json): stars, downloads, releases, the release calendar and the download trend, rewritten daily
+- [Every release, one Atom feed](https://phantomptr.com/feed.xml)
+- [The site as a terminal card](https://phantomptr.com/hi): `curl -L phantomptr.com/hi`

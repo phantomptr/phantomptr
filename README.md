@@ -6,6 +6,10 @@ Works until it doesn't.
 
 Full stack software engineer. Currently in my **vibe coding** era: a new journey of building with AI in fast cycles of idea → prototype → break → fix → ship → repeat. I take on challenges that stretch what I know, turn them into projects, and try to leave behind good software and real solutions.
 
+<!-- stats:start -->
+**2.3M downloads · 1.8K stars · 412 releases.** Shipped lately: [PS4Upload v0.0.35](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35) · [PS5Upload v13.1.52](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52) · [PS4Upload v0.0.34](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34) · [PS5Upload v13.1.51](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51)
+<!-- stats:end -->
+
 - **[PS5Upload](https://github.com/phantomptr/ps5upload)**: play your PS5 from your computer, phone or browser, let friends join your game from a link, and manage the console from the same app: install games, move files, keep your saves. [Website and downloads](https://ps5upload.phantomptr.com/)
 - **[PS4Upload](https://github.com/phantomptr/ps4upload)**: the PS4 sibling: send games, apps and homebrew to a jailbroken PS4, with uploads that pick up where they stopped, and manage its packages, games, files and saves. An early version. [Website and downloads](https://ps4upload.phantomptr.com/)
 - **[NS2Bench](https://github.com/phantomptr/ns2bench)**: see, hear and drive a Nintendo Switch 2 from your computer, by hand or by AI agents: live video and sound from a capture card, keyboard, mouse and gamepad input, an MCP server and HTTP API, and repeatable tests. The console stays offline. [Website and downloads](https://ns2bench.phantomptr.com/)

@@ -1,25 +1,61 @@
 #!/usr/bin/env node
-// data/stats.json: stars, downloads and the latest releases of the projects, read from GitHub
-// once (here, by .github/workflows/stats.yml every day) instead of by every visitor: the
-// unauthenticated API allows 60 calls an hour per address, and the page used to spend 7 a visit.
+// The site's numbers, read from GitHub once (here, by .github/workflows/stats.yml every day)
+// instead of by every visitor: the unauthenticated API allows 60 calls an hour per address, and
+// the page used to spend 7 a visit. One run writes everything that is made from those numbers:
 //
-//   node scripts/stats.mjs      rewrite data/stats.json (GITHUB_TOKEN or GH_TOKEN raises the limit)
-import { writeFileSync } from "node:fs";
+//   data/stats.json    stars, downloads, latest releases, the release calendar, the download trend
+//   data/history.json  one row a day: [when, downloads, stars]; the trend is made from it
+//   hi                 the site as a terminal card:  curl -L phantomptr.com/hi
+//   llms.txt           the site for AI agents (llmstxt.org)
+//   feed.xml           every project's releases in one Atom feed
+//   README.md          the lines between <!-- stats:start --> and <!-- stats:end -->
+//
+//   node scripts/stats.mjs      rewrite them (GITHUB_TOKEN or GH_TOKEN raises the limit)
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const OWNER = "phantomptr";
-const REPOS = ["ps5upload", "ps4upload", "ns2bench", "ps5term", "ava1"];
+const SITE = "https://phantomptr.com";
+const PROJECTS = {
+  ps5upload: { name: "PS5Upload", url: "https://ps5upload.phantomptr.com/", text: "ps5upload.text" },
+  ps4upload: { name: "PS4Upload", url: "https://ps4upload.phantomptr.com/", text: "ps4upload.text" },
+  ns2bench: { name: "NS2Bench", url: "https://ns2bench.phantomptr.com/", text: "ns2bench.text" },
+  ps5term: { name: "PS5Term", url: "https://ps5term.phantomptr.com/", text: "ps5term.text" },
+  ava1: { name: "AVA1", url: "https://github.com/phantomptr/ava1", text: "ava1.text" },
+};
+const DISCORD_INVITE = "fzK3xddtrM";
+const DAY = 86400e3;
+
+const path = (p) => new URL(`../${p}`, import.meta.url);
+const read = (p) => readFileSync(path(p), "utf8");
+const readJson = (p, fallback) => (existsSync(path(p)) ? JSON.parse(read(p)) : fallback);
+const write = (p, text) => writeFileSync(path(p), text);
+
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-const api = async (path) => {
-  const res = await fetch(`https://api.github.com/${path}`, {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "site-stats", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-  });
-  if (!res.ok) throw new Error(`${path}: ${res.status}`);
+const get = async (url, headers = {}) => {
+  const res = await fetch(url, { headers: { "User-Agent": "site-stats", ...headers } });
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return res.json();
 };
+const api = (p) => get(`https://api.github.com/${p}`, { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) });
+/** A number from somewhere that is not GitHub: if it cannot be read today, yesterday's stays. */
+const soft = async (was, ask) => {
+  try {
+    return (await ask()) ?? was ?? null;
+  } catch (e) {
+    console.warn(`kept the last value: ${e.message}`);
+    return was ?? null;
+  }
+};
+
+const before = readJson("data/stats.json", {});
+const now = new Date();
+const today = now.toISOString().slice(0, 10);
+
+// ── GitHub: stars, downloads, releases ─────────────────────────────────────
 
 const repos = {};
-const log = [];
-for (const name of REPOS) {
+const shipped = []; // every release of every project, newest first
+for (const name of Object.keys(PROJECTS)) {
   const repo = await api(`repos/${OWNER}/${name}`);
   const releases = [];
   for (let page = 1; ; page++) {
@@ -29,17 +65,184 @@ for (const name of REPOS) {
   }
   const downloads = releases.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0);
   repos[name] = { stars: repo.stargazers_count, forks: repo.forks_count, downloads, releases: releases.length, latest: releases[0]?.tag_name ?? null };
-  // The two newest of each project, so one that ships daily does not fill the list.
-  for (const r of releases.slice(0, 2)) log.push({ repo: name, tag: r.tag_name, at: r.published_at, url: r.html_url });
+  for (const r of releases) shipped.push({ repo: name, tag: r.tag_name, at: r.published_at, url: r.html_url, notes: r.body ?? "" });
 }
-log.sort((a, b) => b.at.localeCompare(a.at));
+shipped.sort((a, b) => b.at.localeCompare(a.at));
+
+// The two newest of each project, so one that ships daily does not fill the list.
+const seen = {};
+const log = shipped
+  .filter((r) => (seen[r.repo] = (seen[r.repo] ?? 0) + 1) <= 2)
+  .slice(0, 6)
+  .map(({ repo, tag, at, url }) => ({ repo, tag, at, url }));
+
+// Releases a day for the last 53 weeks (UTC days; only the days something shipped).
+const calendar = {};
+const since = new Date(now - 371 * DAY).toISOString().slice(0, 10);
+for (const r of shipped) {
+  const day = r.at.slice(0, 10);
+  if (day >= since) calendar[day] = (calendar[day] ?? 0) + 1;
+}
 
 const sum = (key) => Object.values(repos).reduce((n, r) => n + r[key], 0);
-const stats = {
-  generated: new Date().toISOString(),
-  totals: { stars: sum("stars"), downloads: sum("downloads"), releases: sum("releases") },
-  repos,
-  log: log.slice(0, 6),
+const totals = { stars: sum("stars"), downloads: sum("downloads"), releases: sum("releases") };
+
+// ── Elsewhere: the Discord server and crates.io ────────────────────────────
+
+const community = {
+  discord: await soft(before.community?.discord, async () => (await get(`https://discord.com/api/v10/invites/${DISCORD_INVITE}?with_counts=true`)).approximate_member_count),
+  crates: await soft(before.community?.crates, async () => (await get("https://crates.io/api/v1/crates/ava1")).crate.downloads),
 };
-writeFileSync(new URL("../data/stats.json", import.meta.url), `${JSON.stringify(stats, null, 2)}\n`);
-console.log(`stars ${stats.totals.stars}, downloads ${stats.totals.downloads}, releases ${stats.totals.releases}`);
+
+// ── The trend: downloads a day, from one row of history a day ──────────────
+
+// One row a day: [when the count was taken, downloads, stars]. A second run on the same day
+// replaces the first.
+const history = readJson("data/history.json", []).filter((row) => row[0].slice(0, 10) !== today);
+history.push([`${now.toISOString().slice(0, 19)}Z`, totals.downloads, totals.stars]);
+history.sort((a, b) => a[0].localeCompare(b[0]));
+write("data/history.json", `[\n${history.map((row) => JSON.stringify(row)).join(",\n")}\n]\n`);
+
+// The counts are not taken exactly a day apart (a run by hand, a late runner), so a day's figure
+// is the rate between two counts, on the day most of that time fell in. A day with no count
+// gets the rate of the counts around it.
+const perDay = new Map();
+for (let i = 1; i < history.length; i++) {
+  const [t0, n0] = [Date.parse(history[i - 1][0]), history[i - 1][1]];
+  const [t1, n1] = [Date.parse(history[i][0]), history[i][1]];
+  const rate = Math.max(0, Math.round(((n1 - n0) / (t1 - t0)) * DAY));
+  for (let at = t0; at < t1; at += DAY) perDay.set(new Date(Math.min(at + DAY / 2, (at + t1) / 2)).toISOString().slice(0, 10), rate);
+}
+const trend = [...perDay].sort((a, b) => a[0].localeCompare(b[0]));
+
+const stats = { generated: now.toISOString(), totals, repos, community, log, trend: trend.slice(-30), calendar };
+write("data/stats.json", `${JSON.stringify(stats, null, 2)}\n`);
+
+// ── The same numbers, for other readers ────────────────────────────────────
+
+const en = readJson("i18n/en.json", {});
+const plain = (key) => (en[key] ?? "").replace(/<[^>]+>/g, "");
+const num = (n) => new Intl.NumberFormat("en").format(n);
+const short = (n) => new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1, roundingMode: "floor" }).format(n);
+const headline = `${num(totals.downloads)} downloads · ${num(totals.stars)} stars · ${num(totals.releases)} releases`;
+
+// hi: for curl. GitHub Pages serves a file with no extension as bytes, which is what curl prints.
+{
+  const esc = (code) => `\x1b[${code}m`;
+  const rgb = (r, g, b) => esc(`38;2;${r};${g};${b}`);
+  const [bold, dim, off, teal] = [esc(1), esc(2), esc(0), rgb(94, 234, 212)];
+  const stops = [[94, 176, 255], [138, 125, 255], [255, 107, 104]]; // the ghost's gradient
+  const mix = (p) => {
+    const [a, b] = p < 0.5 ? [stops[0], stops[1]] : [stops[1], stops[2]];
+    const q = p < 0.5 ? p * 2 : p * 2 - 1;
+    return rgb(...a.map((v, i) => Math.round(v + (b[i] - v) * q)));
+  };
+  const ghost = ["   .-''''-.   ", "  /  x  x  \\  ", "  |         |  ", "  |    ▽    |  ", "  |         |  ", "  |/\\/\\/\\/\\/|  "].map((l) => l.padEnd(16));
+  const side = [`${bold}phantomptr${off}`, `${dim}Works until it doesn't.${off}`, "", headline, `${dim}as of ${today}${off}`, ""];
+  const lines = ["", ...ghost.map((g, i) => `${mix(i / (ghost.length - 1))}${g}${off}${side[i]}`), ""];
+  for (const [id, p] of Object.entries(PROJECTS)) {
+    lines.push(`  ${teal}${p.name.padEnd(10)}${off} ${(repos[id].latest ?? "").padEnd(11)} ${p.url.replace(/\/$/, "")}`);
+  }
+  lines.push("", `  ${bold}Shipped lately${off}`);
+  for (const r of log) lines.push(`  ${dim}${r.at.slice(0, 10)}${off}  ${PROJECTS[r.repo].name} ${r.tag}`);
+  lines.push(
+    "",
+    `  ${bold}Hiring, or need something built?${off}`,
+    "  phantomptr@gmail.com · https://x.com/phantomptr",
+    `  https://discord.gg/${DISCORD_INVITE}${community.discord ? ` ${dim}(${num(community.discord)} in UndefinedLab)${off}` : ""}`,
+    "",
+    `  ${dim}The rest, with a ghost to catch: ${SITE}${off}`,
+    `  ${dim}Its terminal (press /) knows a word from here:${off} knock 0x5eb0ff`,
+    "",
+  );
+  write("hi", `${lines.join("\n")}\n`);
+}
+
+// llms.txt: what an AI agent should know about this site, in Markdown.
+write(
+  "llms.txt",
+  `# PhantomPtr
+
+> PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
+
+As of ${today}: ${headline}.
+
+## Projects
+
+${Object.entries(PROJECTS)
+  .map(([id, p]) => `- [${p.name}](${p.url}): ${plain(p.text)} Latest release: ${repos[id].latest ?? "none yet"}. Source: https://github.com/${OWNER}/${id}`)
+  .join("\n")}
+
+## Shipped lately
+
+${log.map((r) => `- ${r.at.slice(0, 10)}: [${PROJECTS[r.repo].name} ${r.tag}](${r.url})`).join("\n")}
+
+## Work with me
+
+${plain("connect.lead")} Full-time roles, founding or early engineer at a startup, contract and consulting, and advising on AI-assisted development.
+
+- Email: phantomptr@gmail.com
+- X: https://x.com/phantomptr
+- GitHub: https://github.com/${OWNER}
+- Discord (UndefinedLab, help and releases for every project): https://discord.gg/${DISCORD_INVITE}
+
+## Machine-readable
+
+- [Numbers](${SITE}/data/stats.json): stars, downloads, releases, the release calendar and the download trend, rewritten daily
+- [Every release, one Atom feed](${SITE}/feed.xml)
+- [The site as a terminal card](${SITE}/hi): \`curl -L phantomptr.com/hi\`
+`,
+);
+
+// feed.xml: the 30 newest releases of all the projects.
+{
+  const x = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // XML 1.0 has no place for most control characters, and release notes are pasted text.
+  const text = (s) => x(s.replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD]/g, ""));
+  const entries = shipped.slice(0, 30).map((r) => {
+    // Release notes open with a table of downloads; the feed wants the words after it.
+    const notes = r.notes
+      .replace(/\r/g, "")
+      .split("\n")
+      .filter((line) => !line.startsWith("|"))
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    return `  <entry>
+    <id>${x(r.url)}</id>
+    <title>${x(`${PROJECTS[r.repo].name} ${r.tag}`)}</title>
+    <link href="${x(r.url)}" />
+    <updated>${r.at}</updated>
+    <category term="${r.repo}" />
+    <summary>${text(notes.length > 600 ? `${notes.slice(0, 600)}…` : notes || `${PROJECTS[r.repo].name} ${r.tag}`)}</summary>
+  </entry>`;
+  });
+  write(
+    "feed.xml",
+    `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>${SITE}/feed.xml</id>
+  <title>PhantomPtr: everything shipped</title>
+  <subtitle>Releases of ${Object.values(PROJECTS).map((p) => p.name).join(", ")}</subtitle>
+  <link href="${SITE}/" />
+  <link rel="self" href="${SITE}/feed.xml" />
+  <updated>${shipped[0]?.at ?? now.toISOString()}</updated>
+  <author><name>PhantomPtr</name><uri>${SITE}/</uri></author>
+${entries.join("\n")}
+</feed>
+`,
+  );
+}
+
+// README.md (the GitHub profile): the numbers and the newest releases, between two markers.
+{
+  const readme = read("README.md");
+  const block = `<!-- stats:start -->\n**${short(totals.downloads)} downloads · ${short(totals.stars)} stars · ${num(totals.releases)} releases.** Shipped lately: ${log
+    .slice(0, 4)
+    .map((r) => `[${PROJECTS[r.repo].name} ${r.tag}](${r.url})`)
+    .join(" · ")}\n<!-- stats:end -->`;
+  const next = readme.replace(/<!-- stats:start -->[\s\S]*?<!-- stats:end -->/, block);
+  if (next !== readme) write("README.md", next);
+}
+
+console.log(`stars ${totals.stars}, downloads ${totals.downloads}, releases ${totals.releases}, ${Object.keys(calendar).length} days with a release, ${history.length} days of history`);
