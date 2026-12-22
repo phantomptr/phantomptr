@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// The site's translations (i18n/<code>.json) against its English (index.html's and 404.html's
-// data-i18n and data-i18n-attr, and app.js's t("key", "English") calls). The same checker as
+// The site's translations (i18n/<code>.json) against its English (the data-i18n and
+// data-i18n-attr of its pages: index, 404, now, uses; and app.js's t("key", "English") calls). The same checker as
 // ps5upload's scripts/site-i18n.mjs, without the screenshots.
 //
 //   node scripts/site-i18n.mjs          check: every language has every key, no stale keys, and
@@ -10,7 +10,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const site = new URL("../", import.meta.url).pathname;
-const pages = ["index.html", "404.html"].map((f) => readFileSync(`${site}${f}`, "utf8"));
+const pages = ["index.html", "404.html", "now.html", "uses.html"].map((f) => readFileSync(`${site}${f}`, "utf8"));
 const js = readFileSync(`${site}app.js`, "utf8");
 const tidy = (s) => s.replace(/\s+/g, " ").trim();
 

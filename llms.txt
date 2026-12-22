@@ -30,6 +30,11 @@ Hiring, or need something built? I'm a full stack engineer who ships fast with A
 - GitHub: https://github.com/phantomptr
 - Discord (UndefinedLab, help and releases for every project): https://discord.gg/fzK3xddtrM
 
+## More
+
+- [Now](https://phantomptr.com/now): what PhantomPtr is working on these days
+- [Uses](https://phantomptr.com/uses): the consoles, computers, phones and AI models in use
+
 ## Machine-readable
 
 - [Numbers](https://phantomptr.com/data/stats.json): stars, downloads, releases, the release calendar and the download trend, rewritten daily

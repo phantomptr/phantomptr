@@ -64,8 +64,12 @@ const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
 
 const FILES = {
   "about.txt": () => print(pageText(".bio", "Full stack software engineer. Works until it doesn't.")),
-  "now.txt": () => print(pageText(".now span", "Shipping.")),
+  "now.txt": () => {
+    print(pageText(".now span", "Shipping."));
+    link("the longer version", `${location.origin}/now`);
+  },
   "contact.txt": () => COMMANDS.contact(),
+  "uses.txt": () => link("what is on the desk", `${location.origin}/uses`),
   ".env": () => print("TOKENS=∞   # nice try", "dim"),
 };
 

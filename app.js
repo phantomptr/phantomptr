@@ -469,7 +469,7 @@ function showRepo(repo, { stars: n, latest, downloads }) {
 }
 
 ready.then(async () => {
-  if (!$("projects-title")) return;
+  if (!$("projects-title") && !$("log-list")) return; // the homepage, or a page with "Shipped lately" (now)
   const stats = await statsFile;
   const fresh = stats && Date.now() - Date.parse(stats.generated) < 7 * 86400e3;
   if (stats) {
@@ -513,7 +513,7 @@ ready.then(async () => {
     }
     showStatus(stats.status);
   }
-  if (fresh) return;
+  if (fresh || !$("projects-title")) return;
   for (const repo of Object.keys(REPOS)) {
     api(`repos/phantomptr/${repo}`)
       .then((r) => showRepo(repo, { stars: r.stargazers_count }))

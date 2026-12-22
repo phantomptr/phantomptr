@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="uses.title">Uses · PhantomPtr</title>
+  <meta name="description" data-i18n-attr="content:uses.tagline" content="What's on the desk." />
+  <link rel="canonical" href="https://phantomptr.com/uses" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1 data-i18n="uses.heading">Uses</h1>
+      <p class="tagline" data-i18n="uses.tagline">What's on the desk.</p>
+    </header>
+
+    <section aria-labelledby="uses-consoles">
+      <h2 id="uses-consoles" data-i18n="uses.consoles">Consoles</h2>
+      <ul class="card plain">
+        <li>PS5 Pro</li>
+        <li data-i18n="uses.fat">PS5 (the original model)</li>
+        <li>PS4 Pro</li>
+        <li>Nintendo Switch 2</li>
+        <li>Nintendo Switch</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="uses-computers">
+      <h2 id="uses-computers" data-i18n="uses.computers">Computers</h2>
+      <ul class="card plain">
+        <li data-i18n="uses.mac"><strong>MacBook Pro (M1 Max)</strong>: where everything gets written</li>
+        <li data-i18n="uses.ubuntu">Ubuntu desktop</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="uses-phones">
+      <h2 id="uses-phones" data-i18n="uses.phones">Phones</h2>
+      <ul class="card plain">
+        <li>Pixel 9 Pro (Android)</li>
+        <li>iPhone</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="uses-ai">
+      <h2 id="uses-ai" data-i18n="uses.ai">AI</h2>
+      <ul class="card plain">
+        <li>Claude</li>
+        <li>ChatGPT</li>
+        <li>DeepSeek</li>
+        <li data-i18n="uses.local">The latest local models, as they come out</li>
+      </ul>
+      <p class="activity" data-i18n="nowpage.updated">Updated December 2026.</p>
+    </section>
+
+    <div class="actions" style="justify-content: center; margin-top: 32px">
+      <a class="btn primary" href="/" data-i18n="nf.home">Back to the homepage</a>
+      <a class="btn" href="/now" data-i18n="nowpage.heading">Now</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -232,6 +232,11 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 - GitHub: https://github.com/${OWNER}
 - Discord (UndefinedLab, help and releases for every project): https://discord.gg/${DISCORD_INVITE}
 
+## More
+
+- [Now](${SITE}/now): what PhantomPtr is working on these days
+- [Uses](${SITE}/uses): the consoles, computers, phones and AI models in use
+
 ## Machine-readable
 
 - [Numbers](${SITE}/data/stats.json): stars, downloads, releases, the release calendar and the download trend, rewritten daily

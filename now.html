@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="nowpage.title">Now · PhantomPtr</title>
+  <meta name="description" data-i18n-attr="content:nowpage.tagline" content="What I'm doing these days." />
+  <link rel="canonical" href="https://phantomptr.com/now" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1 data-i18n="nowpage.heading">Now</h1>
+      <p class="tagline" data-i18n="nowpage.tagline">What I'm doing these days.</p>
+    </header>
+
+    <section>
+      <ul class="card plain">
+        <li data-i18n="nowpage.projects"><strong>All the projects, at once.</strong> PS5Upload, PS4Upload, NS2Bench, PS5Term and AVA1 are all moving, and most days one of them ships.</li>
+        <li data-i18n="nowpage.ai"><strong>Learning how to work in the AI era.</strong> How to build with it, what it changes, and everything that comes with it.</li>
+        <li data-i18n="nowpage.tools"><strong>Trying every model.</strong> Claude, ChatGPT, DeepSeek, and the newest local models as they come out.</li>
+      </ul>
+      <p class="activity" data-i18n="nowpage.updated">Updated December 2026.</p>
+    </section>
+
+    <section aria-labelledby="log-title" id="log" hidden>
+      <h2 id="log-title" data-i18n="log.title">Shipped lately</h2>
+      <ol class="log card" id="log-list"></ol>
+    </section>
+
+    <div class="actions" style="justify-content: center; margin-top: 32px">
+      <a class="btn primary" href="/" data-i18n="nf.home">Back to the homepage</a>
+      <a class="btn" href="/uses" data-i18n="nowpage.uses">What I use</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
