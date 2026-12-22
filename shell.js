@@ -34,7 +34,9 @@ const TROPHY_HOW = {
   quest: "Get out of the heap alive (play).",
   curl: "Read the site from a real terminal (curl).",
   source: "Read the source of the page.",
+  daily: "Catch the bug of the day (daily).",
   pad: "Plug in a controller. A bonus: not everyone has one.",
+  streak: "Take the daily bug seven days in a row. A bonus: it takes a week.",
 };
 /** The words that open a trophy from somewhere else: the page's source, and the curl card. */
 const KNOCKS = { "0xc0ffee": "source", "0x5eb0ff": "curl" };
@@ -88,6 +90,7 @@ const COMMANDS = {
       ["lang <code>", "read the site in another language"],
       ["trophies", "what there is to find here"],
       ["play", "a short adventure in the heap"],
+      ["daily", "one bug a day. Which line is it?"],
       ["top, git log", "the projects, by the numbers"],
       ["theme <mode>", "dark, light or system"],
       ["sound <on|off>", "bleeps, off unless you ask"],
@@ -166,7 +169,7 @@ const COMMANDS = {
       "phantomptr@web",
       "--------------",
       "OS       the open web",
-      "Shell    phantom-sh 0.2",
+      "Shell    phantom-sh 0.3",
       "Uptime   works until it doesn't",
       `Projects ${Object.values(PROJECTS).map((p) => p.name).join(", ")}`,
       s ? `Shipped  ${num(s.totals.releases)} releases, ${num(s.totals.downloads)} downloads` : "Shipped  a lot",
@@ -194,6 +197,14 @@ const COMMANDS = {
       game = startQuest({ print, win: () => ctx.trophies.earn("quest"), over: () => (game = null) });
     } catch {
       print("play: the heap is not answering.", "err");
+    }
+  },
+  async daily() {
+    try {
+      const { startDaily } = await import("/daily.js");
+      game = startDaily({ print, earn: (id) => ctx.trophies.earn(id), over: () => (game = null) });
+    } catch {
+      print("daily: today's bug got away before you saw it.", "err");
     }
   },
   theme(arg) {
@@ -313,7 +324,7 @@ const COMMANDS = {
   clear: () => out.replaceChildren(),
   exit: () => dialog.close(),
 };
-Object.assign(COMMANDS, { cowsay: COMMANDS.ghostsay, htop: COMMANDS.top, ps: COMMANDS.top, rss: () => link("feed", `${location.origin}/feed.xml`), hire: COMMANDS.contact, email: COMMANDS.contact, "?": COMMANDS.help, cd: () => print("There is only here."), emacs: COMMANDS.vim, nano: COMMANDS.vim, quit: COMMANDS.exit });
+Object.assign(COMMANDS, { cowsay: COMMANDS.ghostsay, htop: COMMANDS.top, ps: COMMANDS.top, rss: () => link("feed", `${location.origin}/feed.xml`), bug: COMMANDS.daily, hire: COMMANDS.contact, email: COMMANDS.contact, "?": COMMANDS.help, cd: () => print("There is only here."), emacs: COMMANDS.vim, nano: COMMANDS.vim, quit: COMMANDS.exit });
 
 function run(line) {
   print(`$ ${line}`, "cmd");
@@ -376,7 +387,7 @@ function build() {
     print(e.detail === "all" ? "🏆 every trophy that counts. Nothing left to break." : `🏆 trophy: ${ctx.trophies.names[e.detail]}`, "hi");
     out.scrollTop = out.scrollHeight;
   });
-  print("phantom-sh 0.2. Type help, or try whoami.", "dim");
+  print("phantom-sh 0.3. Type help, or try whoami. There is a new bug every day: daily.", "dim");
 }
 
 /** Opens the terminal; `line` is a command to run in it straight away. */

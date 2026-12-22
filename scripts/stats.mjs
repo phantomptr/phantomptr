@@ -167,7 +167,11 @@ for (let i = 1; i < history.length; i++) {
 }
 const trend = [...perDay].sort((a, b) => a[0].localeCompare(b[0]));
 
-const stats = { generated: now.toISOString(), totals, repos, community, platforms, checks, status, log, trend: trend.slice(-30), calendar };
+// When each release of the last 30 days shipped (seconds): the page counts the ones a returning
+// visitor has not seen, and the log above only holds the newest few.
+const recent = shipped.filter((r) => now - Date.parse(r.at) < 30 * DAY).map((r) => Math.floor(Date.parse(r.at) / 1000));
+
+const stats = { generated: now.toISOString(), totals, repos, community, platforms, checks, status, log, recent, trend: trend.slice(-30), calendar };
 write("data/stats.json", `${JSON.stringify(stats, null, 2)}\n`);
 
 // ── The same numbers, for other readers ────────────────────────────────────
@@ -266,13 +270,16 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
       .join("\n")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
+    // The headline of the release, as the homepage shows it; without one, its notes with the
+    // comments and headings taken out (they are markup for GitHub, not words for a reader).
+    const said = notes.replace(/<!--[\s\S]*?-->/g, "").replace(/^#+ .*$/gm, "").replace(/\n{2,}/g, "\n").trim();
     return `  <entry>
     <id>${x(r.url)}</id>
     <title>${x(`${PROJECTS[r.repo].name} ${r.tag}`)}</title>
     <link href="${x(r.url)}" />
     <updated>${r.at}</updated>
     <category term="${r.repo}" />
-    <summary>${text(notes.length > 600 ? `${notes.slice(0, 600)}…` : notes || `${PROJECTS[r.repo].name} ${r.tag}`)}</summary>
+    <summary>${text(gist(r.notes) ?? (said.length > 300 ? `${said.slice(0, 300)}…` : said || `${PROJECTS[r.repo].name} ${r.tag}`))}</summary>
   </entry>`;
   });
   write(

@@ -199,8 +199,11 @@ const TROPHIES = {
   quest: "return 0",
   curl: "curl",
   source: "view-source:",
+  daily: "-Wall",
   pad: "P1", // needs a controller, so the last one ("all") does not wait for it
+  streak: "-Werror", // seven days of the daily bug: it takes a week, so "all" does not wait for it either
 };
+const BONUS = new Set(["pad", "streak"]);
 const trophies = (() => {
   const KEY = "phantomptr.site.trophies";
   const got = new Set();
@@ -216,8 +219,8 @@ const trophies = (() => {
     if (!btn) return;
     const num = new Intl.NumberFormat(lang);
     $("trophies-n").textContent = `${num.format(count())}/${num.format(total)}`;
+    // The button is named by the count it shows; the title says what the count is of.
     btn.title = t("trophy.count", "{n} of {total} trophies", { n: num.format(count()), total: num.format(total) });
-    btn.setAttribute("aria-label", btn.title);
     btn.hidden = false;
   };
   const tell = (id) => {
@@ -230,7 +233,7 @@ const trophies = (() => {
     got.add(id);
     tell(id);
     sound.play("trophy");
-    if (Object.keys(TROPHIES).every((k) => k === "pad" || got.has(k)) && !got.has("all")) {
+    if (Object.keys(TROPHIES).every((k) => BONUS.has(k) || got.has(k)) && !got.has("all")) {
       got.add("all");
       confetti();
       tell("all");
@@ -468,6 +471,21 @@ function showRepo(repo, { stars: n, latest, downloads }) {
   if (d && downloads >= 100) d.textContent = `↓ ${compact(downloads)}`;
 }
 
+// When this browser was last here, before this visit (0: never, or it does not say). A visit
+// lasts until the site has been left alone for an hour, so a reload is not a return.
+const lastVisit = (() => {
+  const KEY = "phantomptr.site.seen";
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY)) ?? {};
+    const at = Number(saved.at) || 0;
+    const before = Date.now() - at > 3600e3 ? at : Number(saved.prev) || 0;
+    localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), prev: before }));
+    return before;
+  } catch {
+    return 0;
+  }
+})();
+
 ready.then(async () => {
   if (!$("projects-title") && !$("log-list")) return; // the homepage, or a page with "Shipped lately" (now)
   const stats = await statsFile;
@@ -485,8 +503,17 @@ ready.then(async () => {
     if ($("crates-ava1") && stats.community?.crates >= 100) $("crates-ava1").textContent = `↓ ${compact(stats.community.crates)}`;
     const list = $("log-list");
     if (list && stats.log.length) {
+      // What shipped since this browser was last here: a count by the heading, a dot on each.
+      const fresh = lastVisit ? (stats.recent ?? stats.log.map((r) => Date.parse(r.at) / 1000)).filter((s) => s * 1000 > lastVisit).length : 0;
+      if (fresh && $("log-new")) {
+        // Beyond the 30 days the list covers there were more: "150+".
+        const more = stats.recent && lastVisit < Date.parse(stats.generated) - 30 * 86400e3 ? "+" : "";
+        $("log-new").textContent = t("log.new", "New since your last visit: {n}", { n: new Intl.NumberFormat(lang).format(fresh) + more });
+        $("log-new").hidden = false;
+      }
       for (const r of stats.log) {
         const li = document.createElement("li");
+        if (lastVisit && Date.parse(r.at) > lastVisit) li.className = "fresh";
         const a = document.createElement("a");
         if (!/^https:\/\/github\.com\/phantomptr\//.test(r.url)) continue; // a release is on GitHub, or it is not shown
         a.href = r.url;
@@ -610,6 +637,28 @@ const terminal = async (line) => {
 {
   const open = () => terminal();
   $("trophies")?.addEventListener("click", () => terminal("trophies"));
+  // The daily bug (daily.js, in the terminal): the footer opens it, and wears a tick once
+  // today's has been answered.
+  const daily = $("daily");
+  if (daily) {
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const mark = () => {
+      const d = new Date();
+      let day;
+      try {
+        day = JSON.parse(localStorage.getItem("phantomptr.site.daily"))?.day;
+      } catch {
+        /* no storage: never done */
+      }
+      $("daily-done").hidden = day !== `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    };
+    daily.addEventListener("click", () => terminal("daily"));
+    addEventListener("phantomptr:daily", mark);
+    ready.then(() => {
+      mark();
+      daily.hidden = false;
+    });
+  }
   ready.then(() => {
     const btn = document.createElement("button");
     btn.type = "button";

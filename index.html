@@ -282,8 +282,8 @@
         </div>
         <a class="shot" href="https://ps5upload.phantomptr.com/" data-site="ps5upload" tabindex="-1">
           <picture>
-            <source srcset="assets/shots/ps5upload-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="assets/shots/ps5upload-light.webp" data-i18n-attr="alt:alt.play" alt="Play: a PS5 game streamed into PS5Upload on a computer, with its controls bar." width="1920" height="1200" loading="lazy" decoding="async" />
+            <source srcset="assets/shots/ps5upload-dark-640.webp 640w, assets/shots/ps5upload-dark-1280.webp 1280w, assets/shots/ps5upload-dark.webp 1920w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" media="(prefers-color-scheme: dark)" />
+            <img src="assets/shots/ps5upload-light.webp" srcset="assets/shots/ps5upload-light-640.webp 640w, assets/shots/ps5upload-light-1280.webp 1280w, assets/shots/ps5upload-light.webp 1920w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" data-i18n-attr="alt:alt.play" alt="Play: a PS5 game streamed into PS5Upload on a computer, with its controls bar." width="1920" height="1200" loading="lazy" decoding="async" />
           </picture>
         </a>
         <p data-i18n="ps5upload.text">
@@ -309,8 +309,8 @@
         </div>
         <a class="shot" href="https://ps4upload.phantomptr.com/" tabindex="-1">
           <picture>
-            <source srcset="assets/shots/ps4upload-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="assets/shots/ps4upload-light.webp" data-i18n-attr="alt:alt.ps4home" alt="Home: the PS4 is connected, with its temperatures, free space and the games installed lately." width="1600" height="1000" loading="lazy" decoding="async" />
+            <source srcset="assets/shots/ps4upload-dark-640.webp 640w, assets/shots/ps4upload-dark-1280.webp 1280w, assets/shots/ps4upload-dark.webp 1600w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" media="(prefers-color-scheme: dark)" />
+            <img src="assets/shots/ps4upload-light.webp" srcset="assets/shots/ps4upload-light-640.webp 640w, assets/shots/ps4upload-light-1280.webp 1280w, assets/shots/ps4upload-light.webp 1600w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" data-i18n-attr="alt:alt.ps4home" alt="Home: the PS4 is connected, with its temperatures, free space and the games installed lately." width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
         </a>
         <p data-i18n="ps4upload.text">
@@ -335,8 +335,8 @@
         </div>
         <a class="shot" href="https://ns2bench.phantomptr.com/" tabindex="-1">
           <picture>
-            <source srcset="assets/shots/ns2bench-dark.webp" media="(prefers-color-scheme: dark)" />
-            <img src="assets/shots/ns2bench-light.webp" data-i18n-attr="alt:alt.ns2bench" alt="NS2Bench showing the console's HOME menu with on-screen Joy-Con, the Driving and Video panels and logs" width="1600" height="1000" loading="lazy" decoding="async" />
+            <source srcset="assets/shots/ns2bench-dark-640.webp 640w, assets/shots/ns2bench-dark-1280.webp 1280w, assets/shots/ns2bench-dark.webp 1600w" sizes="(min-width: 1100px) min(30vw, 380px), (min-width: 760px) 46vw, 92vw" media="(prefers-color-scheme: dark)" />
+            <img src="assets/shots/ns2bench-light.webp" srcset="assets/shots/ns2bench-light-640.webp 640w, assets/shots/ns2bench-light-1280.webp 1280w, assets/shots/ns2bench-light.webp 1600w" sizes="(min-width: 1100px) min(30vw, 380px), (min-width: 760px) 46vw, 92vw" data-i18n-attr="alt:alt.ns2bench" alt="NS2Bench showing the console's HOME menu with on-screen Joy-Con, the Driving and Video panels and logs" width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
         </a>
         <p data-i18n="ns2bench.text">
@@ -363,7 +363,7 @@
           </div>
         </div>
         <a class="shot" href="https://ps5term.phantomptr.com/" tabindex="-1">
-          <img src="assets/shots/ps5term.webp" data-i18n-attr="alt:alt.shell" alt="PS5Term on a PS5: a Linux shell running uname, free, curl over HTTPS and df." width="1920" height="1080" loading="lazy" decoding="async" />
+          <img src="assets/shots/ps5term.webp" srcset="assets/shots/ps5term-640.webp 640w, assets/shots/ps5term-1280.webp 1280w, assets/shots/ps5term.webp 1920w" sizes="(min-width: 1100px) min(30vw, 380px), (min-width: 760px) 46vw, 92vw" data-i18n-attr="alt:alt.shell" alt="PS5Term on a PS5: a Linux shell running uname, free, curl over HTTPS and df." width="1920" height="1080" loading="lazy" decoding="async" />
         </a>
         <p data-i18n="ps5term.text">
           A terminal for a jailbroken PS5, right on the console's screen: a native shell for the
@@ -441,7 +441,7 @@
 
     <div class="duo">
     <section aria-labelledby="log-title" id="log" hidden>
-      <h2 id="log-title" data-i18n="log.title">Shipped lately</h2>
+      <h2 id="log-title"><span data-i18n="log.title">Shipped lately</span> <span class="fresh-n" id="log-new" hidden></span> <a class="feed-link" href="/feed.xml" type="application/atom+xml">RSS</a></h2>
       <ol class="log card" id="log-list"></ol>
     </section>
 
@@ -489,8 +489,9 @@
       <span class="muted" data-i18n="foot.built">Built with caffeine, tokens, and a healthy fear of <code>undefined</code>.</span>
       <span class="muted shell-hint" data-i18n="shell.hint">Press <kbd>/</kbd> for a terminal.</span>
       <span class="muted" data-i18n="curl.hint">Or from your own terminal: <code>curl -L phantomptr.com/hi</code></span>
-      <span class="foot-links"><a href="/now" data-i18n="nowpage.heading">Now</a> · <a href="/uses" data-i18n="uses.heading">Uses</a> · <a href="/notes" data-i18n="notes.heading">Notes</a></span>
+      <span class="foot-links"><a href="/now" data-i18n="nowpage.heading">Now</a> · <a href="/uses" data-i18n="uses.heading">Uses</a> · <a href="/notes" data-i18n="notes.heading">Notes</a> · <a href="/feed.xml" type="application/atom+xml">RSS</a></span>
       <span class="muted" id="status" hidden></span>
+      <button class="trophies" type="button" id="daily" hidden><span aria-hidden="true">🐛</span><span data-i18n="daily.btn">Today's bug</span><span id="daily-done" hidden>✓</span></button>
       <button class="trophies" type="button" id="trophies" hidden><span aria-hidden="true">🏆</span><span id="trophies-n"></span></button>
     </footer>
   </main>
