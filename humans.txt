@@ -9,9 +9,6 @@ Discord: https://discord.gg/fzK3xddtrM (UndefinedLab)
 An AI or three, paid in tokens. A ghost, unpaid, hiding behind a card.
 
 /* SITE */
-Made of: HTML, CSS and JavaScript, by hand and by prompt. No framework, no build step.
-Hosted on: GitHub Pages, from https://github.com/phantomptr/phantomptr
-Numbers: read from GitHub once a day into /data/stats.json
 Languages: 21
 For terminals: curl -L phantomptr.com/hi
 For AI agents: /llms.txt

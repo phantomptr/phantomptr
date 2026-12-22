@@ -246,7 +246,7 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 
 - [Now](${SITE}/now): what PhantomPtr is working on these days
 - [Uses](${SITE}/uses): the consoles, computers, phones and AI models in use
-- [Notes](${SITE}/notes): short posts about how the projects and this site are made
+- [Notes](${SITE}/notes): short posts
 
 ## Machine-readable
 

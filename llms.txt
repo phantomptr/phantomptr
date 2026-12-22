@@ -34,7 +34,7 @@ Hiring, or need something built? I'm a full stack engineer who ships fast with A
 
 - [Now](https://phantomptr.com/now): what PhantomPtr is working on these days
 - [Uses](https://phantomptr.com/uses): the consoles, computers, phones and AI models in use
-- [Notes](https://phantomptr.com/notes): short posts about how the projects and this site are made
+- [Notes](https://phantomptr.com/notes): short posts
 
 ## Machine-readable
 
