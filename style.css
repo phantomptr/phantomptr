@@ -1183,3 +1183,221 @@ article.card:hover {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* The map over the projects: who, with what, to which console. The wires are drawn by app.js. */
+.map {
+  padding: 16px 18px 18px;
+}
+.map .map-lead {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+}
+.map-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  align-items: center;
+  justify-content: space-between;
+  column-gap: clamp(26px, 8vw, 90px);
+}
+.map-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.map-wires path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text) 24%, transparent);
+  stroke-width: 1.5;
+}
+.map-wires text {
+  fill: var(--muted);
+  stroke: var(--card);
+  stroke-width: 6px;
+  paint-order: stroke;
+  font-size: 10.5px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+.map-wires path.lit {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.map-wires text.lit {
+  fill: var(--accent);
+}
+.map-col {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+.map-node {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+}
+.map-node img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+.map-node:hover,
+.map-node.lit {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.map-node[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+.map-grid.picking .map-node:not(.lit) {
+  opacity: 0.4;
+}
+.map-grid.picking .map-wires > :not(.lit) {
+  opacity: 0.25;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-node,
+  .map-wires > * {
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  .map-wires path.lit {
+    animation: flow 0.8s linear infinite;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+[dir="rtl"] .map-wires path.lit {
+  animation-direction: reverse;
+}
+
+/* App downloads by platform: one thin bar, and each part's name and share under it. Six fixed
+ * colors, a step of their own for the dark page. */
+.platforms {
+  --p-windows: light-dark(#257de0, #338ced);
+  --p-mac: light-dark(#f47230, #e76624);
+  --p-linux: light-dark(#00b894, #00a888);
+  --p-android: light-dark(#f2a600, #d28e05);
+  --p-ios: light-dark(#ee7fac, #e24d8b);
+  --p-console: light-dark(#008a17, #0aac23);
+}
+.platforms .platforms-label {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+}
+.platforms-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+}
+.platforms-bar i {
+  min-width: 3px;
+  border-radius: 3px;
+}
+.platforms i[data-p="windows"] {
+  background: var(--p-windows);
+}
+.platforms i[data-p="mac"] {
+  background: var(--p-mac);
+}
+.platforms i[data-p="linux"] {
+  background: var(--p-linux);
+}
+.platforms i[data-p="android"] {
+  background: var(--p-android);
+}
+.platforms i[data-p="ios"] {
+  background: var(--p-ios);
+}
+.platforms i[data-p="console"] {
+  background: var(--p-console);
+}
+.platforms-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.platforms-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.platforms-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.platforms-key b {
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Under a release in "Shipped lately": what it was about. */
+.log li {
+  flex-wrap: wrap;
+}
+.log li p {
+  flex-basis: 100%;
+  margin: -6px 0 0;
+  font-size: 13.5px;
+  text-align: start;
+}
+[dir="rtl"] .log li p {
+  text-align: end;
+}
+
+/* The guestbook: the lines that were let in. */
+.guest .lead {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+}
+.guests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.guests li {
+  flex: 1 1 240px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.guests li p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.guests li a {
+  color: var(--muted);
+  font-size: 13px;
+}

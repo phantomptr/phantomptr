@@ -3,7 +3,8 @@
 // instead of by every visitor: the unauthenticated API allows 60 calls an hour per address, and
 // the page used to spend 7 a visit. One run writes everything that is made from those numbers:
 //
-//   data/stats.json    stars, downloads, latest releases, the release calendar, the download trend
+//   data/stats.json    stars, downloads, latest releases, the release calendar, the download trend,
+//                      downloads by platform, whether the sites answer
 //   data/history.json  one row a day: [when, downloads, stars]; the trend is made from it
 //   hi                 the site as a terminal card:  curl -L phantomptr.com/hi
 //   llms.txt           the site for AI agents (llmstxt.org)
@@ -53,7 +54,23 @@ const today = now.toISOString().slice(0, 10);
 
 // ── GitHub: stars, downloads, releases ─────────────────────────────────────
 
+/** What a release file is for: a platform, or null for what nobody installs (the update feed
+ *  the apps read, checksums, licenses). The operating systems are asked first: every file of
+ *  PS5Upload has "ps5" in its name. */
+function platform(name) {
+  if (/(^|[-.])(latest|altstore)\.json$|^LICENSE|^NOTICE|LICENSES|SHA256SUMS|\.sha256$|\.sig$/i.test(name)) return null;
+  if (/android|\.apk$/i.test(name)) return "android";
+  if (/[-_.]ios[-_.]|\.ipa$/i.test(name)) return "ios";
+  if (/[-_.]win(dows)?[-_.]|\.exe$|\.msi$/i.test(name)) return "windows";
+  if (/[-_.]mac(os)?[-_.]|\.dmg$/i.test(name)) return "mac";
+  if (/linux|\.AppImage$|\.deb$|\.rpm$/i.test(name)) return "linux";
+  if (/\.pkg$|\.elf$|^PS5Term-|-Play-/i.test(name)) return "console";
+  return "other"; // source archives, board firmware
+}
+
 const repos = {};
+const platforms = { windows: 0, mac: 0, linux: 0, android: 0, ios: 0, console: 0, other: 0 };
+let checks = 0; // downloads of the files nobody installs, mostly the apps asking for updates
 const shipped = []; // every release of every project, newest first
 for (const name of Object.keys(PROJECTS)) {
   const repo = await api(`repos/${OWNER}/${name}`);
@@ -64,6 +81,13 @@ for (const name of Object.keys(PROJECTS)) {
     if (batch.length < 100) break;
   }
   const downloads = releases.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0);
+  for (const r of releases) {
+    for (const a of r.assets) {
+      const p = platform(a.name);
+      if (p) platforms[p] += a.download_count;
+      else checks += a.download_count;
+    }
+  }
   repos[name] = { stars: repo.stargazers_count, forks: repo.forks_count, downloads, releases: releases.length, latest: releases[0]?.tag_name ?? null };
   for (const r of releases) shipped.push({ repo: name, tag: r.tag_name, at: r.published_at, url: r.html_url, notes: r.body ?? "" });
 }
@@ -74,7 +98,17 @@ const seen = {};
 const log = shipped
   .filter((r) => (seen[r.repo] = (seen[r.repo] ?? 0) + 1) <= 2)
   .slice(0, 6)
-  .map(({ repo, tag, at, url }) => ({ repo, tag, at, url }));
+  .map(({ repo, tag, at, url, notes }) => ({ repo, tag, at, url, note: gist(notes) }));
+
+/** What a release was about, in its own words: the first bold line of its notes ("- **Play no
+ *  longer stutters.** When ..."), or else its first list item, without the Markdown. */
+function gist(notes) {
+  const text = notes.replace(/\r/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  const found = text.match(/^\s*[-*] \*\*(.+?)\*\*/m)?.[1] ?? text.match(/^\s*[-*] (.+(?:\n {2,}\S.*)*)/m)?.[1]?.replace(/\n\s+/g, " ").split(/(?<=[.!?]) /)[0];
+  if (!found) return null;
+  const plain = found.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*_]/g, "").replace(/\s+/g, " ").trim().replace(/[.:]$/, "");
+  return plain.length > 140 ? `${plain.slice(0, 139).trimEnd()}…` : plain;
+}
 
 // Releases a day for the last 53 weeks (UTC days; only the days something shipped).
 const calendar = {};
@@ -93,6 +127,18 @@ const community = {
   discord: await soft(before.community?.discord, async () => (await get(`https://discord.com/api/v10/invites/${DISCORD_INVITE}?with_counts=true`)).approximate_member_count),
   crates: await soft(before.community?.crates, async () => (await get("https://crates.io/api/v1/crates/ava1")).crate.downloads),
 };
+
+// Do the sites answer? Asked once a day, so it says "when last checked", not "now".
+const SITES = ["phantomptr.com", "ps5upload.phantomptr.com", "ps4upload.phantomptr.com", "ns2bench.phantomptr.com", "ps5term.phantomptr.com"];
+const status = { checked: now.toISOString(), sites: {} };
+for (const host of SITES) {
+  try {
+    const res = await fetch(`https://${host}/`, { headers: { "User-Agent": "site-stats" }, signal: AbortSignal.timeout(15000) });
+    status.sites[host] = res.ok;
+  } catch {
+    status.sites[host] = false;
+  }
+}
 
 // ── The trend: downloads a day, from one row of history a day ──────────────
 
@@ -115,7 +161,7 @@ for (let i = 1; i < history.length; i++) {
 }
 const trend = [...perDay].sort((a, b) => a[0].localeCompare(b[0]));
 
-const stats = { generated: now.toISOString(), totals, repos, community, log, trend: trend.slice(-30), calendar };
+const stats = { generated: now.toISOString(), totals, repos, community, platforms, checks, status, log, trend: trend.slice(-30), calendar };
 write("data/stats.json", `${JSON.stringify(stats, null, 2)}\n`);
 
 // ── The same numbers, for other readers ────────────────────────────────────

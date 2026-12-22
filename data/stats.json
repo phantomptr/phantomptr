@@ -1,29 +1,29 @@
 {
-  "generated": "2026-12-22T00:49:36.698Z",
+  "generated": "2026-12-22T01:19:42.364Z",
   "totals": {
     "stars": 1894,
-    "downloads": 2359392,
+    "downloads": 2359862,
     "releases": 412
   },
   "repos": {
     "ps5upload": {
       "stars": 1843,
       "forks": 122,
-      "downloads": 2345502,
+      "downloads": 2345961,
       "releases": 321,
       "latest": "v13.1.52"
     },
     "ps4upload": {
       "stars": 37,
       "forks": 4,
-      "downloads": 9670,
+      "downloads": 9676,
       "releases": 34,
       "latest": "v0.0.35"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2939,
+      "downloads": 2944,
       "releases": 37,
       "latest": "v0.0.38"
     },
@@ -43,45 +43,71 @@
     }
   },
   "community": {
-    "discord": 1538,
+    "discord": 1539,
     "crates": 18451
+  },
+  "platforms": {
+    "windows": 643774,
+    "mac": 123524,
+    "linux": 131251,
+    "android": 150093,
+    "ios": 15823,
+    "console": 110650,
+    "other": 233
+  },
+  "checks": 1184514,
+  "status": {
+    "checked": "2026-12-22T01:19:42.364Z",
+    "sites": {
+      "phantomptr.com": true,
+      "ps5upload.phantomptr.com": true,
+      "ps4upload.phantomptr.com": true,
+      "ns2bench.phantomptr.com": true,
+      "ps5term.phantomptr.com": true
+    }
   },
   "log": [
     {
       "repo": "ps4upload",
       "tag": "v0.0.35",
       "at": "2026-12-21T23:31:44Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35"
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35",
+      "note": "A Play Together picture that freezes on an iPhone starts again by itself"
     },
     {
       "repo": "ps5upload",
       "tag": "v13.1.52",
       "at": "2026-12-21T07:40:50Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52"
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52",
+      "note": "Play lowers the picture quality a little instead of getting choppy"
     },
     {
       "repo": "ps4upload",
       "tag": "v0.0.34",
       "at": "2026-12-21T03:22:40Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34"
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34",
+      "note": "Split packages install"
     },
     {
       "repo": "ps5upload",
       "tag": "v13.1.51",
       "at": "2026-12-21T02:01:07Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51"
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51",
+      "note": "Split packages install (#1295)"
     },
     {
       "repo": "ns2bench",
       "tag": "v0.0.38",
       "at": "2026-12-16T21:10:40Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.38"
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.38",
+      "note": "No more notifications while the console sleeps"
     },
     {
       "repo": "ava1",
       "tag": "v1.0.18",
       "at": "2026-12-14T10:07:46Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.18"
+      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.18",
+      "note": "A JobOpen of a session that has ended changes nothing"
     }
   ],
   "trend": [
@@ -203,7 +229,7 @@
     ],
     [
       "2026-12-21",
-      26690
+      26518
     ]
   ],
   "calendar": {

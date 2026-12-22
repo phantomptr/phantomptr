@@ -1,0 +1,32 @@
+# The guestbook on the site (data/guestbook.json). A line is let in by putting the label
+# "guestbook" on its issue, which only someone who can triage this repository can do; taking the
+# label off, or deleting the issue, takes the line out again.
+name: guestbook
+on:
+  issues:
+    types: [labeled, unlabeled, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: read
+concurrency: stats # the same queue as the daily numbers: both push to main
+jobs:
+  guestbook:
+    if: github.event_name == 'workflow_dispatch' || github.event.action == 'deleted' || github.event.label.name == 'guestbook'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/guestbook.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if the guestbook changed
+        run: |
+          git add data/guestbook.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Guestbook"
+          git push

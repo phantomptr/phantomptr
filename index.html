@@ -239,6 +239,29 @@
     <section aria-labelledby="projects-title">
       <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
 
+      <div class="card map" id="map">
+        <p class="map-lead" data-i18n="map.lead">What's on your desk? Pick anything to see what goes with it.</p>
+        <div class="map-grid" id="map-grid">
+          <svg class="map-wires" id="map-wires" aria-hidden="true"></svg>
+          <div class="map-col">
+            <button type="button" class="map-node" data-node="you" data-i18n="map.you">💻 You</button>
+            <button type="button" class="map-node" data-node="friends" data-i18n="map.friends">🎮 Friends</button>
+            <button type="button" class="map-node" data-node="agents" data-i18n="map.agents">🤖 AI agents</button>
+          </div>
+          <div class="map-col">
+            <a class="map-node" href="#ps5upload" data-node="ps5upload"><img src="assets/ps5upload.png" alt="" width="20" height="20" />PS5Upload</a>
+            <a class="map-node" href="#ps4upload" data-node="ps4upload"><img src="assets/ps4upload.svg" alt="" width="20" height="20" />PS4Upload</a>
+            <a class="map-node" href="#ps5term" data-node="ps5term"><img src="assets/ps5term.svg" alt="" width="20" height="20" />PS5Term</a>
+            <a class="map-node" href="#ns2bench" data-node="ns2bench"><img src="assets/ns2bench.svg" alt="" width="20" height="20" />NS2Bench</a>
+          </div>
+          <div class="map-col">
+            <button type="button" class="map-node" data-node="ps5">PS5</button>
+            <button type="button" class="map-node" data-node="ps4">PS4</button>
+            <button type="button" class="map-node" data-node="switch2">Switch 2</button>
+          </div>
+        </div>
+      </div>
+
       <article class="card featured" id="ps5upload">
         <div class="card-head">
           <img src="assets/ps5upload.png" alt="" width="56" height="56" />
@@ -387,8 +410,8 @@
       <p class="activity" id="activity" hidden></p>
     </section>
 
-    <section aria-labelledby="log-title" id="log" hidden>
-      <h2 id="log-title" data-i18n="log.title">Shipped lately</h2>
+    <section aria-labelledby="numbers-title" id="numbers" hidden>
+      <h2 id="numbers-title" data-i18n="numbers.title">By the numbers</h2>
       <div class="cal card" id="cal" hidden>
         <div class="cal-map" id="cal-map">
           <div class="cal-months" id="cal-months" aria-hidden="true"></div>
@@ -399,6 +422,15 @@
           <p class="cal-key" aria-hidden="true"><span data-i18n="cal.less">Less</span><i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><span data-i18n="cal.more">More</span></p>
         </div>
       </div>
+      <div class="card platforms" id="platforms" hidden>
+        <p class="platforms-label" data-i18n="platforms.label">App downloads, by platform</p>
+        <div class="platforms-bar" id="platforms-bar" aria-hidden="true"></div>
+        <ul class="platforms-key" id="platforms-key"></ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="log-title" id="log" hidden>
+      <h2 id="log-title" data-i18n="log.title">Shipped lately</h2>
       <ol class="log card" id="log-list"></ol>
     </section>
 
@@ -427,11 +459,23 @@
       </div>
     </section>
 
+    <section aria-labelledby="guest-title">
+      <h2 id="guest-title" data-i18n="guest.title">Guestbook</h2>
+      <div class="card guest">
+        <p class="lead" data-i18n="guest.lead">Leave a ghost behind: say hi, or tell me what you did with one of these. It is signed with your GitHub name, and I read each one before it appears here.</p>
+        <ul class="guests" id="guests" hidden></ul>
+        <div class="actions">
+          <a class="btn" href="https://github.com/phantomptr/phantomptr/issues/new?template=guestbook.yml" data-i18n="guest.btn">👻 Sign the guestbook</a>
+        </div>
+      </div>
+    </section>
+
     <footer class="foot">
       <span>© <span id="year">2026</span> PhantomPtr</span>
       <span class="muted" data-i18n="foot.built">Built with caffeine, tokens, and a healthy fear of <code>undefined</code>.</span>
       <span class="muted shell-hint" data-i18n="shell.hint">Press <kbd>/</kbd> for a terminal.</span>
       <span class="muted" data-i18n="curl.hint">Or from your own terminal: <code>curl -L phantomptr.com/hi</code></span>
+      <span class="muted" id="status" hidden></span>
       <button class="trophies" type="button" id="trophies" hidden><span aria-hidden="true">🏆</span><span id="trophies-n"></span></button>
     </footer>
   </main>

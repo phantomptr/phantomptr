@@ -85,6 +85,8 @@ const COMMANDS = {
       ["play", "a short adventure in the heap"],
       ["top, git log", "the projects, by the numbers"],
       ["theme <mode>", "dark, light or system"],
+      ["sound <on|off>", "bleeps, off unless you ask"],
+      ["ping [project]", "do the sites answer?"],
       ["curl", "this site, for your real terminal"],
       ["fortune", "wisdom from the trenches"],
       ["neofetch", "because every terminal has one"],
@@ -235,9 +237,27 @@ const COMMANDS = {
       print(`    ${body}`);
     }
   },
-  ping(arg) {
-    print(`PING ${arg || "phantomptr.com"}: 1 packet transmitted, 1 received.`);
-    print("The page you are reading is the reply.", "dim");
+  // A real one, as far as a browser can: it asks each site for its front page and times the answer.
+  async ping(arg) {
+    const all = ["phantomptr.com", ...Object.values(PROJECTS).map((p) => new URL(p.url).host).filter((h) => h.endsWith(".phantomptr.com"))];
+    const hosts = arg ? all.filter((h) => h === arg || h.startsWith(`${arg}.`)) : all;
+    if (!hosts.length) return print(`ping: ${arg}: not one of mine. Try ${all.map((h) => h.split(".")[0]).join(", ")}.`, "err");
+    for (const host of hosts) {
+      const start = performance.now();
+      try {
+        await fetch(`https://${host}/`, { mode: "no-cors", cache: "no-store" });
+        print(`reply from ${host}: time=${Math.round(performance.now() - start)} ms`);
+      } catch {
+        print(`${host}: no reply. Works until it doesn't.`, "err");
+      }
+      out.scrollTop = out.scrollHeight;
+    }
+  },
+  sound(arg) {
+    const mode = (arg || "").toLowerCase();
+    if (mode !== "on" && mode !== "off") return print(`sound: ${ctx.sound.get() ? "on" : "off"}. One of on, off.`);
+    ctx.sound.set(mode === "on");
+    print(mode === "on" ? "Sound on: catching, trophies, the code. Quiet again with sound off." : "Quiet.");
   },
   make(arg) {
     if (arg === "coffee") return COMMANDS.coffee();

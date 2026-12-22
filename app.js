@@ -95,6 +95,65 @@ const ready = loadWords().then(() => {
 
 if ($("year")) $("year").textContent = String(new Date().getFullYear());
 
+/** "winter" in the last weeks of the year, "halloween" around the end of October, "" the rest
+ *  of it. ?season=halloween shows one out of season. */
+const season = (() => {
+  const asked = new URLSearchParams(location.search).get("season");
+  if (asked !== null) return asked;
+  const now = new Date();
+  const [month, day] = [now.getMonth() + 1, now.getDate()];
+  if ((month === 12 && day >= 15) || (month === 1 && day === 1)) return "winter";
+  if ((month === 10 && day >= 25) || (month === 11 && day === 1)) return "halloween";
+  return "";
+})();
+
+// Sound: silent until the terminal's "sound on", and kept that way in this browser. A few
+// square-wave notes, made here: nothing is downloaded.
+const sound = (() => {
+  const KEY = "phantomptr.site.sound";
+  const TUNES = { catch: [660, 880], trophy: [523, 659, 784, 1047], party: [392, 523, 659, 784, 1047, 1319], plug: [220, 165], done: [523, 784] };
+  let on = false;
+  let audio;
+  try {
+    on = localStorage.getItem(KEY) === "on";
+  } catch {
+    /* no storage: off */
+  }
+  const play = (tune) => {
+    if (!on) return;
+    try {
+      audio ??= new AudioContext();
+      TUNES[tune].forEach((hz, i) => {
+        const at = audio.currentTime + i * 0.09;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = "square";
+        osc.frequency.value = hz;
+        gain.gain.setValueAtTime(0.05, at);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.12);
+        osc.connect(gain).connect(audio.destination);
+        osc.start(at);
+        osc.stop(at + 0.13);
+      });
+    } catch {
+      /* no audio here */
+    }
+  };
+  return {
+    play,
+    get: () => on,
+    set(value) {
+      on = value;
+      try {
+        localStorage.setItem(KEY, on ? "on" : "off");
+      } catch {
+        /* this page only */
+      }
+      play("done");
+    },
+  };
+})();
+
 // One line at the bottom of the page for what just happened (a caught ghost, a trophy). They
 // take turns; `now` puts a line in front of the ones still waiting. Nothing is said only here:
 // the trophies are counted in the footer and listed by the terminal.
@@ -170,6 +229,7 @@ const trophies = (() => {
     if (!(id in TROPHIES) || got.has(id)) return;
     got.add(id);
     tell(id);
+    sound.play("trophy");
     if (Object.keys(TROPHIES).every((k) => k === "pad" || got.has(k)) && !got.has("all")) {
       got.add("all");
       confetti();
@@ -349,6 +409,48 @@ function showCalendar(calendar, generated) {
   if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
 }
 
+/** Downloads of the apps by platform: one thin bar, and under it each part's name and share. */
+function showPlatforms(platforms) {
+  const box = $("platforms");
+  if (!box || !platforms) return;
+  const NAMES = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android", ios: "iPhone", console: "PS5 · PS4" };
+  const parts = Object.keys(NAMES).map((key) => [key, platforms[key] ?? 0]).filter(([, n]) => n > 0);
+  const total = parts.reduce((n, [, v]) => n + v, 0);
+  if (!total) return;
+  const share = new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: 0 });
+  $("platforms-bar").replaceChildren(
+    ...parts.map(([key, n]) => {
+      const part = document.createElement("i");
+      part.dataset.p = key;
+      part.style.flexGrow = n;
+      return part;
+    }),
+  );
+  $("platforms-key").replaceChildren(
+    ...parts.map(([key, n]) => {
+      const li = document.createElement("li");
+      const swatch = document.createElement("i");
+      swatch.dataset.p = key;
+      const figure = document.createElement("b");
+      figure.textContent = n / total < 0.01 ? `<${share.format(0.01)}` : share.format(n / total);
+      li.append(swatch, NAMES[key], figure);
+      return li;
+    }),
+  );
+  box.hidden = false;
+}
+
+/** The footer's status: did the sites answer the last time the daily run asked? */
+function showStatus(status) {
+  const el = $("status");
+  if (!el || !status?.sites) return;
+  const hosts = Object.keys(status.sites);
+  const down = hosts.filter((h) => !status.sites[h]);
+  el.textContent = down.length ? t("status.down", "🔴 Not working, last I checked: {sites}", { sites: down.join(", ") }) : t("status.up", "🟢 Still working, last I checked");
+  el.title = t("status.checked", "{n} of {total} sites answered, {when}", { n: hosts.length - down.length, total: hosts.length, when: ago(new Date(status.checked)) });
+  el.hidden = false;
+}
+
 // Stars, downloads, versions and the latest releases come from data/stats.json, which
 // scripts/stats.mjs rewrites every day (.github/workflows/stats.yml): one same-origin file
 // instead of six GitHub API calls a visit. If the file is missing or more than a week old,
@@ -392,11 +494,24 @@ ready.then(async () => {
         time.dateTime = r.at;
         time.textContent = ago(new Date(r.at));
         li.append(a, time);
+        // What the release was about, in the words of its own notes (English, like the notes).
+        if (r.note) {
+          const note = document.createElement("p");
+          note.textContent = r.note;
+          note.lang = "en";
+          note.dir = "ltr";
+          li.append(note);
+        }
         list.append(li);
       }
       $("log").hidden = false;
-      showCalendar(stats.calendar, stats.generated);
     }
+    if ($("numbers")) {
+      $("numbers").hidden = false; // before the calendar is drawn: it measures its room
+      showCalendar(stats.calendar, stats.generated);
+      showPlatforms(stats.platforms);
+    }
+    showStatus(stats.status);
   }
   if (fresh) return;
   for (const repo of Object.keys(REPOS)) {
@@ -486,7 +601,7 @@ ready.then(() => {
 // `line` is a command to run in it straight away (the footer's trophies open it with "trophies").
 const terminal = async (line) => {
   try {
-    await (await import("/shell.js")).openShell({ lang, langs: LANGS.map(([c]) => c), stats: await statsFile, trophies, scheme }, line);
+    await (await import("/shell.js")).openShell({ lang, langs: LANGS.map(([c]) => c), stats: await statsFile, trophies, scheme, sound }, line);
   } catch {
     /* offline: no terminal */
   }
@@ -563,7 +678,7 @@ function confetti() {
   box.setAttribute("aria-hidden", "true");
   for (let i = 0; i < 40; i++) {
     const bit = document.createElement("span");
-    bit.textContent = i % 8 === 0 ? "☕" : ["*", "&", "->", "**", "0x"][i % 5];
+    bit.textContent = i % 8 === 0 ? (season === "halloween" ? "🎃" : "☕") : ["*", "&", "->", "**", "0x"][i % 5];
     bit.style.cssText = `left:${Math.random() * 100}%;--d:${Math.random() * 0.8}s;--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg;--c:${["#5eb0ff", "#8a7dff", "#ff6b68", "#5eead4"][i % 4]}`;
     box.append(bit);
   }
@@ -577,7 +692,7 @@ function confetti() {
   const intro = document.querySelector(".intro");
   if (intro && $("dock")) {
     const TOTAL = 5;
-    const QUIPS = ["*ptr", "0xDEADBEEF", "SIGSEGV", "use-after-free", "free(ghost)"];
+    const QUIPS = season === "halloween" ? ["boo", "0xB00", "trick || treat", "RIP *ptr", "BOO"] : ["*ptr", "0xDEADBEEF", "SIGSEGV", "use-after-free", "free(ghost)"];
     let caught = 0;
     let spots = [];
     let last = null;
@@ -587,10 +702,12 @@ function confetti() {
     ghost.innerHTML = `<svg viewBox="120 90 272 360" aria-hidden="true"><defs><linearGradient id="ghost-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eb0ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#ff6b68"/></linearGradient></defs><path d="M136 250C136 160 190 104 256 104s120 56 120 146v160q-20 30-40 0t-40 0-40 0-40 0-40 0-40 0Z" fill="url(#ghost-g)"/><g class="ghost-eyes" fill="none" stroke="#0b1120" stroke-width="15" stroke-linecap="round"><path d="M212 228v48m-21-36 42 24m-42 0 42-24M300 228v48m-21-36 42 24m-42 0 42-24"/></g></svg>`;
     const eyes = ghost.querySelector(".ghost-eyes");
     const speak = (text) => say(text, true);
-    // A hat for the last weeks of the year.
-    const day = new Date();
-    if ((day.getMonth() === 11 && day.getDate() >= 15) || (day.getMonth() === 0 && day.getDate() === 1)) {
+    // A hat for the last weeks of the year; around Halloween a pointed one, and pumpkin colors.
+    if (season === "winter") {
       ghost.firstChild.insertAdjacentHTML("beforeend", `<path d="M150 186C176 92 262 44 336 86c38 22 58 62 60 110-22-44-52-62-86-56Z" fill="#e5484d"/><circle cx="398" cy="204" r="22" fill="#fff"/><path d="M146 196q110-70 196-56" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>`);
+    } else if (season === "halloween") {
+      ghost.querySelectorAll("stop").forEach((stop, i) => stop.setAttribute("stop-color", ["#ffb347", "#ff7a1a", "#8a3ffc"][i]));
+      ghost.firstChild.insertAdjacentHTML("beforeend", `<path d="M190 168 268 22l62 132Z" fill="#1b1030"/><path d="M140 180q118-52 236-8" fill="none" stroke="#1b1030" stroke-width="30" stroke-linecap="round"/><path d="M206 140q56-20 112-4" fill="none" stroke="#ff7a1a" stroke-width="14"/>`);
     }
     const home = () => {
       ghost.classList.remove("hiding");
@@ -609,6 +726,7 @@ function confetti() {
       last.prepend(ghost);
     };
     ghost.addEventListener("click", (e) => {
+      sound.play("catch");
       const quip = QUIPS[caught % QUIPS.length];
       caught++;
       if (caught >= TOTAL) {
@@ -644,6 +762,97 @@ function confetti() {
       home();
     });
   }
+}
+
+// The map over the projects: who uses what, and which console it talks to. Pick a box and the
+// rest steps back. The wires are drawn between the boxes wherever the layout has put them.
+{
+  const grid = $("map-grid");
+  if (grid) {
+    // "from to", and what the wire is called where it has a name: AVA1 is the wire itself.
+    const WIRES = ["you ps5upload", "you ps4upload", "you ps5term", "you ns2bench", "friends ps5upload", "agents ns2bench", "ps5upload ps5 AVA1", "ps4upload ps4 AVA1", "ps5term ps5", "ns2bench switch2"].map((w) => w.split(" "));
+    const SVG = "http://www.w3.org/2000/svg";
+    const wires = $("map-wires");
+    const nodes = [...grid.querySelectorAll("[data-node]")];
+    const node = (id) => nodes.find((n) => n.dataset.node === id);
+    let pinned = null; // chosen with a click
+    let shown = null; // under the pointer or the focus, or the pinned one
+    const paint = () => {
+      const near = new Set(shown ? [shown, ...WIRES.filter(([a, b]) => a === shown || b === shown).flat()] : []);
+      grid.classList.toggle("picking", Boolean(shown));
+      for (const n of nodes) {
+        n.classList.toggle("lit", near.has(n.dataset.node));
+        if (n.tagName === "BUTTON") n.setAttribute("aria-pressed", String(n.dataset.node === pinned));
+      }
+      for (const wire of wires.children) wire.classList.toggle("lit", wire.dataset.ends.split(" ").includes(shown));
+    };
+    const draw = () => {
+      const box = grid.getBoundingClientRect();
+      wires.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      wires.replaceChildren();
+      for (const [a, b, label] of WIRES) {
+        const [from, to] = [node(a).getBoundingClientRect(), node(b).getBoundingClientRect()];
+        const forward = from.left < to.left; // right-to-left pages have the columns the other way
+        const [x1, x2] = [(forward ? from.right : from.left) - box.left, (forward ? to.left : to.right) - box.left];
+        const [y1, y2] = [from.top + from.height / 2 - box.top, to.top + to.height / 2 - box.top];
+        const mid = (x1 + x2) / 2;
+        const path = document.createElementNS(SVG, "path");
+        path.setAttribute("d", `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`);
+        path.dataset.ends = `${a} ${b}`;
+        wires.append(path);
+        if (!label || Math.abs(x2 - x1) < 60) continue; // on a phone there is no room for the name
+        const text = document.createElementNS(SVG, "text");
+        text.textContent = label;
+        text.setAttribute("x", mid);
+        text.setAttribute("y", (y1 + y2) / 2 + 4);
+        text.dataset.ends = `${a} ${b}`;
+        wires.append(text);
+      }
+      paint();
+    };
+    const show = (id) => {
+      shown = id ?? pinned;
+      paint();
+    };
+    grid.addEventListener("pointerover", (e) => show(e.target.closest("[data-node]")?.dataset.node));
+    grid.addEventListener("pointerleave", () => show(null));
+    grid.addEventListener("focusin", (e) => show(e.target.closest("[data-node]")?.dataset.node));
+    grid.addEventListener("focusout", () => show(null));
+    grid.addEventListener("click", (e) => {
+      const button = e.target.closest("button[data-node]");
+      if (!button) return; // a project's box is a link to its card
+      pinned = pinned === button.dataset.node ? null : button.dataset.node;
+      show(null);
+    });
+    ready.then(() => {
+      draw();
+      if ("ResizeObserver" in window) new ResizeObserver(draw).observe(grid);
+    });
+  }
+}
+
+// The guestbook: the lines people left (data/guestbook.json, which only holds what was read and
+// let in: scripts/guestbook.mjs). A line is text, never markup.
+if ($("guests")) {
+  fetch("/data/guestbook.json")
+    .then((r) => (r.ok ? r.json() : []))
+    .then((entries) => {
+      const list = $("guests");
+      for (const entry of entries.slice(0, 30)) {
+        if (!/^[a-z\d-]{1,39}$/i.test(entry.login) || typeof entry.text !== "string") continue;
+        const li = document.createElement("li");
+        const text = document.createElement("p");
+        text.textContent = entry.text;
+        text.dir = "auto";
+        const who = document.createElement("a");
+        who.href = `https://github.com/${entry.login}`;
+        who.textContent = `@${entry.login}`;
+        li.append(text, who);
+        list.append(li);
+      }
+      list.hidden = !list.children.length;
+    })
+    .catch(() => {});
 }
 
 // The AVA1 card shows a transfer: blocks arrive over four lanes, one of them slow. Pull the
@@ -684,6 +893,7 @@ function confetti() {
             c.dataset.s = "ok";
             if (i < cells.length - 1) return;
             state = "done";
+            sound.play("done");
             if (pulled) trophies.earn("resume");
             paint();
           }, 300 + i * 22),
@@ -708,6 +918,7 @@ function confetti() {
         cells.forEach((c) => c.dataset.s === "fly" && (c.dataset.s = "")); // what was on the wire is lost
         state = "stopped";
         pulled = true;
+        sound.play("plug");
         paint();
       } else {
         if (state === "done") {
@@ -757,6 +968,7 @@ console.log("%c*phantomptr%c  Segmentation fault (core dumped). Just kidding. Pr
     void document.body.offsetWidth; // restart the animation
     document.body.classList.add("party");
     confetti();
+    sound.play("party");
     trophies.earn("konami");
     const el = $("tagline");
     if (el) {
