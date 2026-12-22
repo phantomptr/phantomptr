@@ -1,4 +1,11 @@
 <!doctype html>
+<!--
+     .-''''-.      You read source. We should talk: the "Work with me" part is for you.
+    /  x  x  \     The site has a terminal (press /). In it, type:
+    |    v    |
+    |         |        knock 0xc0ffee
+    |/\/\/\/\/|
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -21,6 +28,13 @@
   <meta name="twitter:site" content="@phantomptr" />
   <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
   <meta name="color-scheme" content="light dark" />
+  <!-- The terminal's "theme dark" and "theme light" pin the scheme; without one it follows the system. -->
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: everything shipped" href="/feed.xml" />
+  <link rel="alternate" type="text/markdown" title="For AI agents" href="/llms.txt" />
+  <link rel="author" href="/humans.txt" />
   <link rel="alternate" type="application/atom+xml" title="PS5Upload releases" href="https://github.com/phantomptr/ps5upload/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="PS4Upload releases" href="https://github.com/phantomptr/ps4upload/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="NS2Bench releases" href="https://github.com/phantomptr/ns2bench/releases.atom" />
@@ -160,6 +174,7 @@
   </script>
 </head>
 <body>
+  <div class="upload-bar"></div>
   <main class="page">
     <header class="intro">
       <img class="avatar" src="assets/avatar.webp" alt="PhantomPtr" width="112" height="112" decoding="async" fetchpriority="high" />
@@ -180,6 +195,10 @@
       <div class="milestone" id="milestone" hidden>
         <progress id="milestone-bar" max="1" value="0" aria-labelledby="milestone-text"></progress>
         <p id="milestone-text"></p>
+      </div>
+      <div class="trend" id="trend" hidden>
+        <div class="trend-bars" id="trend-bars" role="img"></div>
+        <p id="trend-text"></p>
       </div>
       <ul class="chips" data-i18n-attr="aria-label:chips.label" aria-label="Currently">
         <li data-i18n="chips.stack">🧑‍💻 Full stack</li>
@@ -204,7 +223,7 @@
         </a>
         <a href="https://discord.gg/fzK3xddtrM" title="Discord">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.8 15.8 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.1 12.1 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>
-          UndefinedLab
+          UndefinedLab<span class="count" id="discord-count"></span>
         </a>
         <label class="lang" data-i18n-attr="title:nav.language" title="Language">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
@@ -336,6 +355,7 @@
             <p class="meta">
               <span id="ava1-version">Rust · C</span>
               <span class="stars" id="stars-ava1"></span>
+              <span class="stars" id="crates-ava1"></span>
             </p>
           </div>
         </div>
@@ -346,6 +366,13 @@
           test vectors, and matching Rust and C implementations. It carries every transfer in
           PS5Upload and PS4Upload.
         </p>
+        <div class="lanes" id="lanes" hidden>
+          <div class="lanes-blocks" id="lanes-blocks" aria-hidden="true"></div>
+          <div class="lanes-foot">
+            <p id="lanes-text" role="status"></p>
+            <button class="btn" type="button" id="lanes-btn"></button>
+          </div>
+        </div>
         <button class="snippet" type="button" id="copy-ava1" data-copy="cargo add ava1" data-i18n-attr="title:copy" title="Copy">
           <code>cargo add ava1</code>
           <span class="snippet-state" aria-live="polite" data-i18n="copy">Copy</span>
@@ -362,6 +389,16 @@
 
     <section aria-labelledby="log-title" id="log" hidden>
       <h2 id="log-title" data-i18n="log.title">Shipped lately</h2>
+      <div class="cal card" id="cal" hidden>
+        <div class="cal-map" id="cal-map">
+          <div class="cal-months" id="cal-months" aria-hidden="true"></div>
+          <div class="cal-grid" id="cal-grid" role="img"></div>
+        </div>
+        <div class="cal-foot">
+          <p id="cal-text"></p>
+          <p class="cal-key" aria-hidden="true"><span data-i18n="cal.less">Less</span><i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><span data-i18n="cal.more">More</span></p>
+        </div>
+      </div>
       <ol class="log card" id="log-list"></ol>
     </section>
 
@@ -394,6 +431,8 @@
       <span>© <span id="year">2026</span> PhantomPtr</span>
       <span class="muted" data-i18n="foot.built">Built with caffeine, tokens, and a healthy fear of <code>undefined</code>.</span>
       <span class="muted shell-hint" data-i18n="shell.hint">Press <kbd>/</kbd> for a terminal.</span>
+      <span class="muted" data-i18n="curl.hint">Or from your own terminal: <code>curl -L phantomptr.com/hi</code></span>
+      <button class="trophies" type="button" id="trophies" hidden><span aria-hidden="true">🏆</span><span id="trophies-n"></span></button>
     </footer>
   </main>
   <nav class="dock" id="dock" data-i18n-attr="aria-label:projects.title" aria-label="Projects">

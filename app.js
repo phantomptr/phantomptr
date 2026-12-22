@@ -95,6 +95,131 @@ const ready = loadWords().then(() => {
 
 if ($("year")) $("year").textContent = String(new Date().getFullYear());
 
+// One line at the bottom of the page for what just happened (a caught ghost, a trophy). They
+// take turns; `now` puts a line in front of the ones still waiting. Nothing is said only here:
+// the trophies are counted in the footer and listed by the terminal.
+const say = (() => {
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.setAttribute("role", "status");
+  ready.then(() => document.body.append(el));
+  const queue = [];
+  let timer;
+  const show = () => {
+    clearTimeout(timer);
+    if (!queue.length) return void el.classList.remove("on");
+    el.textContent = queue[0];
+    el.classList.add("on");
+    timer = setTimeout(() => {
+      queue.shift();
+      show();
+    }, queue.length > 1 ? 2600 : 4500);
+  };
+  return (text, now = false) => {
+    if (now) queue.length = 0;
+    queue.push(text);
+    if (queue.length === 1) show();
+  };
+})();
+
+// Trophies: one for each thing there is to find here. Their names are tokens, like the ghost's
+// quips, the same in every language; what each one is for is told by the terminal's "trophies".
+// They are kept in this browser and nowhere else.
+const TROPHIES = {
+  shell: ">_",
+  eof: "EOF",
+  ghost: "*ptr",
+  hunter: "free(ghost)",
+  konami: "↑↑↓↓←→←→BA",
+  polyglot: "i18n",
+  copy: "cargo add",
+  resume: "resume",
+  nf: "0x194",
+  segv: "SIGSEGV",
+  sudo: "sudo",
+  quest: "return 0",
+  curl: "curl",
+  source: "view-source:",
+  pad: "P1", // needs a controller, so the last one ("all") does not wait for it
+};
+const trophies = (() => {
+  const KEY = "phantomptr.site.trophies";
+  const got = new Set();
+  try {
+    for (const id of JSON.parse(localStorage.getItem(KEY)) ?? []) if (id in TROPHIES || id === "all") got.add(id);
+  } catch {
+    /* no storage, or not a list: none yet */
+  }
+  const total = Object.keys(TROPHIES).length;
+  const count = () => [...got].filter((id) => id !== "all").length;
+  const show = () => {
+    const btn = $("trophies");
+    if (!btn) return;
+    const num = new Intl.NumberFormat(lang);
+    $("trophies-n").textContent = `${num.format(count())}/${num.format(total)}`;
+    btn.title = t("trophy.count", "{n} of {total} trophies", { n: num.format(count()), total: num.format(total) });
+    btn.setAttribute("aria-label", btn.title);
+    btn.hidden = false;
+  };
+  const tell = (id) => {
+    // In the terminal the terminal says it, in its own words; a line under it would not be seen.
+    if (document.querySelector("dialog.shell[open]")) dispatchEvent(new CustomEvent("phantomptr:trophy", { detail: id }));
+    else say(id === "all" ? t("trophy.all", "Every trophy found. Nothing left to break.") : t("trophy.earned", "Trophy earned: {name}", { name: TROPHIES[id] }));
+  };
+  const earn = (id) => {
+    if (!(id in TROPHIES) || got.has(id)) return;
+    got.add(id);
+    tell(id);
+    if (Object.keys(TROPHIES).every((k) => k === "pad" || got.has(k)) && !got.has("all")) {
+      got.add("all");
+      confetti();
+      tell("all");
+    }
+    try {
+      localStorage.setItem(KEY, JSON.stringify([...got]));
+    } catch {
+      /* private mode: until the page is closed */
+    }
+    show();
+  };
+  ready.then(show);
+  return { names: TROPHIES, has: (id) => got.has(id), earn: (id) => ready.then(() => earn(id)) };
+})();
+
+// The terminal's "theme": "dark" and "light" pin the scheme, "system" follows the computer
+// again. The <meta> carries it (index.html sets it before the first paint, style.css reads it).
+const scheme = (() => {
+  const KEY = "phantomptr.site.scheme";
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const bars = [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => [m, m.content]);
+  const apply = (value) => {
+    if (!meta) return;
+    meta.content = value;
+    // A <picture> picks its screenshot by the system's scheme, and the browser's own bar its
+    // color: a pinned scheme has to tell them itself.
+    document.querySelectorAll("source[data-scheme], source[media*=prefers-color-scheme]").forEach((source) => {
+      source.dataset.scheme = "dark";
+      source.media = value === "dark" ? "all" : value === "light" ? "not all" : "(prefers-color-scheme: dark)";
+    });
+    for (const [bar, was] of bars) bar.content = value === "dark" ? "#1e1e20" : value === "light" ? "#f5f5f7" : was;
+  };
+  if (meta && meta.content !== "light dark") apply(meta.content);
+  addEventListener("storage", (e) => e.key === KEY && apply(e.newValue || "light dark")); // another tab changed it
+  return {
+    get: () => (meta?.content === "dark" || meta?.content === "light" ? meta.content : "system"),
+    set(mode) {
+      const value = mode === "dark" || mode === "light" ? mode : "light dark";
+      try {
+        if (value === "light dark") localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, value);
+      } catch {
+        /* private mode: this page only */
+      }
+      apply(value);
+    },
+  };
+})();
+
 // Where PS5Upload's own site lives.
 
 const PS5UPLOAD_SITE = "https://ps5upload.phantomptr.com/";
@@ -141,6 +266,89 @@ function countUp(el, value) {
   io.observe(el);
 }
 
+/** Downloads a day for the last month, as bars. Under them: the last 7 days, or the bar under the pointer. */
+function showTrend(trend) {
+  const box = $("trend");
+  if (!box || !trend || trend.length < 7) return;
+  const num = new Intl.NumberFormat(lang);
+  const day = new Intl.DateTimeFormat(lang, { month: "short", day: "numeric", timeZone: "UTC" });
+  const max = Math.max(1, ...trend.map(([, n]) => n));
+  const week = trend.slice(-7).reduce((n, [, v]) => n + v, 0);
+  const rest = t("trend.week", "+{n} downloads in the last 7 days", { n: num.format(week) });
+  const bars = $("trend-bars");
+  const text = $("trend-text");
+  bars.setAttribute("aria-label", `${t("trend.label", "Downloads a day, last {days} days", { days: trend.length })}. ${rest}`);
+  bars.replaceChildren(
+    ...trend.map(([date, n]) => {
+      const bar = document.createElement("i");
+      bar.style.setProperty("--h", `${Math.max(3, (n / max) * 100)}%`);
+      bar.dataset.say = `${day.format(new Date(date))}: +${num.format(n)}`;
+      return bar;
+    }),
+  );
+  text.textContent = rest;
+  bars.addEventListener("pointerover", (e) => e.target.dataset.say && (text.textContent = e.target.dataset.say));
+  bars.addEventListener("pointerleave", () => (text.textContent = rest));
+  box.hidden = false;
+}
+
+/** The release calendar: a square a day, a column a week, darker the more was shipped. It goes
+ *  back to the first release, or as far as fits; while that is a few weeks, the squares are big. */
+function showCalendar(calendar, generated) {
+  const box = $("cal");
+  if (!box || !calendar || !generated) return;
+  const DAY = 86400e3;
+  const [map, grid, months, text] = [$("cal-map"), $("cal-grid"), $("cal-months"), $("cal-text")];
+  const end = Date.parse(generated.slice(0, 10)); // the last day counted, in UTC like the days
+  const num = new Intl.NumberFormat(lang);
+  const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" });
+  const month = new Intl.DateTimeFormat(lang, { month: "short", timeZone: "UTC" });
+  const oldest = Date.parse(Object.keys(calendar).sort()[0] ?? generated.slice(0, 10));
+  const lastSunday = end - new Date(end).getUTCDay() * DAY;
+  const lived = Math.ceil((lastSunday - oldest) / (7 * DAY)) + 1; // weeks since the first release
+  let rest = "";
+  const draw = () => {
+    const room = parseFloat(getComputedStyle(box).width) - parseFloat(getComputedStyle(box).paddingLeft) * 2;
+    const weeks = Math.max(8, Math.min(lived, 53, Math.floor((room + 3) / 14))); // squares of 11px at least, 3px apart
+    const cell = Math.max(11, Math.min(20, Math.floor((room + 3) / weeks) - 3));
+    if (grid.dataset.drawn === `${weeks}:${cell}`) return;
+    grid.dataset.drawn = `${weeks}:${cell}`;
+    map.style.setProperty("--cell", `${cell}px`);
+    const first = lastSunday - (weeks - 1) * 7 * DAY;
+    const cells = [];
+    const labels = [];
+    let total = 0;
+    let days = 0;
+    for (let at = first, i = 0; at <= end; at += DAY, i++) {
+      const n = calendar[new Date(at).toISOString().slice(0, 10)] ?? 0;
+      total += n;
+      if (n) days++;
+      const cell = document.createElement("i");
+      cell.dataset.n = n >= 5 ? 4 : n >= 3 ? 3 : n;
+      cell.dataset.say = `${date.format(at)} · 🚀 ${num.format(n)}`;
+      cells.push(cell);
+      // A month is named over the first week that starts in it.
+      if (i % 7 === 0 && (i === 0 || new Date(at).getUTCMonth() !== new Date(at - 7 * DAY).getUTCMonth())) {
+        const label = document.createElement("span");
+        label.textContent = month.format(at);
+        label.style.gridColumnStart = i / 7 + 1;
+        labels.push(label);
+      }
+    }
+    if (labels[1] && labels[1].style.gridColumnStart - labels[0].style.gridColumnStart < 3) labels.shift(); // no room for both
+    grid.replaceChildren(...cells);
+    months.replaceChildren(...labels);
+    rest = t("cal.summary", "{n} releases in the last {weeks} weeks, on {days} different days.", { n: num.format(total), weeks: num.format(weeks), days: num.format(days) });
+    grid.setAttribute("aria-label", rest);
+    text.textContent = rest;
+  };
+  grid.addEventListener("pointerover", (e) => e.target.dataset.say && (text.textContent = e.target.dataset.say));
+  grid.addEventListener("pointerleave", () => (text.textContent = rest));
+  box.hidden = false;
+  draw();
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
+}
+
 // Stars, downloads, versions and the latest releases come from data/stats.json, which
 // scripts/stats.mjs rewrites every day (.github/workflows/stats.yml): one same-origin file
 // instead of six GitHub API calls a visit. If the file is missing or more than a week old,
@@ -169,6 +377,10 @@ ready.then(async () => {
       if (el && stats.totals[key]) countUp(el, stats.totals[key]);
     }
     showMilestone(stats.totals.downloads);
+    showTrend(stats.trend);
+    // The Discord server's members, and AVA1's downloads from crates.io (it has no installers).
+    if ($("discord-count") && stats.community?.discord >= 100) $("discord-count").textContent = compact(stats.community.discord);
+    if ($("crates-ava1") && stats.community?.crates >= 100) $("crates-ava1").textContent = `↓ ${compact(stats.community.crates)}`;
     const list = $("log-list");
     if (list && stats.log.length) {
       for (const r of stats.log) {
@@ -183,6 +395,7 @@ ready.then(async () => {
         list.append(li);
       }
       $("log").hidden = false;
+      showCalendar(stats.calendar, stats.generated);
     }
   }
   if (fresh) return;
@@ -204,6 +417,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     } catch {
       return; // no clipboard here: the text is on the page to select
     }
+    trophies.earn("copy");
     const state = btn.querySelector(".snippet-state");
     state.textContent = t("copied", "Copied");
     setTimeout(() => (state.textContent = t("copy", "Copy")), 1600);
@@ -269,14 +483,17 @@ ready.then(() => {
 });
 
 // The terminal: a button in the corner, or "/" anywhere. Its code (shell.js) loads on first use.
+// `line` is a command to run in it straight away (the footer's trophies open it with "trophies").
+const terminal = async (line) => {
+  try {
+    await (await import("/shell.js")).openShell({ lang, langs: LANGS.map(([c]) => c), stats: await statsFile, trophies, scheme }, line);
+  } catch {
+    /* offline: no terminal */
+  }
+};
 {
-  const open = async () => {
-    try {
-      (await import("/shell.js")).openShell({ lang, langs: LANGS.map(([c]) => c), stats: await statsFile });
-    } catch {
-      /* offline: no terminal */
-    }
-  };
+  const open = () => terminal();
+  $("trophies")?.addEventListener("click", () => terminal("trophies"));
   ready.then(() => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -304,6 +521,22 @@ if ($("crash-path")) {
     /* a malformed address: shown as it came */
   }
   $("crash-path").textContent = path.slice(0, 60);
+  trophies.earn("nf");
+}
+
+// Two trophies for looking around: the bottom of the page, and a language chosen by hand.
+if ($("dock") && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    io.disconnect();
+    trophies.earn("eof");
+  });
+  io.observe(document.querySelector(".foot"));
+}
+try {
+  if (localStorage.getItem("phantomptr.site.lang")) trophies.earn("polyglot");
+} catch {
+  /* no storage */
 }
 
 // The dock: marks the project that is on screen.
@@ -353,16 +586,12 @@ function confetti() {
     ghost.className = "ghost";
     ghost.innerHTML = `<svg viewBox="120 90 272 360" aria-hidden="true"><defs><linearGradient id="ghost-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5eb0ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#ff6b68"/></linearGradient></defs><path d="M136 250C136 160 190 104 256 104s120 56 120 146v160q-20 30-40 0t-40 0-40 0-40 0-40 0-40 0Z" fill="url(#ghost-g)"/><g class="ghost-eyes" fill="none" stroke="#0b1120" stroke-width="15" stroke-linecap="round"><path d="M212 228v48m-21-36 42 24m-42 0 42-24M300 228v48m-21-36 42 24m-42 0 42-24"/></g></svg>`;
     const eyes = ghost.querySelector(".ghost-eyes");
-    const say = document.createElement("div");
-    say.className = "toast";
-    say.setAttribute("role", "status");
-    let sayTimer;
-    const speak = (text) => {
-      say.textContent = text;
-      say.classList.add("on");
-      clearTimeout(sayTimer);
-      sayTimer = setTimeout(() => say.classList.remove("on"), 4500);
-    };
+    const speak = (text) => say(text, true);
+    // A hat for the last weeks of the year.
+    const day = new Date();
+    if ((day.getMonth() === 11 && day.getDate() >= 15) || (day.getMonth() === 0 && day.getDate() === 1)) {
+      ghost.firstChild.insertAdjacentHTML("beforeend", `<path d="M150 186C176 92 262 44 336 86c38 22 58 62 60 110-22-44-52-62-86-56Z" fill="#e5484d"/><circle cx="398" cy="204" r="22" fill="#fff"/><path d="M146 196q110-70 196-56" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>`);
+    }
     const home = () => {
       ghost.classList.remove("hiding");
       intro.append(ghost);
@@ -388,9 +617,11 @@ function confetti() {
         home();
         confetti();
         speak(t("ghost.win", "You caught the phantom pointer. It was never null, just shy."));
+        trophies.earn("hunter");
       } else {
         hide();
         speak(`${quip} · ${t("ghost.found", "Caught {n} of {total}. It ran off to hide behind a card.", { n: caught, total: TOTAL })}`);
+        trophies.earn("ghost");
       }
       if (e.detail === 0) ghost.focus(); // by keyboard: the focus follows it
     });
@@ -411,9 +642,107 @@ function confetti() {
       ghost.title = t("ghost.label", "Catch the ghost");
       ghost.setAttribute("aria-label", ghost.title);
       home();
-      document.body.append(say);
     });
   }
+}
+
+// The AVA1 card shows a transfer: blocks arrive over four lanes, one of them slow. Pull the
+// plug and what arrived stays; plug it back in and only the rest is sent; at the end every block
+// is checked. A picture of what the card says, not a measurement.
+{
+  const box = $("lanes");
+  if (box) {
+    const LANES = [150, 170, 190, 520]; // milliseconds a block, lane by lane
+    const [blocks, text, btn] = [$("lanes-blocks"), $("lanes-text"), $("lanes-btn")];
+    const cells = Array.from({ length: 48 }, () => blocks.appendChild(document.createElement("i")));
+    let state = "done"; // sending, stopped, checking, done
+    let timers = [];
+    let pulled = false;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    const paint = () => {
+      const pct = new Intl.NumberFormat(lang).format(Math.round((cells.filter((c) => c.dataset.s === "in" || c.dataset.s === "ok").length / cells.length) * 100));
+      text.textContent = {
+        sending: t("lanes.sending", "Sending over four lanes: {pct}%", { pct }),
+        checking: t("lanes.sending", "Sending over four lanes: {pct}%", { pct }),
+        stopped: t("lanes.stopped", "Unplugged at {pct}%. What arrived stays.", { pct }),
+        done: t("lanes.done", "Arrived, and every block verified."),
+      }[state];
+      btn.textContent = { sending: t("lanes.pull", "Pull the plug"), checking: t("lanes.pull", "Pull the plug"), stopped: t("lanes.plug", "Plug it back in"), done: t("lanes.again", "Send again") }[state];
+      btn.disabled = state === "checking";
+    };
+    const lane = (ms) => {
+      const cell = cells.find((c) => !c.dataset.s);
+      if (!cell) {
+        if (state !== "sending" || cells.some((c) => c.dataset.s === "fly")) return; // another lane is still at it
+        state = "checking";
+        cells.forEach((c, i) =>
+          later(() => {
+            c.dataset.s = "ok";
+            if (i < cells.length - 1) return;
+            state = "done";
+            if (pulled) trophies.earn("resume");
+            paint();
+          }, 300 + i * 22),
+        );
+        return paint();
+      }
+      cell.dataset.s = "fly";
+      later(() => {
+        cell.dataset.s = "in";
+        paint();
+        lane(ms);
+      }, ms * (0.7 + Math.random() * 0.6));
+    };
+    const send = () => {
+      state = "sending";
+      LANES.forEach(lane);
+      paint();
+    };
+    btn.addEventListener("click", () => {
+      stop();
+      if (state === "sending") {
+        cells.forEach((c) => c.dataset.s === "fly" && (c.dataset.s = "")); // what was on the wire is lost
+        state = "stopped";
+        pulled = true;
+        paint();
+      } else {
+        if (state === "done") {
+          cells.forEach((c) => (c.dataset.s = ""));
+          pulled = false;
+        }
+        send();
+      }
+    });
+    ready.then(() => {
+      cells.forEach((c) => (c.dataset.s = "ok"));
+      paint();
+      box.hidden = false;
+      if (reduceMotion || !("IntersectionObserver" in window)) return; // it rests on "done" until asked
+      const io = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        if (state !== "done") return;
+        cells.forEach((c) => (c.dataset.s = ""));
+        send();
+      }, { threshold: 0.8 });
+      io.observe(box);
+    });
+  }
+}
+
+// A controller: plug one in and the page can be walked with it (pad.js, loaded when one appears).
+if ($("dock")) {
+  addEventListener("gamepadconnected", async () => {
+    try {
+      (await import("/pad.js")).startPad({ say, terminal, trophies, hello: t("pad.on", "Controller connected. The D-pad walks the projects, the bottom button opens one. And you know the code.") });
+    } catch {
+      /* offline: no controller */
+    }
+  });
 }
 
 // For whoever opens the console.
@@ -428,6 +757,7 @@ console.log("%c*phantomptr%c  Segmentation fault (core dumped). Just kidding. Pr
     void document.body.offsetWidth; // restart the animation
     document.body.classList.add("party");
     confetti();
+    trophies.earn("konami");
     const el = $("tagline");
     if (el) {
       el.dataset.locked = "1"; // stops the typing loop below

@@ -3,28 +3,23 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #f5f5f7;
-  --card: #ffffff;
-  --line: rgb(0 0 0 / 0.1);
-  --text: #1d1d1f;
-  --muted: #5f5f66;
-  --accent: #0064d2;
-  --accent-fill: #0071e3;
-  --accent-soft: rgb(0 113 227 / 0.1);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --bg: light-dark(#f5f5f7, #1e1e20);
+  --card: light-dark(#ffffff, #2a2a2c);
+  --line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --muted: light-dark(#5f5f66, #a1a1a8);
+  --accent: light-dark(#0064d2, #4da3ff);
+  --accent-fill: light-dark(#0071e3, #0a72e8);
+  --accent-soft: light-dark(rgb(0 113 227 / 0.1), rgb(10 132 255 / 0.16));
+  --shadow: 0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.25));
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1e1e20;
-    --card: #2a2a2c;
-    --line: rgb(255 255 255 / 0.1);
-    --text: #f5f5f7;
-    --muted: #a1a1a8;
-    --accent: #4da3ff;
-    --accent-fill: #0a72e8;
-    --accent-soft: rgb(10 132 255 / 0.16);
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  }
+/* The terminal's "theme dark" and "theme light" pin the scheme through the <meta> in the page's
+ * head (index.html sets it before the first paint); without one, the system decides. */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 * {
@@ -266,12 +261,7 @@ h2 {
 
 /* Fun layer: gradient name, typed tagline, chips, a coffee button that can't be missed. */
 :root {
-  --coffee: #ff5e5b;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --coffee: #ff6b68;
-  }
+  --coffee: light-dark(#ff5e5b, #ff6b68);
 }
 
 .avatar {
@@ -948,4 +938,248 @@ article.card:hover {
   from {
     transform: translateY(44px);
   }
+}
+
+/* The page's own upload bar: how far down it has been read. Decoration, where the browser can. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .upload-bar {
+      position: fixed;
+      z-index: 8;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #5eb0ff, #8a7dff, #ff6b68);
+      transform-origin: 0 50%;
+      animation: upload auto linear;
+      animation-timeline: scroll(root);
+    }
+    [dir="rtl"] .upload-bar {
+      transform-origin: 100% 50%;
+    }
+    @keyframes upload {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+/* Downloads a day, the last month: a bar a day. The whole column answers the pointer. */
+.trend {
+  max-width: 320px;
+  margin: 16px auto 0;
+}
+.trend[hidden] {
+  display: block;
+  visibility: hidden;
+}
+.trend-bars {
+  display: flex;
+  gap: 2px;
+  height: 36px;
+}
+.trend-bars i {
+  position: relative;
+  flex: 1;
+}
+.trend-bars i::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--h);
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg));
+}
+.trend-bars i:hover::after {
+  background: var(--accent);
+}
+.trend p {
+  min-height: 1.6em;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.count:not(:empty) {
+  margin-inline-start: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* The release calendar: a square a day, a column a week, darker the more was shipped. While it
+ * is a few weeks wide, its words sit beside it; once it fills the card, under it. */
+.cal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 18px 22px;
+  overflow: hidden;
+}
+.cal[hidden] {
+  display: none;
+}
+.cal-map {
+  --cell: 11px;
+  flex: none;
+  max-width: 100%;
+}
+.cal-months,
+.cal-grid {
+  display: grid;
+  grid-auto-columns: var(--cell);
+  column-gap: 3px;
+}
+.cal-months {
+  height: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+}
+.cal-months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+.cal-grid {
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: 3px;
+}
+.cal-grid i,
+.cal-key i {
+  border-radius: 22%;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.cal {
+  --ink: light-dark(#0071e3, #3d9bff); /* one hue, four steps: the dark page needs it brighter */
+}
+.cal i[data-n="1"] {
+  background: color-mix(in srgb, var(--ink) 32%, var(--card));
+}
+.cal i[data-n="2"] {
+  background: color-mix(in srgb, var(--ink) 56%, var(--card));
+}
+.cal i[data-n="3"] {
+  background: color-mix(in srgb, var(--ink) 78%, var(--card));
+}
+.cal i[data-n="4"] {
+  background: var(--ink);
+}
+.cal-grid i:hover {
+  outline: 1.5px solid var(--text);
+  outline-offset: 0.5px;
+}
+.cal-foot {
+  flex: 1 1 220px;
+  display: grid;
+  gap: 10px;
+}
+.cal .cal-foot p {
+  margin: 0;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+.cal .cal-foot .cal-key {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12.5px;
+}
+.cal-key i {
+  width: 11px;
+  height: 11px;
+}
+.cal-key span:first-child {
+  margin-inline-end: 3px;
+}
+.cal-key span:last-child {
+  margin-inline-start: 3px;
+}
+
+/* The AVA1 card's transfer: 48 blocks, empty, on the wire, arrived, verified. */
+.lanes {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.lanes-blocks {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+}
+.lanes-blocks i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.lanes-blocks i[data-s="fly"] {
+  background: color-mix(in srgb, var(--glow) 35%, transparent);
+}
+.lanes-blocks i[data-s="in"] {
+  background: var(--glow);
+}
+.lanes-blocks i[data-s="ok"] {
+  background: light-dark(#1a9d6a, #2fbf86);
+}
+.lanes-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+.lanes .lanes-foot p {
+  margin: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.lanes .btn {
+  min-height: 34px;
+  padding: 0 14px;
+  background: var(--card);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.lanes .btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lanes-blocks i {
+    transition: background-color 0.15s;
+  }
+}
+
+/* Trophies, counted in the footer; the terminal lists them. */
+.trophies {
+  padding: 1px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.trophies span + span {
+  margin-inline-start: 5px;
+}
+.trophies:hover {
+  border-color: var(--accent);
+}
+
+/* Where a controller's D-pad is (pad.js). */
+.pad-at {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

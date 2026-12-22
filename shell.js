@@ -18,7 +18,29 @@ const LINKS = {
 const mail = ["phantomptr", "gmail.com"].join("@");
 const pageText = (selector, fallback) => document.querySelector(selector)?.textContent.replace(/\s+/g, " ").trim() || fallback;
 
+/** What each trophy is for. Their names are in app.js (TROPHIES), which keeps them. */
+const TROPHY_HOW = {
+  shell: "Open the terminal.",
+  eof: "Read to the bottom of the page.",
+  ghost: "Catch the ghost.",
+  hunter: "Catch it five times.",
+  konami: "Enter the code everyone knows.",
+  polyglot: "Read the site in another language.",
+  copy: "Copy a command off a card.",
+  resume: "Pull the plug on a transfer, and watch it finish anyway.",
+  nf: "Find a page that is not there.",
+  segv: "Dereference the phantom pointer.",
+  sudo: "Ask for more than you are allowed.",
+  quest: "Get out of the heap alive (play).",
+  curl: "Read the site from a real terminal (curl).",
+  source: "Read the source of the page.",
+  pad: "Plug in a controller. A bonus: not everyone has one.",
+};
+/** The words that open a trophy from somewhere else: the page's source, and the curl card. */
+const KNOCKS = { "0xc0ffee": "source", "0x5eb0ff": "curl" };
+
 let dialog, out, input, ctx;
+let game = null; // a running "play": it takes the lines until it is over
 const history = [];
 let at = 0;
 
@@ -59,6 +81,11 @@ const COMMANDS = {
       ["contact", "hire me, or say hi"],
       ["coffee", "keep the tokens flowing"],
       ["lang <code>", "read the site in another language"],
+      ["trophies", "what there is to find here"],
+      ["play", "a short adventure in the heap"],
+      ["top, git log", "the projects, by the numbers"],
+      ["theme <mode>", "dark, light or system"],
+      ["curl", "this site, for your real terminal"],
       ["fortune", "wisdom from the trenches"],
       ["neofetch", "because every terminal has one"],
       ["clear, exit", "tidy up, leave"],
@@ -132,7 +159,7 @@ const COMMANDS = {
       "phantomptr@web",
       "--------------",
       "OS       the open web",
-      "Shell    phantom-sh 0.1",
+      "Shell    phantom-sh 0.2",
       "Uptime   works until it doesn't",
       `Projects ${Object.values(PROJECTS).map((p) => p.name).join(", ")}`,
       s ? `Shipped  ${num(s.totals.releases)} releases, ${num(s.totals.downloads)} downloads` : "Shipped  a lot",
@@ -140,6 +167,88 @@ const COMMANDS = {
     ];
     const ghost = ["  .-''-.  ", " /  o o \\ ", " |   ▽  | ", " |      | ", " |/\\/\\/\\| ", "          ", "          ", "          "];
     info.forEach((line, i) => print(`${ghost[i]} ${line}`, i === 0 ? "hi" : ""));
+  },
+  trophies() {
+    const { names, has } = ctx.trophies;
+    const ids = Object.keys(names);
+    for (const id of ids) print(`${has(id) ? "🏆" : " ·"} ${(has(id) ? names[id] : "???").padEnd(13)} ${TROPHY_HOW[id]}`, has(id) ? "hi" : "dim");
+    print(`${ids.filter(has).length} of ${ids.length}${has("all") ? ". Every one that counts. Nothing left to break." : ""}`);
+  },
+  knock(arg) {
+    const id = KNOCKS[(arg || "").toLowerCase()];
+    if (!id) return print("knock: nobody home. The words are written down somewhere else.", "dim");
+    if (ctx.trophies.has(id)) return print("The door is already open.", "dim");
+    print("The door opens.", "hi");
+    ctx.trophies.earn(id);
+  },
+  async play() {
+    try {
+      const { startQuest } = await import("/quest.js");
+      game = startQuest({ print, win: () => ctx.trophies.earn("quest"), over: () => (game = null) });
+    } catch {
+      print("play: the heap is not answering.", "err");
+    }
+  },
+  theme(arg) {
+    const mode = (arg || "").toLowerCase();
+    if (!["dark", "light", "system"].includes(mode)) return print(`theme: ${ctx.scheme.get()}. One of dark, light, system.`);
+    ctx.scheme.set(mode);
+    print(mode === "system" ? "Following your computer again." : `Pinned to ${mode}. "theme system" lets go.`);
+  },
+  top() {
+    const s = ctx.stats;
+    if (!s) return print("top: GitHub is not answering. Works until it doesn't.", "err");
+    print(`${"PROJECT".padEnd(11)}${"RELEASES".padStart(9)}${"DOWNLOADS".padStart(12)}${"STARS".padStart(8)}  LATEST`, "dim");
+    for (const [id, r] of Object.entries(s.repos).sort((a, b) => b[1].downloads - a[1].downloads)) {
+      print(`${(PROJECTS[id]?.name ?? id).padEnd(11)}${num(r.releases).padStart(9)}${num(r.downloads).padStart(12)}${num(r.stars).padStart(8)}  ${r.latest ?? ""}`);
+    }
+    print(`${"ghost".padEnd(11)}${"0".padStart(9)}${"0".padStart(12)}${"0".padStart(8)}  hiding`, "dim");
+  },
+  git(arg) {
+    if (arg !== "log") return print(`git: '${arg || ""}' is not a git command here. Try git log.`, "err");
+    const s = ctx.stats;
+    if (!s) return print("git: GitHub is not answering.", "err");
+    for (const r of s.log) {
+      print(`release ${r.tag} (${PROJECTS[r.repo]?.name ?? r.repo})`, "hi");
+      print(`Date:   ${new Date(r.at).toLocaleString(ctx.lang)}`);
+      link("       ", r.url);
+    }
+    link("all of them, as a feed", `${location.origin}/feed.xml`);
+  },
+  curl() {
+    print("That one is for your real terminal:");
+    print("  curl -L phantomptr.com/hi", "hi");
+    print("It has a word for you to bring back here.", "dim");
+  },
+  man(arg) {
+    if (!arg) return print("What manual page do you want? Try man phantomptr.");
+    if (!/^phantom/i.test(arg)) return print(`No manual entry for ${arg}. Nobody wrote it down; that is how it is here.`, "err");
+    for (const [head, body] of [
+      ["NAME", "phantomptr - full stack software engineer, ships open-source tools"],
+      ["SYNOPSIS", "phantomptr [--prototype] [--break] [--fix] [--ship] [--repeat]"],
+      ["DESCRIPTION", pageText(".bio", "Works until it doesn't.")],
+      ["OPTIONS", "--hire   see contact. Full-time, founding engineer, contract, advising."],
+      ["BUGS", "Works until it doesn't. Report them on Discord: open discord."],
+      ["SEE ALSO", "projects(1), trophies(1), play(6), coffee(1)"],
+    ]) {
+      print(head, "hi");
+      print(`    ${body}`);
+    }
+  },
+  ping(arg) {
+    print(`PING ${arg || "phantomptr.com"}: 1 packet transmitted, 1 received.`);
+    print("The page you are reading is the reply.", "dim");
+  },
+  make(arg) {
+    if (arg === "coffee") return COMMANDS.coffee();
+    print(`make: *** No rule to make target '${arg || "all"}'. Stop. (There is a rule for coffee.)`, "err");
+  },
+  ghostsay(arg, all) {
+    const text = all.replace(/^\S+\s*/, "") || "boo";
+    print(` ${"_".repeat(text.length + 2)}`);
+    print(`< ${text} >`);
+    print(` ${"-".repeat(text.length + 2)}`);
+    for (const line of ["   \\    .-''''-.", "    \\  /  x  x  \\", "       |    v    |", "       |         |", "       |/\\/\\/\\/\\/|"]) print(line, "hi");
   },
   konami() {
     dispatchEvent(new Event("phantomptr:party"));
@@ -162,6 +271,7 @@ const COMMANDS = {
     print("It is on the page, not in here. Close the terminal and look around.", "dim");
   },
   sudo(arg, all) {
+    ctx.trophies.earn("sudo");
     if (/hire/.test(all)) return COMMANDS.contact();
     print("phantomptr is not in the sudoers file. This incident will be vibe coded.", "err");
   },
@@ -178,7 +288,7 @@ const COMMANDS = {
   clear: () => out.replaceChildren(),
   exit: () => dialog.close(),
 };
-Object.assign(COMMANDS, { hire: COMMANDS.contact, email: COMMANDS.contact, "?": COMMANDS.help, cd: () => print("There is only here."), emacs: COMMANDS.vim, nano: COMMANDS.vim, quit: COMMANDS.exit });
+Object.assign(COMMANDS, { cowsay: COMMANDS.ghostsay, htop: COMMANDS.top, ps: COMMANDS.top, rss: () => link("feed", `${location.origin}/feed.xml`), hire: COMMANDS.contact, email: COMMANDS.contact, "?": COMMANDS.help, cd: () => print("There is only here."), emacs: COMMANDS.vim, nano: COMMANDS.vim, quit: COMMANDS.exit });
 
 function run(line) {
   print(`$ ${line}`, "cmd");
@@ -186,10 +296,12 @@ function run(line) {
   if (!text) return;
   history.push(text);
   at = history.length;
+  if (game) return game(text);
   const [cmd, ...args] = text.split(/\s+/);
   if (/^(\*+\w*ptr\w*|deref.*|\*phantomptr)$/i.test(text)) {
     print("Segmentation fault (core dumped)", "err");
     print("You dereferenced a phantom pointer. That is how most of my projects start.", "dim");
+    ctx.trophies.earn("segv");
   } else if (Object.hasOwn(COMMANDS, cmd.toLowerCase())) COMMANDS[cmd.toLowerCase()](args[0], text);
   else print(`phantom-sh: command not found: ${cmd}. Try help.`, "err");
 }
@@ -234,12 +346,21 @@ function build() {
       COMMANDS.clear();
     }
   });
-  print("phantom-sh 0.1. Type help, or try whoami.", "dim");
+  // A trophy earned while the terminal is open is told here (app.js sends it).
+  addEventListener("phantomptr:trophy", (e) => {
+    print(e.detail === "all" ? "🏆 every trophy that counts. Nothing left to break." : `🏆 trophy: ${ctx.trophies.names[e.detail]}`, "hi");
+    out.scrollTop = out.scrollHeight;
+  });
+  print("phantom-sh 0.2. Type help, or try whoami.", "dim");
 }
 
-export function openShell(context) {
+/** Opens the terminal; `line` is a command to run in it straight away. */
+export async function openShell(context, line) {
   ctx = context;
   if (!dialog) build();
   if (!dialog.open) dialog.showModal();
   input.focus();
+  await ctx.trophies.earn("shell");
+  if (line) run(line);
+  out.scrollTop = out.scrollHeight;
 }

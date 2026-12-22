@@ -6,6 +6,9 @@
   <title data-i18n="nf.title">404 · PhantomPtr</title>
   <meta name="robots" content="noindex" />
   <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="stylesheet" href="/style.css" />
   <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
