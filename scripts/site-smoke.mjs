@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Opens every page in a real browser, in English, German and Arabic (right to left), and fails on
+// Opens every page in a real browser, in English, German, Turkish (the longest words, on the smallest phone)
+// and Arabic (right to left), and fails on
 // a script error, a console error, a request that failed, something the security policy blocked,
 // a page wider than its window, or an accessibility problem axe calls serious. Then it uses the
 // terminal, the daily bug and the game once. Nothing leaves this machine: GitHub's API and the
@@ -98,7 +99,7 @@ async function useTerminal() {
 
 const jobs = [useTerminal];
 for (const path of ["/", "/now", "/uses", "/notes", "/nowhere"]) {
-  for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
+  for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
 }
 try {
   // Four at a time: a small runner has that many cores.

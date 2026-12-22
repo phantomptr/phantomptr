@@ -1260,6 +1260,24 @@ article.card:hover {
   height: 20px;
   border-radius: 5px;
 }
+/* A phone: three columns side by side need every pixel, more so in Turkish or Hungarian. */
+@media (max-width: 480px) {
+  .map-grid {
+    column-gap: clamp(14px, 5vw, 26px);
+  }
+  .map-node {
+    gap: 5px;
+    padding: 5px 7px;
+    font-size: 12.5px;
+  }
+  .map-node img {
+    width: 16px;
+    height: 16px;
+  }
+  button.map-node {
+    overflow-wrap: anywhere;
+  }
+}
 .map-node:hover,
 .map-node.lit {
   border-color: var(--accent);
