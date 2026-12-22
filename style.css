@@ -1454,3 +1454,193 @@ article.card:hover {
 .note:first-child {
   margin-top: 28px;
 }
+
+/* ── The homepage by the size of its window ─────────────────────────────────
+ * A phone has one column, as before. From a tablet up the page takes the width it is given
+ * (to 1280px): the projects stand side by side, then three across; the calendar sits beside
+ * the platforms; and from a tablet on its side up, the top of the page has two halves, who on
+ * one and the numbers on the other. The other pages (now, uses, notes) stay a column to read. */
+
+/* The top of the page is two groups in the HTML. On a narrow window they are taken apart again
+ * and their pieces put in the old order: name and words, the numbers, then the links. */
+.wide .intro {
+  display: flex;
+  flex-direction: column;
+}
+.wide .intro-main,
+.wide .intro-side {
+  display: contents;
+}
+.wide .intro .bio,
+.wide .intro .milestone,
+.wide .intro .trend,
+.wide .intro .now {
+  width: 100%; /* a flex item with auto margins would shrink to its words */
+}
+.wide .intro .avatar { order: 1; }
+.wide .intro h1 { order: 2; }
+.wide .intro .tagline { order: 3; }
+.wide .intro .bio { order: 4; }
+.wide .intro .stats { order: 5; }
+.wide .intro .milestone { order: 6; }
+.wide .intro .trend { order: 7; }
+.wide .intro .chips { order: 8; }
+.wide .intro .now { order: 9; }
+.wide .intro .links { order: 10; }
+.wide .intro .coffee { order: 11; }
+
+@media (min-width: 760px) {
+  .page.wide {
+    width: min(1280px, 100% - 56px);
+  }
+  .projects,
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .projects > .card,
+  .numbers > .card {
+    grid-column: span 3;
+    margin-bottom: 0;
+  }
+  .projects > .map,
+  .projects > #ava1 {
+    grid-column: 1 / -1; /* five cards in two columns: the last one, which has no picture, takes the row */
+  }
+  /* The cards of a row are as tall as the tallest: their buttons line up along the bottom. */
+  .projects > article.card {
+    display: flex;
+    flex-direction: column;
+  }
+  .projects > article.card > .actions {
+    margin-top: auto;
+    padding-top: 18px;
+  }
+  .projects + .activity {
+    margin-top: 12px;
+  }
+  .platforms {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1000px) {
+  .page.wide {
+    width: min(1280px, 100% - 72px);
+    padding-top: 88px;
+  }
+  /* The top: who on one side, the numbers in a panel on the other. */
+  .wide .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(36px, 5vw, 80px);
+    text-align: start;
+  }
+  .wide .intro-main,
+  .wide .intro-side {
+    display: block;
+  }
+  .wide .intro .avatar {
+    margin-inline: 0;
+  }
+  .wide .intro h1 {
+    font-size: clamp(46px, 4.8vw, 62px);
+  }
+  .wide .intro .tagline {
+    font-size: 17px;
+  }
+  .wide .intro .bio {
+    max-width: 620px;
+    margin-inline: 0;
+    font-size: 18px;
+  }
+  .wide .intro .links {
+    justify-content: flex-start;
+  }
+  .wide .intro .coffee {
+    text-align: start;
+  }
+  .wide .intro .coffee .fine {
+    margin-inline: 0;
+  }
+  .wide .ghost:not(.hiding) {
+    left: auto;
+    inset-inline-start: 100px; /* by the avatar, which is at the start of the line now */
+  }
+  .wide .intro-side {
+    padding: 30px 32px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 18px 50px -30px rgb(0 0 0 / 0.35), var(--shadow);
+  }
+  .wide .intro-side .stats {
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 0;
+  }
+  .wide .intro-side .stats dd {
+    font-size: clamp(30px, 3.2vw, 40px);
+  }
+  .wide .intro-side .milestone,
+  .wide .intro-side .trend {
+    max-width: none;
+    margin-top: 22px;
+  }
+  .wide .intro-side .chips {
+    justify-content: flex-start;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .wide .intro-side .now {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  /* The map: its question beside it. */
+  .projects > .map {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 4vw, 64px);
+    padding: 26px 32px;
+  }
+  .map .map-lead {
+    margin: 0;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .map-node {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 14.5px;
+  }
+
+  /* "Shipped lately" beside "Work with me" and the guestbook. */
+  .duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+  }
+  .duo-side section + section h2 {
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 1100px) {
+  /* Three across: the two big ones on top, then the other three. */
+  .projects > #ns2bench,
+  .projects > #ps5term,
+  .projects > #ava1 {
+    grid-column: span 2;
+  }
+}
