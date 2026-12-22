@@ -194,7 +194,7 @@ const headline = `${num(totals.downloads)} downloads · ${num(totals.stars)} sta
   lines.push(
     "",
     `  ${bold}Hiring, or need something built?${off}`,
-    "  phantomptr@gmail.com · https://x.com/phantomptr",
+    `  ${SITE}/#connect · https://x.com/phantomptr`,
     `  https://discord.gg/${DISCORD_INVITE}${community.discord ? ` ${dim}(${num(community.discord)} in UndefinedLab)${off}` : ""}`,
     "",
     `  ${dim}The rest, with a ghost to catch: ${SITE}${off}`,
@@ -227,7 +227,7 @@ ${log.map((r) => `- ${r.at.slice(0, 10)}: [${PROJECTS[r.repo].name} ${r.tag}](${
 
 ${plain("connect.lead")} Full-time roles, founding or early engineer at a startup, contract and consulting, and advising on AI-assisted development.
 
-- Email: phantomptr@gmail.com
+- Email: the "Email me" button at ${SITE}/#connect (the address is not written out here, to keep it from scrapers)
 - X: https://x.com/phantomptr
 - GitHub: https://github.com/${OWNER}
 - Discord (UndefinedLab, help and releases for every project): https://discord.gg/${DISCORD_INVITE}
@@ -236,6 +236,7 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 
 - [Now](${SITE}/now): what PhantomPtr is working on these days
 - [Uses](${SITE}/uses): the consoles, computers, phones and AI models in use
+- [Notes](${SITE}/notes): short posts about how the projects and this site are made
 
 ## Machine-readable
 

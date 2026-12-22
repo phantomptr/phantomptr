@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title data-i18n="notes.title">Notes · PhantomPtr</title>
+  <meta name="description" data-i18n-attr="content:notes.tagline" content="Short posts, when there is something to say." />
+  <link rel="canonical" href="https://phantomptr.com/notes" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1 data-i18n="notes.heading">Notes</h1>
+      <p class="tagline" data-i18n="notes.tagline">Short posts, when there is something to say.</p>
+      <p class="fine" data-i18n="notes.english">The posts are written in English.</p>
+    </header>
+
+    <!-- A note is an <article> here, newest first: an id for its link, a date, a title, paragraphs. -->
+    <section lang="en" dir="ltr">
+      <article class="card note" id="how-this-site-is-put-together">
+        <p class="meta"><time datetime="2026-12-21">December 21, 2026</time></p>
+        <h3><a href="#how-this-site-is-put-together">How this site is put together</a></h3>
+        <p>No framework and no build step: a few HTML pages, one stylesheet and a handful of scripts, served by GitHub Pages straight from the repository.</p>
+        <p>The numbers are not asked from GitHub by your browser. A script reads them once a day and writes one small file, and the page reads that. The same run draws up the release calendar, the feed of every release, and a card you can read from a terminal: <code>curl -L phantomptr.com/hi</code>.</p>
+        <p>Every sentence of the pages exists in 21 languages, and a check stops the change if one is missing.</p>
+        <p>The rest is there because a personal site should be fun: a terminal behind the <kbd>/</kbd> key, a ghost to catch, trophies for finding things, a file transfer you can unplug, and a short text adventure about a dangling pointer. Plug in a controller and see what happens.</p>
+        <p>Most of it was written with AI, in the same loop as everything else here: idea, prototype, break, fix, ship, repeat.</p>
+      </article>
+
+      <article class="card note" id="three-months-by-the-numbers">
+        <p class="meta"><time datetime="2026-12-21">December 21, 2026</time></p>
+        <h3><a href="#three-months-by-the-numbers">Three months, by the numbers</a></h3>
+        <p>A snapshot, for the record.</p>
+        <ul>
+          <li>412 releases on GitHub, shipped on 79 of the last 87 days. The busiest day had 14.</li>
+          <li>PS5Upload is 321 of them. NS2Bench has 37, PS4Upload 34, AVA1 14 and PS5Term 6.</li>
+          <li>More than half of the app downloads are for Windows (55%). Android is 13%, macOS and Linux 11% each, the PS5 and PS4 packages 9%, and iPhone 1%.</li>
+          <li>1,894 stars on GitHub, and 1,539 people in the Discord.</li>
+        </ul>
+        <p>The live versions of these are on the <a href="/#numbers">homepage</a>, under "By the numbers".</p>
+      </article>
+    </section>
+
+    <div class="actions center">
+      <a class="btn primary" href="/" data-i18n="nf.home">Back to the homepage</a>
+      <a class="btn" href="/now" data-i18n="nowpage.heading">Now</a>
+      <a class="btn" href="/uses" data-i18n="uses.heading">Uses</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

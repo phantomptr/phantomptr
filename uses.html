@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <title data-i18n="uses.title">Uses · PhantomPtr</title>
   <meta name="description" data-i18n-attr="content:uses.tagline" content="What's on the desk." />
   <link rel="canonical" href="https://phantomptr.com/uses" />
@@ -90,9 +91,10 @@
       <p class="activity" data-i18n="nowpage.updated">Updated December 2026.</p>
     </section>
 
-    <div class="actions" style="justify-content: center; margin-top: 32px">
+    <div class="actions center">
       <a class="btn primary" href="/" data-i18n="nf.home">Back to the homepage</a>
       <a class="btn" href="/now" data-i18n="nowpage.heading">Now</a>
+      <a class="btn" href="/notes" data-i18n="notes.heading">Notes</a>
     </div>
   </main>
   <script src="/app.js" defer></script>

@@ -70,6 +70,7 @@ const FILES = {
   },
   "contact.txt": () => COMMANDS.contact(),
   "uses.txt": () => link("what is on the desk", `${location.origin}/uses`),
+  "notes.txt": () => link("short posts", `${location.origin}/notes`),
   ".env": () => print("TOKENS=∞   # nice try", "dim"),
 };
 
@@ -214,7 +215,7 @@ const COMMANDS = {
     if (arg !== "log") return print(`git: '${arg || ""}' is not a git command here. Try git log.`, "err");
     const s = ctx.stats;
     if (!s) return print("git: GitHub is not answering.", "err");
-    for (const r of s.log) {
+    for (const r of s.log.filter((x) => /^https:\/\/github\.com\/phantomptr\//.test(x.url))) {
       print(`release ${r.tag} (${PROJECTS[r.repo]?.name ?? r.repo})`, "hi");
       print(`Date:   ${new Date(r.at).toLocaleString(ctx.lang)}`);
       link("       ", r.url);

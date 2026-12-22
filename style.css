@@ -1422,3 +1422,39 @@ article.card:hover {
 .intro + section > .plain {
   margin-top: 28px;
 }
+
+/* A note (notes.html): a card of plain reading text. */
+.note p,
+.note li {
+  color: var(--text);
+  font-size: 16px;
+}
+.note .meta {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.note h3 {
+  font-size: 21px;
+}
+.note ul {
+  margin: 10px 0 0;
+  padding-inline-start: 22px;
+}
+.note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+.note:target {
+  border-color: var(--accent);
+}
+.actions.center {
+  justify-content: center;
+  margin-top: 28px;
+}
+.fine.gap {
+  margin-top: 20px;
+}
+.note:first-child {
+  margin-top: 28px;
+}

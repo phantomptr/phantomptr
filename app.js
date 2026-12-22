@@ -488,6 +488,7 @@ ready.then(async () => {
       for (const r of stats.log) {
         const li = document.createElement("li");
         const a = document.createElement("a");
+        if (!/^https:\/\/github\.com\/phantomptr\//.test(r.url)) continue; // a release is on GitHub, or it is not shown
         a.href = r.url;
         a.textContent = `${REPOS[r.repo] ?? r.repo} ${r.tag}`;
         const time = document.createElement("time");

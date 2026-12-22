@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <title data-i18n="nowpage.title">Now · PhantomPtr</title>
   <meta name="description" data-i18n-attr="content:nowpage.tagline" content="What I'm doing these days." />
   <link rel="canonical" href="https://phantomptr.com/now" />
@@ -66,9 +67,10 @@
       <ol class="log card" id="log-list"></ol>
     </section>
 
-    <div class="actions" style="justify-content: center; margin-top: 32px">
+    <div class="actions center">
       <a class="btn primary" href="/" data-i18n="nf.home">Back to the homepage</a>
       <a class="btn" href="/uses" data-i18n="nowpage.uses">What I use</a>
+      <a class="btn" href="/notes" data-i18n="notes.heading">Notes</a>
     </div>
   </main>
   <script src="/app.js" defer></script>
