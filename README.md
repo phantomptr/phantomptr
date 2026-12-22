@@ -2,12 +2,12 @@
 
 Works until it doesn't.
 
-[![PS5Upload downloads](https://img.shields.io/github/downloads/phantomptr/ps5upload/total?label=PS5Upload%20downloads&color=0071e3)](https://ps5upload.phantomptr.com/) [![PS5Upload stars](https://img.shields.io/github/stars/phantomptr/ps5upload?label=stars&color=0071e3)](https://github.com/phantomptr/ps5upload) [![Website](https://img.shields.io/badge/phantomptr.com-visit-0071e3)](https://phantomptr.com/)
+[![PS5Upload stars](https://img.shields.io/github/stars/phantomptr/ps5upload?label=stars&color=0071e3)](https://github.com/phantomptr/ps5upload) [![Website](https://img.shields.io/badge/phantomptr.com-visit-0071e3)](https://phantomptr.com/)
 
 Full stack software engineer. Currently in my **vibe coding** era: a new journey of building with AI in fast cycles of idea → prototype → break → fix → ship → repeat. I take on challenges that stretch what I know, turn them into projects, and try to leave behind good software and real solutions.
 
 <!-- stats:start -->
-**2.3M downloads · 1.8K stars · 412 releases.** Shipped lately: [PS4Upload v0.0.35](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35) · [PS5Upload v13.1.52](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52) · [PS4Upload v0.0.34](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34) · [PS5Upload v13.1.51](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51)
+**1.1M downloads · 1.8K stars · 412 releases.** Shipped lately: [PS4Upload v0.0.35](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35) · [PS5Upload v13.1.52](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52) · [PS4Upload v0.0.34](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34) · [PS5Upload v13.1.51](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51)
 <!-- stats:end -->
 
 - **[PS5Upload](https://github.com/phantomptr/ps5upload)**: play your PS5 from your computer, phone or browser, let friends join your game from a link, and manage the console from the same app: install games, move files, keep your saves. [Website and downloads](https://ps5upload.phantomptr.com/)

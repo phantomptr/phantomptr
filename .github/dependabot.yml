@@ -1,0 +1,11 @@
+# The workflows name the actions they run by commit, so nothing changes under them. Once a
+# month this proposes the newer commits, in one pull request.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

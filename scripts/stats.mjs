@@ -80,12 +80,17 @@ for (const name of Object.keys(PROJECTS)) {
     releases.push(...batch.filter((r) => !r.draft));
     if (batch.length < 100) break;
   }
-  const downloads = releases.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0);
+  // A download is a file somebody installs. The update feed the apps read at every start
+  // (latest.json), checksums and licenses are counted apart: they were half of the old total.
+  let downloads = 0;
   for (const r of releases) {
     for (const a of r.assets) {
       const p = platform(a.name);
-      if (p) platforms[p] += a.download_count;
-      else checks += a.download_count;
+      if (!p) checks += a.download_count;
+      else {
+        platforms[p] += a.download_count;
+        downloads += a.download_count;
+      }
     }
   }
   repos[name] = { stars: repo.stargazers_count, forks: repo.forks_count, downloads, releases: releases.length, latest: releases[0]?.tag_name ?? null };
@@ -143,7 +148,8 @@ for (const host of SITES) {
 // ── The trend: downloads a day, from one row of history a day ──────────────
 
 // One row a day: [when the count was taken, downloads, stars]. A second run on the same day
-// replaces the first.
+// replaces the first. The rows start on 2026-12-22: before that day the count took the update
+// checks for downloads, so the older rows could not be compared and were dropped.
 const history = readJson("data/history.json", []).filter((row) => row[0].slice(0, 10) !== today);
 history.push([`${now.toISOString().slice(0, 19)}Z`, totals.downloads, totals.stars]);
 history.sort((a, b) => a[0].localeCompare(b[0]));
