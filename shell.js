@@ -48,15 +48,18 @@ let game = null;
 // The buttons above the prompt: [what it says, what it types, "act" when it stands out, its name
 // when read out loud]. Nobody should have to know a
 // word: a game has its own (choices), some commands offer what comes next, and else it is this.
-const MENU = [
-  ["About me", "whoami"],
-  ["Projects", "projects"],
-  ["Numbers", "stats"],
-  ["Today's bug", "daily"],
-  ["Play a game", "play"],
-  ["Contact", "contact"],
-  ["All commands", "help"],
-];
+const menu = () => {
+  const w = ctx.words;
+  return [
+    [w.me, "whoami"],
+    [w.projects, "projects"],
+    [w.numbers, "stats"],
+    [w.daily, "daily"],
+    [w.play, "play"],
+    [w.contact, "contact"],
+    [w.all, "help"],
+  ];
+};
 let next = null;
 const setGame = (g) => {
   game = g;
@@ -66,10 +69,11 @@ const setGame = (g) => {
 function drawTray() {
   status.hidden = !game;
   status.textContent = game?.status() ?? "";
-  tray.replaceChildren(...(game?.choices() ?? next ?? MENU).map(([text, line, kind, name]) => {
+  tray.replaceChildren(...(game?.choices() ?? next ?? menu()).map(([text, line, kind, name]) => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = text;
+    b.dir = "auto";
     if (kind) b.className = kind;
     if (name) b.setAttribute("aria-label", name);
     b.addEventListener("click", (e) => press(line, e));
@@ -243,7 +247,7 @@ const COMMANDS = {
   async play() {
     try {
       const { startQuest } = await import("/quest.js");
-      setGame(startQuest({ print, win: () => ctx.trophies.earn("quest"), over: () => (setGame(null), (next = [["Play again", "play", "act"], ...MENU.filter(([, l]) => l !== "play")])) }));
+      setGame(startQuest({ print, win: () => ctx.trophies.earn("quest"), over: () => (setGame(null), (next = [[ctx.words.again, "play", "act"], ...menu().filter(([, l]) => l !== "play")])) }));
     } catch {
       print("play: the heap is not answering.", "err");
     }
@@ -434,7 +438,7 @@ function build() {
     <div class="shell-out" role="log" aria-live="polite" tabindex="0" aria-label="Output"></div>
     <div class="shell-tray" role="group" aria-label="What you can do"></div>
     <form class="shell-line" method="dialog"><label for="shell-in">$</label>
-      <input id="shell-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="or type a command" /></form>`;
+      <input id="shell-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" /></form>`;
   document.body.append(dialog);
   out = dialog.querySelector(".shell-out");
   input = dialog.querySelector("input");
@@ -474,8 +478,9 @@ function build() {
     print(e.detail === "all" ? "🏆 every trophy that counts. Nothing left to break." : `🏆 You found a trophy: ${ctx.trophies.names[e.detail]} (${TROPHY_HOW[e.detail]})`, "hi");
     out.scrollTop = out.scrollHeight;
   });
-  print("Hi! This is a small terminal for this site.", "hi");
-  print("Press a button below, or type a command. Nothing you do here can break anything.");
+  print(ctx.words.hi, "hi").dir = "auto";
+  print(ctx.words.how).dir = "auto";
+  input.placeholder = ctx.words.type;
   drawTray();
 }
 

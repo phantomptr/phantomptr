@@ -329,16 +329,24 @@ h1 {
   transform: translateY(-2px) rotate(-1.5deg);
 }
 
+/* What to do first: find the app; and the coffee. */
 .coffee {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
   margin-top: 22px;
   text-align: center;
+}
+.coffee .fine {
+  flex-basis: 100%;
+  margin-block: 2px 0;
 }
 .coffee-btn {
   min-height: 44px;
   padding: 0 22px;
   font-size: 16px;
   font-weight: 650;
-  box-shadow: 0 8px 24px -10px var(--accent-fill);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .coffee-btn:hover {
@@ -874,6 +882,7 @@ article.card:hover {
   border-radius: inherit;
 }
 .dock-shell {
+  unicode-bidi: plaintext; /* ">_" stays ">_" where the page reads right to left */
   margin-inline-start: 13px;
   padding: 0;
   border: 1px solid rgb(94 234 212 / 0.35);
@@ -1563,6 +1572,144 @@ article.card:hover {
  * the platforms; and from a tablet on its side up, the top of the page has two halves, who on
  * one and the numbers on the other. The other pages (now, uses, notes) stay a column to read. */
 
+/* The bar at the top of every page: home, where to go, the language. */
+.top {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(1280px, 100% - 32px);
+  height: 60px;
+  margin: 0 auto;
+}
+.top a {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.top-home {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+}
+.top-home img {
+  border-radius: 7px;
+}
+.top-links {
+  display: flex;
+  gap: 18px;
+  min-width: 0;
+  margin-inline-start: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.top-links a {
+  padding-block: 10px;
+}
+.top-links [aria-current] {
+  color: var(--accent);
+}
+.top .lang {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .top {
+    gap: 14px;
+    width: calc(100% - 28px);
+  }
+  .top-links {
+    gap: 14px;
+  }
+  .top a {
+    font-size: 14.5px;
+  }
+  .top-home span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* The globe alone; the list opens over it. */
+  .top .lang select {
+    width: 36px;
+    padding: 0;
+    color: transparent;
+  }
+  .top .lang select option {
+    color: var(--text);
+    background: var(--card);
+  }
+  .top .lang svg {
+    inset-inline-start: 9px;
+  }
+}
+
+/* The finder: two questions, one answer. */
+.find h3 {
+  font-size: 19px;
+}
+.find-step + .find-step,
+.find-answer:not(:empty) {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.find-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.find-choices button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 550;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+.find-choices button:hover {
+  border-color: var(--accent);
+}
+.find-choices [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.find-step,
+.find-answer {
+  scroll-margin-block: 24px 96px; /* clear of the dock */
+}
+.find-answer p {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+.find-answer .actions {
+  align-items: center;
+}
+.find-help {
+  padding: 8px 4px;
+  font-size: 15px;
+}
+.hero-btn {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
 /* The top of the page is two groups in the HTML. On a narrow window they are taken apart again
  * and their pieces put in the old order: name and words, the numbers, then the links. */
 .wide .intro {
@@ -1583,13 +1730,14 @@ article.card:hover {
 .wide .intro h1 { order: 2; }
 .wide .intro .tagline { order: 3; }
 .wide .intro .bio { order: 4; }
+.wide .intro .coffee { order: 3; } /* on a phone before the long words */
 .wide .intro .stats { order: 5; }
 .wide .intro .milestone { order: 6; }
 .wide .intro .trend { order: 7; }
 .wide .intro .chips { order: 8; }
 .wide .intro .now { order: 9; }
 .wide .intro .links { order: 10; }
-.wide .intro .coffee { order: 11; }
+
 
 @media (min-width: 760px) {
   .page.wide {
@@ -1606,6 +1754,7 @@ article.card:hover {
     grid-column: span 3;
     margin-bottom: 0;
   }
+  .projects > .find,
   .projects > .map,
   .projects > #ava1 {
     grid-column: 1 / -1; /* five cards in two columns: the last one, which has no picture, takes the row */
@@ -1629,7 +1778,15 @@ article.card:hover {
   }
 }
 
+@media (min-width: 760px) {
+  .top {
+    width: min(1280px, 100% - 56px);
+  }
+}
 @media (min-width: 1000px) {
+  .top {
+    width: min(1280px, 100% - 72px);
+  }
   .page.wide {
     width: min(1280px, 100% - 72px);
     padding-top: 88px;
@@ -1664,6 +1821,7 @@ article.card:hover {
     justify-content: flex-start;
   }
   .wide .intro .coffee {
+    justify-content: flex-start;
     text-align: start;
   }
   .wide .intro .coffee .fine {

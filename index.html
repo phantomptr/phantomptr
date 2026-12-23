@@ -175,6 +175,18 @@
   </script>
 </head>
 <body>
+  <nav class="top" data-i18n-attr="aria-label:nav.main" aria-label="Menu">
+    <a class="top-home" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28" /><span>PhantomPtr</span></a>
+    <span class="top-links">
+      <a href="/#projects-title" data-i18n="projects.title">Projects</a>
+      <a href="/blog/" data-i18n="blog.heading">Blog</a>
+      <a href="/#connect-title" data-i18n="connect.title">Work with me</a>
+    </span>
+    <label class="lang" data-i18n-attr="title:nav.language" title="Language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+    <select id="lang" data-i18n-attr="aria-label:nav.language" aria-label="Language"></select>
+  </label>
+  </nav>
   <div class="upload-bar"></div>
   <main class="page wide">
     <header class="intro">
@@ -189,6 +201,11 @@
           stretch what I know, turn them into projects, and try to leave behind good software and real
           solutions.
         </p>
+        <div class="coffee">
+          <a class="btn primary hero-btn" href="#find" data-i18n="hero.find">Find the right app</a>
+          <a class="btn coffee-btn" href="https://ko-fi.com/B0B81S0WUA" data-i18n="coffee.btn" data-i18n-attr="title:coffee.title" title="Everything here is free. A coffee for me, or tokens for the AI that writes the code, keeps it going.">☕ Coffee or tokens</a>
+          <p class="fine" data-i18n="coffee.fine">Free and open source. A coffee for me, or tokens for the AI, if it saves you time.</p>
+        </div>
         <nav class="links" data-i18n-attr="aria-label:nav.label" aria-label="Elsewhere">
           <a href="https://github.com/phantomptr" rel="me">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
@@ -202,15 +219,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.8 15.8 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.1 12.1 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.7 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>
             UndefinedLab<span class="count" id="discord-count"></span>
           </a>
-          <label class="lang" data-i18n-attr="title:nav.language" title="Language">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
-            <select id="lang" data-i18n-attr="aria-label:nav.language" aria-label="Language"></select>
-          </label>
         </nav>
-        <div class="coffee">
-          <a class="btn primary coffee-btn" href="https://ko-fi.com/B0B81S0WUA" data-i18n="coffee.btn" data-i18n-attr="title:coffee.title" title="Everything here is free. A coffee for me, or tokens for the AI that writes the code, keeps it going.">☕ Coffee or tokens</a>
-          <p class="fine" data-i18n="coffee.fine">Free and open source. A coffee for me, or tokens for the AI, if it saves you time.</p>
-        </div>
       </div>
       <div class="intro-side">
         <dl class="stats" id="stats">
@@ -245,27 +254,21 @@
       <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
 
       <div class="projects">
-      <div class="card map" id="map">
-        <p class="map-lead" data-i18n="map.lead">What's on your desk? Pick anything to see what goes with it.</p>
-        <div class="map-grid" id="map-grid">
-          <svg class="map-wires" id="map-wires" aria-hidden="true"></svg>
-          <div class="map-col">
-            <button type="button" class="map-node" data-node="you" data-i18n="map.you">💻 You</button>
-            <button type="button" class="map-node" data-node="friends" data-i18n="map.friends">🎮 Friends</button>
-            <button type="button" class="map-node" data-node="agents" data-i18n="map.agents">🤖 AI agents</button>
-          </div>
-          <div class="map-col">
-            <a class="map-node" href="#ps5upload" data-node="ps5upload"><img src="assets/ps5upload.png" alt="" width="20" height="20" />PS5Upload</a>
-            <a class="map-node" href="#ps4upload" data-node="ps4upload"><img src="assets/ps4upload.svg" alt="" width="20" height="20" />PS4Upload</a>
-            <a class="map-node" href="#ps5term" data-node="ps5term"><img src="assets/ps5term.svg" alt="" width="20" height="20" />PS5Term</a>
-            <a class="map-node" href="#ns2bench" data-node="ns2bench"><img src="assets/ns2bench.svg" alt="" width="20" height="20" />NS2Bench</a>
-          </div>
-          <div class="map-col">
-            <button type="button" class="map-node" data-node="ps5">PS5</button>
-            <button type="button" class="map-node" data-node="ps4">PS4</button>
-            <button type="button" class="map-node" data-node="switch2">Switch 2</button>
+      <div class="card find" id="find">
+        <div class="find-step">
+          <h3 data-i18n="find.console">Which console do you have?</h3>
+          <div class="find-choices" id="find-console">
+            <button type="button" aria-pressed="false" data-has="ps5">PS5</button>
+            <button type="button" aria-pressed="false" data-has="ps4">PS4</button>
+            <button type="button" aria-pressed="false" data-has="switch2">Switch 2</button>
+            <button type="button" aria-pressed="false" data-has="code" data-i18n="find.none">None, I write software</button>
           </div>
         </div>
+        <div class="find-step" id="find-task" hidden>
+          <h3 data-i18n="find.task">What do you want to do?</h3>
+          <div class="find-choices" id="find-tasks"></div>
+        </div>
+        <div class="find-answer" id="find-answer" role="status"></div>
       </div>
 
       <article class="card featured" id="ps5upload">
@@ -413,6 +416,29 @@
         </div>
       </article>
 
+      <div class="card map" id="map">
+        <p class="map-lead" data-i18n="map.lead">What's on your desk? Pick anything to see what goes with it.</p>
+        <div class="map-grid" id="map-grid">
+          <svg class="map-wires" id="map-wires" aria-hidden="true"></svg>
+          <div class="map-col">
+            <button type="button" class="map-node" data-node="you" data-i18n="map.you">💻 You</button>
+            <button type="button" class="map-node" data-node="friends" data-i18n="map.friends">🎮 Friends</button>
+            <button type="button" class="map-node" data-node="agents" data-i18n="map.agents">🤖 AI agents</button>
+          </div>
+          <div class="map-col">
+            <a class="map-node" href="#ps5upload" data-node="ps5upload"><img src="assets/ps5upload.png" alt="" width="20" height="20" />PS5Upload</a>
+            <a class="map-node" href="#ps4upload" data-node="ps4upload"><img src="assets/ps4upload.svg" alt="" width="20" height="20" />PS4Upload</a>
+            <a class="map-node" href="#ps5term" data-node="ps5term"><img src="assets/ps5term.svg" alt="" width="20" height="20" />PS5Term</a>
+            <a class="map-node" href="#ns2bench" data-node="ns2bench"><img src="assets/ns2bench.svg" alt="" width="20" height="20" />NS2Bench</a>
+          </div>
+          <div class="map-col">
+            <button type="button" class="map-node" data-node="ps5">PS5</button>
+            <button type="button" class="map-node" data-node="ps4">PS4</button>
+            <button type="button" class="map-node" data-node="switch2">Switch 2</button>
+          </div>
+        </div>
+      </div>
+
       </div>
 
       <p class="activity" id="activity" hidden></p>
@@ -486,10 +512,10 @@
 
     <footer class="foot">
       <span>© <span id="year">2026</span> PhantomPtr</span>
+      <span class="foot-links"><a href="/now" data-i18n="nowpage.heading">Now</a> · <a href="/uses" data-i18n="uses.heading">Uses</a> · <a href="/blog/" data-i18n="blog.heading">Blog</a> · <a href="/notes" data-i18n="notes.heading">Notes</a> · <a href="/feed.xml" type="application/atom+xml">RSS</a></span>
       <span class="muted" data-i18n="foot.built">Built with caffeine, tokens, and a healthy fear of <code>undefined</code>.</span>
       <span class="muted shell-hint" data-i18n="shell.hint">Press <kbd>/</kbd> for a terminal.</span>
       <span class="muted" data-i18n="curl.hint">Or from your own terminal: <code>curl -L phantomptr.com/hi</code></span>
-      <span class="foot-links"><a href="/now" data-i18n="nowpage.heading">Now</a> · <a href="/uses" data-i18n="uses.heading">Uses</a> · <a href="/blog/" data-i18n="blog.heading">Blog</a> · <a href="/notes" data-i18n="notes.heading">Notes</a> · <a href="/feed.xml" type="application/atom+xml">RSS</a></span>
       <span class="muted" data-i18n="foot.privacy">This site sets no cookies. It counts page visits anonymously on our own server (no personal data, no tracking).</span>
       <span class="muted" id="status" hidden></span>
       <button class="trophies" type="button" id="daily" hidden><span aria-hidden="true">🐛</span><span data-i18n="daily.btn">Today's bug</span><span id="daily-done" hidden>✓</span></button>

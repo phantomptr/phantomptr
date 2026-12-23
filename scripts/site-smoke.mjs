@@ -115,7 +115,28 @@ async function useTerminal() {
   if (await page.locator("dialog.shell[open]").count()) fail("Escape does not close it");
 }
 
-const jobs = [useTerminal];
+/** The finder: every way through its questions ends at an app, on that app's own site. */
+async function useFinder() {
+  const page = await open("/", { lang: "de", width: 390 });
+  const answer = page.locator("#find-answer");
+  let ways = 0;
+  for (const has of ["ps5", "ps4", "switch2"]) {
+    await page.locator(`[data-has="${has}"]`).click();
+    const tasks = page.locator("#find-tasks button");
+    for (let i = 0; i < (await tasks.count()); i++, ways++) {
+      await tasks.nth(i).click();
+      const href = await answer.locator("a.primary").getAttribute("href");
+      if (!/^https:\/\/(ps5upload|ps4upload|ps5term|ns2bench)\.phantomptr\.com\/\?lang=de#(download|guide)$/.test(href)) problems.push(`the finder: ${has} ${i} leads to ${href}`);
+      if (!(await answer.locator("p").isVisible())) problems.push(`the finder: ${has} ${i} says nothing`);
+    }
+  }
+  if (ways !== 9) problems.push(`the finder: ${ways} ways instead of 9`);
+  await page.locator('[data-has="code"]').click();
+  if (!/AVA1/.test(await answer.textContent()) || (await page.locator("#find-task").isVisible())) problems.push("the finder: no AVA1 for who writes software");
+  await page.context().close();
+}
+
+const jobs = [useTerminal, useFinder];
 const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^index\.html$/, "").replace(/\.html$/, "")}`);
 for (const path of ["/", "/now", "/uses", "/notes", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));

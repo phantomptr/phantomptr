@@ -627,9 +627,22 @@ ready.then(() => {
 
 // The terminal: a button in the corner, or "/" anywhere. Its code (shell.js) loads on first use.
 // `line` is a command to run in it straight away (the footer's trophies open it with "trophies").
+const shellWords = () => ({
+  hi: t("shell.hi", "Hi! This is a small terminal for this site."),
+  how: t("shell.how", "Press a button below, or type a command. Nothing you do here can break anything."),
+  me: t("shell.me", "About me"),
+  projects: t("projects.title", "Projects"),
+  numbers: t("numbers.title", "By the numbers"),
+  daily: t("daily.btn", "Today's bug"),
+  play: t("shell.play", "Play a game"),
+  contact: t("shell.contact", "Contact"),
+  all: t("shell.all", "All commands"),
+  type: t("shell.type", "or type a command"),
+  again: t("shell.again", "Play again"),
+});
 const terminal = async (line) => {
   try {
-    await (await import("/shell.js")).openShell({ lang, langs: LANGS.map(([c]) => c), stats: await statsFile, trophies, scheme, sound }, line);
+    await (await import("/shell.js")).openShell({ words: shellWords(), lang, langs: LANGS.map(([c]) => c), stats: await statsFile, trophies, scheme, sound }, line);
   } catch {
     /* offline: no terminal */
   }
@@ -814,7 +827,75 @@ function confetti() {
   }
 }
 
-// The map over the projects: who uses what, and which console it talks to. Pick a box and the
+// "Which console do you have?": two questions, and then the one app for it, what it needs, and
+// the way to get it and to set it up, on the project's own site in the visitor's language.
+if ($("find")) {
+  const SITES = { PS5Upload: "ps5upload", PS4Upload: "ps4upload", PS5Term: "ps5term", NS2Bench: "ns2bench" };
+  const tasks = () => {
+    const play = t("find.play", "Play on my computer or phone");
+    const friends = t("find.friends", "Play together with friends");
+    const files = t("find.files", "Put games and files on it");
+    return {
+      ps5: [[play, "PS5Upload"], [friends, "PS5Upload"], [files, "PS5Upload"], [t("find.terminal", "Use a terminal on it"), "PS5Term"]],
+      ps4: [[play, "PS4Upload"], [friends, "PS4Upload"], [files, "PS4Upload"]],
+      switch2: [[t("find.control", "Control it from my computer"), "NS2Bench"], [t("find.agent", "Let an AI agent play or test"), "NS2Bench"]],
+    };
+  };
+  const [box, task, answer] = [$("find-console"), $("find-task"), $("find-answer")];
+  const press = (group, one) => group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === one)));
+  const link = (text, href, cls) => {
+    const a = document.createElement("a");
+    a.className = cls;
+    a.href = href;
+    a.textContent = text;
+    return a;
+  };
+  const showAnswer = (app, has) => {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    const links = document.createElement("div");
+    links.className = "actions";
+    if (app === "AVA1") {
+      strong.textContent = t("find.ava1", "AVA1 sends big files safely from one device to another. It is a library for Rust and C.");
+      links.append(link(t("projects.source", "Source on GitHub"), "https://github.com/phantomptr/ava1", "btn primary"), link("docs.rs", "https://docs.rs/ava1", "btn"));
+    } else {
+      const at = (hash) => `https://${SITES[app]}.phantomptr.com/?lang=${lang}#${hash}`;
+      const need = has === "switch2" ? t("find.need2", "No jailbreak needed. You need an HDMI capture card and a small USB board.") : t("find.need", "You need a jailbroken {console}.", { console: has.toUpperCase() });
+      strong.textContent = t("find.answer", "{app} does that.", { app });
+      p.append(strong, " ", need);
+      links.append(link(t("find.get", "Get {app}", { app }), at(app === "PS5Term" ? "guide" : "download"), "btn primary"), link(t("find.how", "How to set it up"), at(app === "NS2Bench" ? "connect" : "guide"), "btn"));
+    }
+    if (!p.childNodes.length) p.append(strong);
+    links.append(link(t("find.help", "Stuck? Ask on Discord"), "https://discord.gg/fzK3xddtrM", "find-help"));
+    answer.replaceChildren(p, links);
+    answer.scrollIntoView({ block: "nearest" });
+  };
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { has } = b.dataset;
+    press(box, b);
+    answer.replaceChildren();
+    task.hidden = has === "code";
+    if (has === "code") return showAnswer("AVA1");
+    $("find-tasks").replaceChildren(
+      ...tasks()[has].map(([text, app]) => {
+        const one = document.createElement("button");
+        one.type = "button";
+        one.textContent = text;
+        one.setAttribute("aria-pressed", "false");
+        one.addEventListener("click", () => {
+          press($("find-tasks"), one);
+          showAnswer(app, has);
+        });
+        return one;
+      }),
+    );
+    task.scrollIntoView({ block: "nearest" });
+  });
+}
+
+// The map under the projects: who uses what, and which console it talks to. Pick a box and the
 // rest steps back. The wires are drawn between the boxes wherever the layout has put them.
 {
   const grid = $("map-grid");
