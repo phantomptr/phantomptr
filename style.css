@@ -2928,3 +2928,13 @@ html {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
 }
+/* The name is one long word in a wide letter: on a small phone it is as big as the screen allows. */
+@media (max-width: 420px) {
+  .wide .intro.hero h1 {
+    font-size: min(40px, 10vw);
+  }
+  .page.sub h1 {
+    font-size: min(38px, 10vw);
+    overflow-wrap: anywhere;
+  }
+}
