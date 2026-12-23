@@ -14,7 +14,13 @@ const hash = (n) => {
 };
 
 export function startCity({ data, box, canvas, tip, names, say, still, winter, onOpen }) {
+  // Two pictures: the houses, drawn again only when something about them changes, and over them
+  // what moves (stars, snow, the light on the newest roof), which is cheap.
   const g = canvas.getContext("2d");
+  const sky = document.createElement("canvas");
+  sky.setAttribute("aria-hidden", "true");
+  canvas.after(sky);
+  const s = sky.getContext("2d");
   const { projects, releases } = data;
   const first = Math.floor(releases[0][0] / DAY);
   const last = Math.max(Math.floor(Date.now() / 60e3 / DAY), Math.floor(releases.at(-1)[0] / DAY));
@@ -22,7 +28,8 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
   for (const r of releases) days[Math.floor(r[0] / DAY) - first].push(r);
 
   let W, H, col, floor, ground, shown, from, night, dpr;
-  let still_; // the city without what moves, drawn once
+  let towers; // every tower, drawn once
+  let built = 1; // how much of the year stands yet, 0 to 1
   let stars = [];
   let lit = null; // the release under the pointer: [day, floor]
   let lean = 0; // how far the far hills follow the pointer
@@ -37,6 +44,8 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
+    sky.width = W; // snow and stars need no sharper picture than this, and it is drawn often
+    sky.height = H;
     ground = H - parseFloat(getComputedStyle(box).getPropertyValue("--ground"));
     shown = Math.min(days.length, Math.floor(W / 8));
     from = days.length - shown;
@@ -46,7 +55,7 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
     floor = Math.max(7, Math.min(19, Math.floor((room - 24) / tallest)));
     // The page says whether it is light or dark by the color of the city's words.
     night = parseInt(getComputedStyle(box).color.match(/\d+/)[0], 10) > 128;
-    stars = night ? Array.from({ length: Math.round((W * H) / 9000) }, (_, i) => [hash(i) * W, hash(i + 999) * (ground - 60), 0.4 + hash(i + 50) * 1.1, hash(i + 7) * 6.3]) : [];
+    stars = night ? Array.from({ length: Math.round((W * H) / 12000) }, (_, i) => [hash(i) * W, hash(i + 999) * (ground - 60), 0.4 + hash(i + 50) * 1.1, hash(i + 7) * 6.3]) : [];
     paint();
   }
 
@@ -74,9 +83,9 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
     return xs.map((wx) => [wx, y + 2, ww, floor - 4.5]);
   }
 
-  function tower(c, d, upTo = Infinity) {
+  function tower(c, d) {
     const list = days[d];
-    const n = Math.min(list.length, upTo);
+    const n = list.length;
     if (!n) return;
     const x = left(d) + 1;
     const w = col - 2;
@@ -90,18 +99,16 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
       c.fillStyle = palette()[projects[list[f][1]]];
       windowsOf(d, f).forEach(([a, b, ww, hh], k) => {
         c.globalAlpha = night ? 0.62 + hash(d * 31 + f * 7 + k) * 0.38 : 0.85;
-        c.beginPath();
-        c.roundRect(a, b, ww, Math.max(2, hh), 1);
-        c.fill();
+        c.fillRect(a, b, ww, Math.max(2, hh));
       });
       c.globalAlpha = 1;
     }
-    if (n === list.length && n > 6) {
+    if (n > 6) {
       // The tall ones have a mast, with a light on it.
       c.fillStyle = night ? "#23245c" : "#8ea9dc";
       c.fillRect(x + w / 2 - 0.75, top - 17, 1.5, 14);
     }
-    if (winter && n === list.length) {
+    if (winter) {
       c.fillStyle = "#fff";
       c.beginPath();
       c.roundRect(x - 1, top - 6, w + 2, 4.5, 2.5);
@@ -109,78 +116,91 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
     }
   }
 
-  function paint(built = Infinity) {
-    still_ = document.createElement("canvas");
-    still_.width = canvas.width;
-    still_.height = canvas.height;
-    const c = still_.getContext("2d");
+  function paint() {
+    towers = document.createElement("canvas");
+    towers.width = canvas.width;
+    towers.height = canvas.height;
+    const c = towers.getContext("2d");
     c.scale(dpr, dpr);
-    for (let d = from; d < days.length; d++) tower(c, d, Math.max(0, built - (d - from) * 0.35));
+    for (let d = from; d < days.length; d++) tower(c, d);
+  }
+
+  /** The houses. While the year is being built each tower is as far out of the ground as it got. */
+  function houses() {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    far(g);
+    if (built >= 1) g.drawImage(towers, 0, 0, W, H);
+    else {
+      for (let d = from; d < days.length; d++) {
+        const part = Math.min(1, Math.max(0, built * 1.6 - (0.6 * (d - from)) / shown));
+        const tall = days[d].length * floor + 20;
+        const h = tall * part;
+        if (h < 1) continue;
+        const x = left(d) - 1;
+        g.drawImage(towers, x * dpr, (ground - tall) * dpr, (col + 1) * dpr, h * dpr, x, ground - h, col + 1, h);
+      }
+    }
+    if (!lit) return;
+    const [d, f] = lit;
+    const color = palette()[projects[days[d][f][1]]];
+    g.save();
+    g.shadowColor = color;
+    g.shadowBlur = 16;
+    g.fillStyle = night ? "#fff" : color;
+    for (const [a, b, w, h] of windowsOf(d, f)) g.fillRect(a - 1, b - 1, w + 2, Math.max(2, h) + 2);
+    g.restore();
   }
 
   const flakes = winter ? Array.from({ length: 70 }, (_, i) => [hash(i), hash(i + 200), 0.6 + hash(i + 400) * 1.6, 0.4 + hash(i + 600)]) : [];
   function frame(t) {
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
+    s.clearRect(0, 0, W, H);
+    s.fillStyle = "#fff";
     for (const [x, y, r, p] of stars) {
-      g.globalAlpha = still ? 0.7 : 0.35 + 0.45 * Math.abs(Math.sin(t / 1900 + p));
-      g.fillStyle = "#fff";
-      g.fillRect(x, y, r, r);
+      s.globalAlpha = still ? 0.7 : 0.35 + 0.45 * Math.abs(Math.sin(t / 1900 + p));
+      s.fillRect(x, y, r, r);
     }
-    g.globalAlpha = 1;
-    lean += (leanTo - lean) * 0.06;
-    far(g);
-    g.drawImage(still_, 0, 0, W, H);
-    // The newest release has a light on the roof.
-    for (let d = days.length - 1; d >= from; d--) {
-      if (!days[d].length) continue;
-      const pulse = still ? 0.8 : 0.5 + 0.5 * Math.sin(t / 420);
-      g.fillStyle = "#ff6b68";
-      g.globalAlpha = 0.35 + pulse * 0.65;
-      g.beginPath();
-      g.arc(left(d) + col / 2, ground - days[d].length * floor - 9, 2.4, 0, 7);
-      g.fill();
-      g.globalAlpha = 1;
-      break;
-    }
-    if (lit) {
-      const [d, f] = lit;
-      const color = palette()[projects[days[d][f][1]]];
-      g.save();
-      g.shadowColor = color;
-      g.shadowBlur = 16;
-      g.fillStyle = night ? "#fff" : color;
-      for (const [a, b, w, h] of windowsOf(d, f)) g.fillRect(a - 1, b - 1, w + 2, Math.max(2, h) + 2);
-      g.restore();
-    }
-    g.fillStyle = "#fff";
     for (const [x, y, r, v] of flakes) {
       const yy = ((y + (still ? 0 : t * v * 0.00004)) % 1) * ground;
-      g.globalAlpha = night ? 0.8 : 0.95;
-      g.beginPath();
-      g.arc(((x + Math.sin(t / 3000 + y * 9) * 0.01 + 1) % 1) * W, yy, r, 0, 7);
-      g.fill();
+      s.globalAlpha = night ? 0.8 : 0.95;
+      s.beginPath();
+      s.arc(((x + Math.sin(t / 3000 + y * 9) * 0.01 + 1) % 1) * W, yy, r, 0, 7);
+      s.fill();
     }
-    g.globalAlpha = 1;
+    // The newest release has a light on the roof.
+    const d = days.findLastIndex((list) => list.length);
+    s.fillStyle = "#ff6b68";
+    s.globalAlpha = built < 1 ? 0 : still ? 0.9 : 0.67 + 0.33 * Math.sin(t / 420);
+    s.beginPath();
+    s.arc(left(d) + col / 2, ground - days[d].length * floor - 9, 2.4, 0, 7);
+    s.fill();
+    s.globalAlpha = 1;
+    if (Math.abs(leanTo - lean) > 0.01) {
+      lean += (leanTo - lean) * 0.12;
+      houses();
+    }
   }
 
-  // It draws while it can be seen, thirty times a second; once, for who wants things to hold still.
+  // It moves while it can be seen and somebody is there: after half a minute without a sign of
+  // life it rests, and a move wakes it. Not at all for who wants things to hold still. A timer,
+  // not every frame of the screen: a phone has better things to do.
+  const phone = matchMedia("(pointer: coarse)").matches;
   let seen = false;
-  let going = false;
-  let before = 0;
-  const loop = (t) => {
-    if (!seen || document.hidden) return void (going = false);
-    requestAnimationFrame(loop);
-    if (t - before < 32) return;
-    before = t;
-    frame(t);
+  let timer = 0;
+  let alive = performance.now();
+  const loop = () => {
+    timer = 0;
+    const now = performance.now();
+    if (!seen || document.hidden || now - alive > 30e3) return;
+    frame(now);
+    timer = setTimeout(loop, phone ? 90 : 50);
   };
   const wake = () => {
+    alive = performance.now();
     if (still) return void frame(0);
-    if (going || !seen || document.hidden) return;
-    going = true;
-    requestAnimationFrame(loop);
+    if (!timer) loop();
   };
+  for (const sign of ["pointermove", "pointerdown", "scroll", "keydown"]) addEventListener(sign, wake, { passive: true });
   new IntersectionObserver(([e]) => {
     seen = e.isIntersecting;
     wake();
@@ -191,6 +211,7 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
     lit = null;
     tip.hidden = true;
     measure();
+    houses();
     if (still) frame(0);
   };
   new ResizeObserver(() => (box.clientWidth !== W || box.clientHeight !== H) && again()).observe(box);
@@ -198,17 +219,19 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
   addEventListener("phantomptr:scheme", again);
 
   measure();
-  if (still) frame(0);
-  else {
+  if (still) {
+    houses();
+    frame(0);
+  } else {
     // The one entrance on the page: the year builds itself, day by day.
-    const start = performance.now();
-    const all = shown * 0.35 + 16;
+    built = 0;
+    let start;
     const build = (t) => {
-      const p = Math.min(1, (t - start) / 1700);
-      paint(p < 1 ? all * p : Infinity);
-      if (p < 1) requestAnimationFrame(build);
+      start ??= t;
+      built = Math.min(1, (t - start) / 1500);
+      houses();
+      if (built < 1) requestAnimationFrame(build);
     };
-    paint(0);
     requestAnimationFrame(build);
   }
 
@@ -236,7 +259,7 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
       tip.style.left = `${Math.max(half, Math.min(W - half, left(hit[0]) + col / 2))}px`;
       tip.style.top = `${ground - (hit[1] + 1) * floor - 12}px`;
     }
-    if (still) frame(0);
+    houses();
   };
   const other = (e) => e.target.closest("a, button, select, input");
   hero.addEventListener("pointermove", (e) => {

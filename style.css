@@ -2116,6 +2116,8 @@ html {
   );
 }
 .city canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -2293,10 +2295,12 @@ html {
     padding: 28px 32px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
   .wide .ghost:not(.hiding) svg {
     animation: float 5s ease-in-out infinite;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }

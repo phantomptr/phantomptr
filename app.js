@@ -426,7 +426,9 @@ if (document.querySelector("[data-toy]")) import("/toys.js").then(({ startToys }
 
 // The city of releases (city.js).
 if ($("city")) {
-  Promise.all([import("/city.js"), fetch("/data/releases.json").then((r) => r.json()), ready])
+  // After the page itself is there and quiet: it is a picture, nobody waits for it.
+  const quiet = new Promise((go) => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1200 }) : setTimeout(go, 200)));
+  Promise.all([import("/city.js"), fetch("/data/releases.json").then((r) => r.json()), ready, quiet])
     .then(([{ startCity }, data]) => {
       const date = new Intl.DateTimeFormat(lang, { month: "long", day: "numeric" });
       $("city-text").textContent = t("city.text", "Every window is a release: {n} since {date}. Point at one.", {
