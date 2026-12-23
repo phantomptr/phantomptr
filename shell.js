@@ -41,8 +41,48 @@ const TROPHY_HOW = {
 /** The words that open a trophy from somewhere else: the page's source, and the curl card. */
 const KNOCKS = { "0xc0ffee": "source", "0x5eb0ff": "curl" };
 
-let dialog, out, input, ctx;
-let game = null; // a running "play": it takes the lines until it is over
+let dialog, out, input, label, tray, title, status, ctx;
+// A running "play" or "daily": it gets each line first, and answers false to a word it does not
+// know, which is then a command like any other. The prompt and the bar say which game it is.
+let game = null;
+// The buttons above the prompt: [what it says, what it types, "act" when it stands out, its name
+// when read out loud]. Nobody should have to know a
+// word: a game has its own (choices), some commands offer what comes next, and else it is this.
+const MENU = [
+  ["About me", "whoami"],
+  ["Projects", "projects"],
+  ["Numbers", "stats"],
+  ["Today's bug", "daily"],
+  ["Play a game", "play"],
+  ["Contact", "contact"],
+  ["All commands", "help"],
+];
+let next = null;
+const setGame = (g) => {
+  game = g;
+  label.textContent = g?.prompt ?? "$";
+  title.textContent = g?.title ?? "phantomptr@web: ~";
+};
+function drawTray() {
+  status.hidden = !game;
+  status.textContent = game?.status() ?? "";
+  tray.replaceChildren(...(game?.choices() ?? next ?? MENU).map(([text, line, kind, name]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    if (kind) b.className = kind;
+    if (name) b.setAttribute("aria-label", name);
+    b.addEventListener("click", (e) => press(line, e));
+    return b;
+  }));
+}
+/** A finger gets no keyboard popping up over the terminal; a mouse or a key can go on typing. */
+const focusInput = () => matchMedia("(pointer: coarse)").matches || input.focus();
+async function press(line, e) {
+  await run(line);
+  if (e.detail === 0) input.focus(); // pressed with a key: the button is gone, so stay close
+  else focusInput();
+}
 const history = [];
 let at = 0;
 
@@ -62,6 +102,19 @@ function link(label, url) {
   a.rel = "noopener";
   line.append(a);
 }
+/** A command inside the text that can be pressed. One that wants a word is put in the input. */
+function pressable(parent, cmd, wants) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "cmd-link";
+  b.textContent = cmd;
+  b.addEventListener("click", (e) => {
+    if (!wants) return press(cmd, e);
+    input.value = `${cmd} `;
+    input.focus();
+  });
+  parent.append(b);
+}
 const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
 
 const FILES = {
@@ -79,29 +132,23 @@ const FILES = {
 
 const COMMANDS = {
   help() {
-    print("Things to try:");
-    for (const [cmd, what] of [
-      ["whoami", "who runs this place"],
-      ["projects", "what I have built"],
-      ["open <project>", "ps5upload, ps4upload, ns2bench, ps5term, ava1"],
-      ["stats", "stars, downloads, releases"],
-      ["ls, cat <file>", "look around"],
-      ["contact", "hire me, or say hi"],
-      ["coffee", "keep the tokens flowing"],
-      ["lang <code>", "read the site in another language"],
-      ["trophies", "what there is to find here"],
-      ["play", "a short adventure in the heap"],
-      ["daily", "one bug a day. Which line is it?"],
-      ["top, git log", "the projects, by the numbers"],
-      ["theme <mode>", "dark, light or system"],
-      ["sound <on|off>", "bleeps, off unless you ask"],
-      ["ping [project]", "do the sites answer?"],
-      ["curl", "this site, for your real terminal"],
-      ["fortune", "wisdom from the trenches"],
-      ["neofetch", "because every terminal has one"],
-      ["clear, exit", "tidy up, leave"],
-    ]) print(`  ${cmd.padEnd(16)} ${what}`);
-    print("Some commands are not listed. A phantom pointer has to point somewhere.", "dim");
+    print("Press a command, or type it.");
+    for (const [head, rows] of [
+      ["Get to know me", [["whoami", "", "who I am"], ["projects", "", "what I have built"], ["stats", "", "stars, downloads, releases"], ["contact", "", "hire me, or say hi"], ["coffee", "", "support the projects"]]],
+      ["Play", [["daily", "", "find the wrong line, one bug a day"], ["play", "", "a small adventure"], ["trophies", "", "what is hidden on this site"], ["fortune", "", "wisdom from the trenches"]]],
+      ["Look around", [["open", "<project>", "open a project's site"], ["ls", "", "list the files here"], ["cat", "<file>", "read one of them"], ["top", "", "the projects, by the numbers"], ["git log", "", "the latest releases"], ["ping", "", "are the sites up?"], ["curl", "", "this site in your own terminal"], ["neofetch", "", "because every terminal has one"]]],
+      ["Settings", [["lang", "<code>", "another language, like: lang de"], ["theme", "<mode>", "dark, light or system"], ["sound", "<on|off>", "sounds, off unless you ask"], ["clear", "", "empty the screen"], ["exit", "", "close the terminal"]]],
+    ]) {
+      print(head, "hi");
+      for (const [cmd, wants, what] of rows) {
+        const [left, right] = [document.createElement("span"), document.createElement("span")];
+        pressable(left, cmd, wants);
+        if (wants) left.append(` ${wants}`);
+        right.textContent = what;
+        print("", "row").append(left, right);
+      }
+    }
+    print("A few more are not listed. You will find them.", "dim");
   },
   whoami() {
     print("phantomptr");
@@ -111,8 +158,9 @@ const COMMANDS = {
     for (const [id, p] of Object.entries(PROJECTS)) {
       print(`${p.name}`, "hi");
       print(pageText(`[data-i18n="${p.text}"]`, ""));
-      print(`  open ${id}`, "dim");
+      pressable(print("  "), `open ${id}`);
     }
+    next = [...Object.entries(PROJECTS).map(([id, p]) => [`Open ${p.name}`, `open ${id}`]), ["Back", "menu"]];
   },
   open(arg) {
     const url = PROJECTS[arg]?.url ?? LINKS[arg];
@@ -195,7 +243,7 @@ const COMMANDS = {
   async play() {
     try {
       const { startQuest } = await import("/quest.js");
-      game = startQuest({ print, win: () => ctx.trophies.earn("quest"), over: () => (game = null) });
+      setGame(startQuest({ print, win: () => ctx.trophies.earn("quest"), over: () => (setGame(null), (next = [["Play again", "play", "act"], ...MENU.filter(([, l]) => l !== "play")])) }));
     } catch {
       print("play: the heap is not answering.", "err");
     }
@@ -203,7 +251,7 @@ const COMMANDS = {
   async daily() {
     try {
       const { startDaily } = await import("/daily.js");
-      game = startDaily({ print, earn: (id) => ctx.trophies.earn(id), over: () => (game = null) });
+      setGame(startDaily({ print, earn: (id) => ctx.trophies.earn(id), over: () => setGame(null) }));
     } catch {
       print("daily: today's bug got away before you saw it.", "err");
     }
@@ -327,45 +375,83 @@ const COMMANDS = {
 };
 Object.assign(COMMANDS, { cowsay: COMMANDS.ghostsay, htop: COMMANDS.top, ps: COMMANDS.top, rss: () => link("feed", `${location.origin}/feed.xml`), bug: COMMANDS.daily, hire: COMMANDS.contact, email: COMMANDS.contact, "?": COMMANDS.help, cd: () => print("There is only here."), emacs: COMMANDS.vim, nano: COMMANDS.vim, quit: COMMANDS.exit });
 
-function run(line) {
-  print(`$ ${line}`, "cmd");
+/** The command that was probably meant: one or two letters away, swapped ones included. */
+function near(word) {
+  const far = (a, b) => {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 0; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+      for (let j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1]));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  };
+  const [best] = Object.keys(COMMANDS).map((c) => [far(word, c), c]).sort((a, b) => a[0] - b[0]);
+  return best[0] <= (word.length > 4 ? 2 : 1) ? best[1] : null;
+}
+
+/** Runs a line, shows it from its first line on, and draws the buttons for what can come next. */
+async function run(line) {
+  next = null;
+  if (line !== "menu") {
+    const asked = print(`${label.textContent} ${line}`, "cmd");
+    await answer(line);
+    out.scrollTop += asked.getBoundingClientRect().top - out.getBoundingClientRect().top - 8;
+  }
+  drawTray();
+}
+function answer(line) {
   const text = line.trim();
   if (!text) return;
   history.push(text);
   at = history.length;
-  if (game) return game(text);
+  if (game && game(text) !== false) return;
   const [cmd, ...args] = text.split(/\s+/);
   if (/^(\*+\w*ptr\w*|deref.*|\*phantomptr)$/i.test(text)) {
     print("Segmentation fault (core dumped)", "err");
     print("You dereferenced a phantom pointer. That is how most of my projects start.", "dim");
     ctx.trophies.earn("segv");
-  } else if (Object.hasOwn(COMMANDS, cmd.toLowerCase())) COMMANDS[cmd.toLowerCase()](args[0], text);
-  else print(`phantom-sh: command not found: ${cmd}. Try help.`, "err");
+  } else if (Object.hasOwn(COMMANDS, cmd.toLowerCase())) return COMMANDS[cmd.toLowerCase()](args[0], text);
+  else if (game) print(game.unknown, "err");
+  else {
+    print(`There is no command called ${cmd}.`, "err");
+    const meant = near(cmd.toLowerCase());
+    if (meant) pressable(print("Did you mean "), meant);
+    else print("Use the buttons below, or type help to see everything.", "dim");
+  }
 }
 
 function build() {
   dialog = document.createElement("dialog");
   dialog.className = "shell";
   dialog.setAttribute("aria-label", "Terminal");
+  dialog.tabIndex = -1;
   dialog.innerHTML = `
-    <div class="shell-bar"><span>phantomptr@web: ~</span><button type="button" class="shell-x" aria-label="Close">×</button></div>
-    <div class="shell-out" role="log" aria-live="polite"></div>
+    <div class="shell-bar"><span class="shell-title">phantomptr@web: ~</span><button type="button" class="shell-x" aria-label="Close">×</button></div>
+    <div class="shell-status" hidden></div>
+    <div class="shell-out" role="log" aria-live="polite" tabindex="0" aria-label="Output"></div>
+    <div class="shell-tray" role="group" aria-label="What you can do"></div>
     <form class="shell-line" method="dialog"><label for="shell-in">$</label>
-      <input id="shell-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" /></form>`;
+      <input id="shell-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="or type a command" /></form>`;
   document.body.append(dialog);
   out = dialog.querySelector(".shell-out");
   input = dialog.querySelector("input");
+  label = dialog.querySelector("label");
+  tray = dialog.querySelector(".shell-tray");
+  title = dialog.querySelector(".shell-title");
+  status = dialog.querySelector(".shell-status");
   dialog.querySelector(".shell-x").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close(); // the backdrop
-    else if (!getSelection()?.toString() && !e.target.closest("a")) input.focus();
+    else if (!getSelection()?.toString() && !e.target.closest("a, button")) input.focus();
   });
   dialog.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();
     const line = input.value;
     input.value = "";
     run(line);
-    out.scrollTop = out.scrollHeight;
   });
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -385,10 +471,12 @@ function build() {
   });
   // A trophy earned while the terminal is open is told here (app.js sends it).
   addEventListener("phantomptr:trophy", (e) => {
-    print(e.detail === "all" ? "🏆 every trophy that counts. Nothing left to break." : `🏆 trophy: ${ctx.trophies.names[e.detail]}`, "hi");
+    print(e.detail === "all" ? "🏆 every trophy that counts. Nothing left to break." : `🏆 You found a trophy: ${ctx.trophies.names[e.detail]} (${TROPHY_HOW[e.detail]})`, "hi");
     out.scrollTop = out.scrollHeight;
   });
-  print("phantom-sh 0.3. Type help, or try whoami. There is a new bug every day: daily.", "dim");
+  print("Hi! This is a small terminal for this site.", "hi");
+  print("Press a button below, or type a command. Nothing you do here can break anything.");
+  drawTray();
 }
 
 /** Opens the terminal; `line` is a command to run in it straight away. */
@@ -396,8 +484,8 @@ export async function openShell(context, line) {
   ctx = context;
   if (!dialog) build();
   if (!dialog.open) dialog.showModal();
-  input.focus();
+  if (matchMedia("(pointer: coarse)").matches) dialog.focus(); // no keyboard over it yet
+  else input.focus();
   await ctx.trophies.earn("shell");
-  if (line) run(line);
-  out.scrollTop = out.scrollHeight;
+  if (line) await run(line);
 }

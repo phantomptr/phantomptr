@@ -88,11 +88,29 @@ async function useTerminal() {
   const input = page.locator("dialog.shell input");
   await input.waitFor({ timeout: 5000 });
   const out = page.locator("dialog.shell .shell-out");
-  for (const [line, answer] of [["whoami", /phantomptr/i], ["projects", /PS5Upload/], ["daily", /bug #\d+/], ["q", /still be here/], ["play", /HEAP CRAWL/], ["down", /\/dev\/null/], ["quit", /leave the process/]]) {
+  for (const [line, answer] of [["whoami", /phantomptr/i], ["projects", /PS5Upload/], ["daily", /bug #\d+[^]*One line is wrong/], ["q", /still be here/], ["play", /HEAP CRAWL/], ["date", /GMT/], ["xyzzy", /does not know that word/], ["down", /\/dev\/null/], ["quit", /leave the process/]]) {
     await input.fill(line);
     await input.press("Enter");
     await out.filter({ hasText: answer }).waitFor({ timeout: 5000 }).catch(() => fail(`"${line}" did not answer ${answer}`));
   }
+  // In a game the prompt says so, a terminal command still works, and quit gives the prompt back.
+  const prompt = page.locator("dialog.shell label");
+  const say = async (line, wanted) => {
+    await input.fill(line);
+    await input.press("Enter");
+    await prompt.filter({ hasText: wanted }).waitFor({ timeout: 5000 }).catch(() => fail(`the prompt after "${line}" is not ${wanted}`));
+  };
+  for (const [line, wanted] of [["play", "heap>"], ["whoami", "heap>"], ["daily", "bug>"], ["whoami", "bug>"], ["q", "$"], ["play", "heap>"], ["quit", "$"]]) await say(line, wanted);
+  // Nobody has to know a word: the game can be won with the buttons alone, also on a phone.
+  await input.fill("whoam");
+  await input.press("Enter");
+  await out.filter({ hasText: /Did you mean whoami/ }).waitFor({ timeout: 5000 }).catch(() => fail('"whoam" does not suggest whoami'));
+  await page.setViewportSize({ width: 360, height: 640 });
+  const tray = page.locator("dialog.shell .shell-tray");
+  for (const text of ["Play a game", "Talk to the allocator", "Hint", "Go down: /dev/null", "Take the size", "Go up: The Heap", "Give the size to the allocator", "Go up: The Stack", "Give the object to main()"]) await tray.getByRole("button", { name: text, exact: true }).click({ timeout: 5000 }).catch(() => fail(`no button "${text}"`));
+  await out.filter({ hasText: /You won, in 3 moves/ }).waitFor({ timeout: 5000 }).catch(() => fail("the buttons do not win the game"));
+  const { violations } = await new AxeBuilder({ page }).include("dialog.shell").analyze();
+  for (const v of violations.filter((x) => ["serious", "critical"].includes(x.impact))) fail(`axe ${v.id}: ${v.nodes.slice(0, 3).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
   await page.keyboard.press("Escape");
   if (await page.locator("dialog.shell[open]").count()) fail("Escape does not close it");
 }
