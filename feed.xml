@@ -72,6 +72,14 @@
     <summary>Each console keeps its own card</summary>
   </entry>
   <entry>
+    <id>https://phantomptr.com/blog/ps4-in-a-day</id>
+    <title>A PS4 app in a day, and the part that took longer</title>
+    <link href="https://phantomptr.com/blog/ps4-in-a-day" />
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="note" />
+    <summary>The first commit was on a Monday evening. The first release was out before Tuesday morning. Then the real work started, on one PS4 Pro.</summary>
+  </entry>
+  <entry>
     <id>https://phantomptr.com/blog/usb-adapter</id>
     <title>A 10G adapter, stuck at 220 MB/s</title>
     <link href="https://phantomptr.com/blog/usb-adapter" />
