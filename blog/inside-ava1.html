@@ -67,11 +67,16 @@
 <body>
   <nav class="top" data-i18n-attr="aria-label:nav.main" aria-label="Menu">
     <a class="top-home" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28" /><span>PhantomPtr</span></a>
-    <span class="top-links">
+    <div class="top-links" id="menu" popover>
       <a href="/#projects-title" data-i18n="projects.title">Projects</a>
+      <a href="/play" data-i18n="nav.play">Play</a>
+      <a href="/tools" data-i18n="nav.tools">Tools</a>
       <a href="/blog/" aria-current="page" data-i18n="blog.heading">Blog</a>
       <a href="/#connect-title" data-i18n="connect.title">Work with me</a>
-    </span>
+    </div>
+    <button class="top-btn" type="button" id="search" data-i18n-attr="aria-label:nav.search;title:nav.search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5"/></svg></button>
+    <button class="top-btn" type="button" id="theme" data-i18n-attr="aria-label:nav.theme;title:nav.theme" aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+    <button class="top-btn top-menu" type="button" popovertarget="menu" data-i18n-attr="aria-label:nav.main" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
   <main class="page post" lang="en" dir="ltr">
     <article>
@@ -107,6 +112,16 @@
         <svg class="diagram" viewBox="0 0 360 300" role="img" aria-label="The order: data arrives, is checked, written, flushed to the drive, noted in the journal, and only then reported as safe"><rect x="60" y="6" width="240" height="44" rx="9" class="d-box " /><text x="180" y="25" class="d-b" text-anchor="middle">1. A piece arrives</text><text x="180" y="40" class="d-s" text-anchor="middle">encrypted, up to 15 MiB</text><path d="M180 52V64M176 59l4 5 4-5" class="d-line " /><rect x="60" y="66" width="240" height="44" rx="9" class="d-box " /><text x="180" y="85" class="d-b" text-anchor="middle">2. Write it</text><text x="180" y="100" class="d-s" text-anchor="middle">at its place in the file</text><path d="M180 112V124M176 119l4 5 4-5" class="d-line " /><rect x="60" y="126" width="240" height="44" rx="9" class="d-box " /><text x="180" y="145" class="d-b" text-anchor="middle">3. Flush it to the drive</text><text x="180" y="160" class="d-s" text-anchor="middle">wait until it is really there</text><path d="M180 172V184M176 179l4 5 4-5" class="d-line " /><rect x="60" y="186" width="240" height="44" rx="9" class="d-box " /><text x="180" y="205" class="d-b" text-anchor="middle">4. Note it in the journal</text><text x="180" y="220" class="d-s" text-anchor="middle">and flush the journal too</text><path d="M180 232V244M176 239l4 5 4-5" class="d-line " /><rect x="60" y="246" width="240" height="44" rx="9" class="d-box hot" /><text x="180" y="265" class="d-b" text-anchor="middle">5. Tell the sender: safe</text><text x="180" y="280" class="d-s" text-anchor="middle">now it can forget about it</text></svg>
         <figcaption>Step 5 never comes before step 4. That is the whole trick.</figcaption>
       </figure>
+      <p>Try it. Start a transfer, pull the plug in the middle, and plug it back in:</p>
+      <div class="fig toy">
+        <div class="lanes" id="lanes" hidden>
+          <div class="lanes-blocks" id="lanes-blocks" aria-hidden="true"></div>
+          <div class="lanes-foot">
+            <p id="lanes-text" role="status"></p>
+            <button class="btn" type="button" id="lanes-btn"></button>
+          </div>
+        </div>
+      </div>
       <p>If the console loses power, it reads the journal at the next start. If the last line is cut in half, its checksum is wrong, and the journal ends at the line before. What is in there is on the drive. The rest is sent again.</p>
       <p>Each finished file is also checked against its <a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">BLAKE3</a> hash, in groups of 1 MiB. So if something is damaged, only that part has to be sent again, not 80 GB.</p>
 

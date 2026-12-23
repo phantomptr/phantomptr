@@ -177,19 +177,24 @@
 <body>
   <nav class="top" data-i18n-attr="aria-label:nav.main" aria-label="Menu">
     <a class="top-home" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28" /><span>PhantomPtr</span></a>
-    <span class="top-links">
+    <div class="top-links" id="menu" popover>
       <a href="/#projects-title" data-i18n="projects.title">Projects</a>
+      <a href="/play" data-i18n="nav.play">Play</a>
+      <a href="/tools" data-i18n="nav.tools">Tools</a>
       <a href="/blog/" data-i18n="blog.heading">Blog</a>
       <a href="/#connect-title" data-i18n="connect.title">Work with me</a>
-    </span>
+    </div>
+    <button class="top-btn" type="button" id="search" data-i18n-attr="aria-label:nav.search;title:nav.search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5"/></svg></button>
+    <button class="top-btn" type="button" id="theme" data-i18n-attr="aria-label:nav.theme;title:nav.theme" aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
     <label class="lang" data-i18n-attr="title:nav.language" title="Language">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
     <select id="lang" data-i18n-attr="aria-label:nav.language" aria-label="Language"></select>
   </label>
+    <button class="top-btn top-menu" type="button" popovertarget="menu" data-i18n-attr="aria-label:nav.main" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
   <div class="upload-bar"></div>
   <main class="page wide">
-    <header class="intro">
+    <header class="intro hero">
       <div class="intro-main">
         <img class="avatar" src="assets/avatar.webp" alt="PhantomPtr" width="112" height="112" decoding="async" fetchpriority="high" />
         <h1>PhantomPtr</h1>
@@ -206,6 +211,21 @@
           <a class="btn coffee-btn" href="https://ko-fi.com/B0B81S0WUA" data-i18n="coffee.btn" data-i18n-attr="title:coffee.title" title="Everything here is free. A coffee for me, or tokens for the AI that writes the code, keeps it going.">☕ Coffee or tokens</a>
           <p class="fine" data-i18n="coffee.fine">Free and open source. A coffee for me, or tokens for the AI, if it saves you time.</p>
         </div>
+      </div>
+      <div class="city" id="city">
+        <canvas id="city-map" role="img" data-i18n-attr="aria-label:city.label" aria-label="A city at night: one tower a day, one window for every release."></canvas>
+        <button class="orb" id="orb" type="button" tabindex="-1" aria-hidden="true"></button>
+        <a class="city-tip" id="city-tip" hidden></a>
+        <p class="city-text" id="city-text"></p>
+      </div>
+    </header>
+
+    <div class="card facts">
+        <dl class="stats" id="stats">
+          <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">1.2M</dd></div>
+          <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">1.9K</dd></div>
+          <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">429</dd></div>
+        </dl>
         <nav class="links" data-i18n-attr="aria-label:nav.label" aria-label="Elsewhere">
           <a href="https://github.com/phantomptr" rel="me">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
@@ -220,13 +240,6 @@
             UndefinedLab<span class="count" id="discord-count"></span>
           </a>
         </nav>
-      </div>
-      <div class="intro-side">
-        <dl class="stats" id="stats">
-          <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">1.2M</dd></div>
-          <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">1.9K</dd></div>
-          <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">428</dd></div>
-        </dl>
         <div class="milestone" id="milestone" hidden>
           <progress id="milestone-bar" max="1" value="0" aria-labelledby="milestone-text"></progress>
           <p id="milestone-text"></p>
@@ -248,7 +261,6 @@
           <a href="#connect-title" class="muted" data-i18n="now.link">Hiring, or want to work together?</a>
         </p>
       </div>
-    </header>
 
     <section aria-labelledby="projects-title">
       <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
@@ -295,6 +307,7 @@
         <div class="actions">
           <a class="btn primary" href="https://ps5upload.phantomptr.com/" data-site="ps5upload" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ps5upload" data-i18n="projects.source">Source on GitHub</a>
+          <a class="story" href="/blog/usb-adapter" data-i18n="projects.story">The story behind it</a>
         </div>
       </article>
 
@@ -351,6 +364,7 @@
         <div class="actions">
           <a class="btn primary" href="https://ns2bench.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ns2bench" data-i18n="projects.source">Source on GitHub</a>
+          <a class="story" href="/blog/how-long-is-a-press" data-i18n="projects.story">The story behind it</a>
         </div>
       </article>
 
@@ -376,6 +390,7 @@
         <div class="actions">
           <a class="btn primary" href="https://ps5term.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ps5term" data-i18n="projects.source">Source on GitHub</a>
+          <a class="story" href="/blog/linux-on-a-ps5" data-i18n="projects.story">The story behind it</a>
         </div>
       </article>
 
@@ -413,6 +428,7 @@
           <a class="btn primary" href="https://github.com/phantomptr/ava1" data-i18n="projects.source">Source on GitHub</a>
           <a class="btn" href="https://crates.io/crates/ava1">crates.io</a>
           <a class="btn" href="https://docs.rs/ava1">docs.rs</a>
+          <a class="story" href="/blog/inside-ava1" data-i18n="projects.story">The story behind it</a>
         </div>
       </article>
 
@@ -442,6 +458,27 @@
       </div>
 
       <p class="activity" id="activity" hidden></p>
+    </section>
+
+    <section aria-labelledby="more-title">
+      <h2 id="more-title" data-i18n="more.title">More to explore</h2>
+      <div class="tiles">
+        <a class="tile tile-play" href="/play">
+          <svg viewBox="0 0 320 170" aria-hidden="true"><g fill="#2b2c70"><path d="M150 0h40v52h-40zM150 122h40v48h-40zM250 0h40v84h-40zM250 148h40v22h-40z"/></g><g fill="#5eb0ff"><path d="M158 10h7v7h-7zm16 0h7v7h-7zm-16 16h7v7h-7zm16 0h7v7h-7zm-16 108h7v7h-7zm16 0h7v7h-7z"/></g><g fill="#ffc65c"><path d="M258 12h7v7h-7zm16 0h7v7h-7zm-16 18h7v7h-7zm16 0h7v7h-7zm-16 18h7v7h-7zm16 0h7v7h-7z"/></g><image class="a-float" href="/assets/ghost.svg" x="52" y="52" width="54" height="68"/></svg>
+          <h3 data-i18n="nav.play">Play</h3>
+          <p data-i18n="more.play">Six small games and a cabinet full of secrets.</p>
+        </a>
+        <a class="tile tile-tools" href="/tools">
+          <svg viewBox="0 0 320 170" aria-hidden="true"><path d="M70 130a90 90 0 0 1 180 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="16" stroke-linecap="round"/><path d="M70 130a90 90 0 0 1 135-78" fill="none" stroke="#5eead4" stroke-width="16" stroke-linecap="round"/><path class="a-needle" d="M160 130 196 70" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="130" r="10" fill="#fff"/></svg>
+          <h3 data-i18n="nav.tools">Tools</h3>
+          <p data-i18n="more.tools">How long will it take? Is this file real? Is the site up?</p>
+        </a>
+        <a class="tile tile-blog" href="/blog/">
+          <svg viewBox="0 0 320 170" aria-hidden="true"><g fill="#fff" fill-opacity=".9"><rect x="60" y="112" width="26" height="28" rx="4"/><rect x="98" y="104" width="26" height="36" rx="4"/><rect x="136" y="108" width="26" height="32" rx="4"/><rect x="174" y="88" width="26" height="52" rx="4"/></g><rect x="212" y="36" width="26" height="104" rx="4" fill="#ffd76a"/><path d="M48 150h204" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg>
+          <h3 data-i18n="blog.heading">Blog</h3>
+          <p data-i18n="blog.tagline">What I built, what broke, and what I measured.</p>
+        </a>
+      </div>
     </section>
 
     <section aria-labelledby="numbers-title" id="numbers" hidden>
@@ -489,6 +526,7 @@
           <a class="btn primary" id="email" href="#connect-title" data-u="phantomptr" data-d="gmail.com" data-i18n="connect.email">✉️ Email me</a>
           <a class="btn" href="https://x.com/phantomptr" data-i18n="connect.x">DM on X</a>
           <a class="btn" href="https://github.com/phantomptr" data-i18n="connect.github">My GitHub</a>
+          <a class="story" href="/blog/" data-i18n="connect.stories">How I work, in four stories</a>
         </div>
         <p class="fine left" data-i18n="connect.fine">
           A couple of lines about you and what you need is plenty. I usually reply within a day or

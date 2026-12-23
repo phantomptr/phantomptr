@@ -99,6 +99,14 @@ for (const name of Object.keys(PROJECTS)) {
 }
 shipped.sort((a, b) => b.at.localeCompare(a.at));
 
+// data/releases.json: every release, oldest first, for the city on the homepage (city.js):
+// [minutes since 1970, which project, tag].
+{
+  const names = Object.keys(PROJECTS);
+  const list = shipped.map((r) => [Math.floor(Date.parse(r.at) / 60e3), names.indexOf(r.repo), r.tag]).reverse();
+  write("data/releases.json", `${JSON.stringify({ projects: names, releases: list })}\n`);
+}
+
 // The two newest of each project, so one that ships daily does not fill the list.
 const seen = {};
 const log = shipped
@@ -247,6 +255,8 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 
 - [Now](${SITE}/now): what PhantomPtr is working on these days
 - [Uses](${SITE}/uses): the consoles, computers, phones and AI models in use
+- [Play](${SITE}/play): six small games and a trophy cabinet
+- [Tools](${SITE}/tools): how long a transfer takes, whether a downloaded file is the real one (SHA-256 against the GitHub releases), whether the sites are up
 - [Blog](${SITE}/blog/): longer posts about the projects: what broke, how it was fixed, with measurements and sources
 - [Notes](${SITE}/notes): short posts
 

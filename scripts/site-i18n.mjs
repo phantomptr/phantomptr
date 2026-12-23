@@ -10,7 +10,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const site = new URL("../", import.meta.url).pathname;
-const pages = ["index.html", "404.html", "now.html", "uses.html", "notes.html", "blog/index.html"].map((f) => readFileSync(`${site}${f}`, "utf8"));
+const pages = ["index.html", "404.html", "now.html", "uses.html", "notes.html", "play.html", "tools.html", "blog/index.html"].map((f) => readFileSync(`${site}${f}`, "utf8"));
 const js = readFileSync(`${site}app.js`, "utf8");
 const tidy = (s) => s.replace(/\s+/g, " ").trim();
 

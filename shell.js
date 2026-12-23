@@ -19,7 +19,7 @@ const mail = ["phantomptr", "gmail.com"].join("@");
 const pageText = (selector, fallback) => document.querySelector(selector)?.textContent.replace(/\s+/g, " ").trim() || fallback;
 
 /** What each trophy is for. Their names are in app.js (TROPHIES), which keeps them. */
-const TROPHY_HOW = {
+export const TROPHY_HOW = {
   shell: "Open the terminal.",
   eof: "Read to the bottom of the page.",
   ghost: "Catch the ghost.",
@@ -36,6 +36,10 @@ const TROPHY_HOW = {
   source: "Read the source of the page.",
   daily: "Catch the bug of the day (daily).",
   pad: "Plug in a controller. A bonus: not everyone has one.",
+  stack: "Stack twelve calls in Call Stack.",
+  flight: "Score fifteen in Phantom Flight.",
+  memory: "Find every pair in Free Memory.",
+  real: "Check a real download on the tools page.",
   streak: "Take the daily bug seven days in a row. A bonus: it takes a week.",
 };
 /** The words that open a trophy from somewhere else: the page's source, and the curl card. */
@@ -130,6 +134,8 @@ const FILES = {
   "contact.txt": () => COMMANDS.contact(),
   "uses.txt": () => link("what is on the desk", `${location.origin}/uses`),
   "blog.txt": () => link("what broke, and what it measured", `${location.origin}/blog/`),
+  "arcade.txt": () => link("six small games", `${location.origin}/play`),
+  "tools.txt": () => link("small things that answer one question", `${location.origin}/tools`),
   "notes.txt": () => link("short posts", `${location.origin}/notes`),
   ".env": () => print("TOKENS=∞   # nice try", "dim"),
 };

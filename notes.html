@@ -67,15 +67,20 @@
 <body>
   <nav class="top" data-i18n-attr="aria-label:nav.main" aria-label="Menu">
     <a class="top-home" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28" /><span>PhantomPtr</span></a>
-    <span class="top-links">
+    <div class="top-links" id="menu" popover>
       <a href="/#projects-title" data-i18n="projects.title">Projects</a>
+      <a href="/play" data-i18n="nav.play">Play</a>
+      <a href="/tools" data-i18n="nav.tools">Tools</a>
       <a href="/blog/" data-i18n="blog.heading">Blog</a>
       <a href="/#connect-title" data-i18n="connect.title">Work with me</a>
-    </span>
+    </div>
+    <button class="top-btn" type="button" id="search" data-i18n-attr="aria-label:nav.search;title:nav.search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5"/></svg></button>
+    <button class="top-btn" type="button" id="theme" data-i18n-attr="aria-label:nav.theme;title:nav.theme" aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
     <label class="lang" data-i18n-attr="title:nav.language" title="Language">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
     <select id="lang" data-i18n-attr="aria-label:nav.language" aria-label="Language"></select>
   </label>
+    <button class="top-btn top-menu" type="button" popovertarget="menu" data-i18n-attr="aria-label:nav.main" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
   <main class="page">
     <header class="intro">

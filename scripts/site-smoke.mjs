@@ -16,7 +16,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
 
 const root = new URL("../", import.meta.url).pathname;
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".xml": "application/xml", ".woff2": "font/woff2", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
 
 // The way GitHub Pages serves it: /now is now.html, anything unknown is 404.html with a 404.
 const server = createServer(async (req, res) => {
@@ -136,9 +136,81 @@ async function useFinder() {
   await page.context().close();
 }
 
-const jobs = [useTerminal, useFinder];
+/** Search: everything is in it, in the visitor's language too, and Enter goes there. */
+async function useSearch() {
+  const page = await open("/now");
+  await page.keyboard.press("Control+k");
+  const input = page.locator("dialog.search input");
+  await input.waitFor({ timeout: 5000 });
+  const first = page.locator("dialog.search [aria-selected=true]");
+  for (const [text, wanted] of [["ps4", /PS4Upload/], ["flight", /Phantom Flight/], ["sha256", /Is this file the real one/], ["deutsch", /Deutsch/], ["adapter", /10G adapter/]]) {
+    await input.fill(text);
+    await first.filter({ hasText: wanted }).waitFor({ timeout: 5000 }).catch(() => problems.push(`search: "${text}" does not find ${wanted}`));
+  }
+  await input.fill("qqqq");
+  await page.locator(".search-empty").waitFor({ timeout: 2000 }).catch(() => problems.push("search: says nothing when nothing is found"));
+  await input.fill("tools");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(/\/tools$/, { timeout: 5000 }).catch(() => problems.push("search: Enter does not go there"));
+  await page.context().close();
+}
+
+/** The arcade: each game opens from its link and takes a press; the pairs can be found; it closes. */
+async function useArcade() {
+  for (const id of ["stack", "flight", "memory"]) {
+    const page = await open(`/play`, { width: 390 });
+    await page.locator(`[data-game=${id}]`).click();
+    await page.locator("dialog.arcade[open]").waitFor({ timeout: 5000 });
+    if (id === "memory") {
+      const cards = page.locator(".pairs button");
+      const name = async (i) => (await cards.nth(i).getAttribute("aria-label")).split(": ")[1];
+      const seen = [];
+      for (let i = 0; i < 16; i += 2) {
+        for (const k of [i, i + 1]) {
+          await cards.nth(k).click();
+          seen[k] = await name(k);
+        }
+        await page.waitForTimeout(850);
+      }
+      for (let i = 0; i < 16; i++) {
+        const j = seen.indexOf(seen[i], i + 1);
+        if (j < 0 || (j === i + 1 && i % 2 === 0)) continue;
+        await cards.nth(i).click();
+        await cards.nth(j).click();
+      }
+    } else {
+      await page.keyboard.press("Space"); // and then nothing: both are lost soon
+      if (id === "stack") await page.waitForTimeout(300).then(() => page.keyboard.press("Space"));
+    }
+    await page.locator(".arcade-panel .primary").waitFor({ timeout: 9000 }).catch(() => problems.push(`the arcade: ${id} does not end`));
+    await page.keyboard.press("Escape");
+    if (await page.locator("dialog.arcade[open]").count()) problems.push(`the arcade: ${id} does not close`);
+    await page.context().close();
+  }
+}
+
+/** The city stands: its tallest day is drawn, and a press on the moon turns night into day. */
+async function useCity() {
+  const page = await open("/", { scheme: "dark" });
+  await page.waitForTimeout(400);
+  const lit = () => page.evaluate(() => {
+    const c = document.getElementById("city-map");
+    const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 400) if (d[i]) n++;
+    return n;
+  });
+  if ((await lit()) < 200) problems.push("the city: nothing is drawn");
+  if (!/\d/.test(await page.locator("#city-text").textContent())) problems.push("the city: says no number");
+  await page.locator("#orb").click();
+  const scheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  if (scheme !== "light") problems.push(`the city: the moon left the page ${scheme}`);
+  await page.context().close();
+}
+
+const jobs = [useTerminal, useFinder, useSearch, useArcade, useCity];
 const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^index\.html$/, "").replace(/\.html$/, "")}`);
-for (const path of ["/", "/now", "/uses", "/notes", "/nowhere", ...posts]) {
+for (const path of ["/", "/now", "/uses", "/notes", "/play", "/tools", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
 }
 try {

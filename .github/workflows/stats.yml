@@ -22,7 +22,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit if the numbers moved
         run: |
-          git add data/stats.json data/history.json hi llms.txt feed.xml README.md index.html
+          git add data/stats.json data/history.json data/releases.json hi llms.txt feed.xml README.md index.html
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

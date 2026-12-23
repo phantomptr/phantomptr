@@ -73,16 +73,17 @@ const select = $("lang");
 if (select) {
   select.innerHTML = LANGS.map(([c, label]) => `<option value="${c}" lang="${c}">${label}</option>`).join("");
   select.value = lang;
-  select.addEventListener("change", () => {
-    try {
-      localStorage.setItem("phantomptr.site.lang", select.value);
-    } catch {
-      /* private mode: the URL carries it */
-    }
-    const url = new URL(location.href);
-    url.searchParams.set("lang", select.value);
-    location.href = url.href;
-  });
+  select.addEventListener("change", () => setLang(select.value));
+}
+function setLang(code) {
+  try {
+    localStorage.setItem("phantomptr.site.lang", code);
+  } catch {
+    /* private mode: the URL carries it */
+  }
+  const url = new URL(location.href);
+  url.searchParams.set("lang", code);
+  location.href = url.href;
 }
 
 // ── The page ───────────────────────────────────────────────────────────────
@@ -139,8 +140,14 @@ const sound = (() => {
       /* no audio here */
     }
   };
+  /** One short tone, for the arcade. */
+  const beep = (hz) => {
+    TUNES.beep = [hz];
+    play("beep");
+  };
   return {
     play,
+    beep,
     get: () => on,
     set(value) {
       on = value;
@@ -201,6 +208,10 @@ const TROPHIES = {
   source: "view-source:",
   daily: "-Wall",
   pad: "P1", // needs a controller, so the last one ("all") does not wait for it
+  stack: "push()",
+  flight: "fly()",
+  memory: "memcmp()",
+  real: "sha256",
   streak: "-Werror", // seven days of the daily bug: it takes a week, so "all" does not wait for it either
 };
 const BONUS = new Set(["pad", "streak"]);
@@ -232,6 +243,7 @@ const trophies = (() => {
     if (!(id in TROPHIES) || got.has(id)) return;
     got.add(id);
     tell(id);
+    dispatchEvent(new Event("phantomptr:earned"));
     sound.play("trophy");
     if (Object.keys(TROPHIES).every((k) => BONUS.has(k) || got.has(k)) && !got.has("all")) {
       got.add("all");
@@ -279,9 +291,162 @@ const scheme = (() => {
         /* private mode: this page only */
       }
       apply(value);
+      dispatchEvent(new Event("phantomptr:scheme"));
     },
   };
 })();
+/** Is the page dark now, pinned or by the system? */
+const isDark = () => (scheme.get() === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : scheme.get() === "dark");
+const flipScheme = () => scheme.set(isDark() ? "light" : "dark");
+document.querySelectorAll("#orb, #theme").forEach((b) => b.addEventListener("click", flipScheme));
+
+// Search over everything here (search.js): the button in the bar, or Ctrl/Cmd+K.
+const search = async () => {
+  await ready;
+  (await import("/search.js")).openSearch({
+    lang,
+    langs: LANGS,
+    projects: REPOS,
+    flip: flipScheme,
+    terminal: () => terminal(),
+    setLang,
+    words: {
+      search: t("nav.search", "Search"),
+      hint: t("search.hint", "Search, or jump anywhere"),
+      none: t("search.none", "Nothing found. Try another word."),
+      pages: t("search.pages", "Pages"),
+      actions: t("search.actions", "Do something"),
+      home: t("search.home", "Homepage"),
+      projects: t("projects.title", "Projects"),
+      play: t("nav.play", "Play"),
+      tools: t("nav.tools", "Tools"),
+      blog: t("blog.heading", "Blog"),
+      work: t("connect.title", "Work with me"),
+      notes: t("notes.heading", "Notes"),
+      now: t("nowpage.heading", "Now"),
+      uses: t("uses.heading", "Uses"),
+      guestbook: t("guest.title", "Guestbook"),
+      daily: t("daily.btn", "Today's bug"),
+      time: t("time.title", "How long will it take?"),
+      file: t("file.title", "Is this file the real one?"),
+      up: t("up.title", "Are the sites up?"),
+      theme: t("nav.theme", "Light or dark"),
+      terminal: t("shell.open", "Open the terminal"),
+      coffee: t("coffee.btn", "☕ Coffee or tokens"),
+      language: t("nav.language", "Language"),
+    },
+  });
+};
+$("search")?.addEventListener("click", search);
+addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+  e.preventDefault();
+  search();
+});
+
+// The arcade (play.html, arcade.js): the games, and the cabinet with every trophy.
+if ($("cabinet")) {
+  ready.then(async () => {
+    const [arcade, { TROPHY_HOW }] = await Promise.all([import("/arcade.js"), import("/shell.js")]);
+    const num = new Intl.NumberFormat(lang);
+    const context = {
+      num: (n) => num.format(n),
+      beep: sound.beep,
+      trophies,
+      words: {
+        score: t("play.score", "Score: {n}"),
+        moves: t("play.moves", "Moves: {n}"),
+        best: t("play.best", "Best: {n}"),
+        record: t("play.record", "A new record!"),
+        share: t("play.share", "Share"),
+        copied: t("copied", "Copied"),
+        again: t("shell.again", "Play again"),
+        how: { stack: t("play.howstack", "Tap, click or press the space bar to drop."), flight: t("play.howflight", "Hold to fly up, let go to sink: a finger, the mouse or the space bar."), memory: t("play.howmemory", "Turn over two cards at a time.") },
+      },
+    };
+    const play = (id) => (arcade.isGame(id) ? arcade.openGame(id, context) : terminal(id === "daily" ? "daily" : "play"));
+    document.querySelectorAll("[data-game]").forEach((b) => b.addEventListener("click", () => play(b.dataset.game)));
+    const bests = () => {
+      for (const id of ["stack", "flight", "memory"]) {
+        const n = arcade.bestOf(id);
+        if (n) $(`best-${id}`).textContent = context.words.best.replace("{n}", num.format(n));
+      }
+    };
+    const cabinet = () => {
+      $("cabinet").replaceChildren(
+        ...Object.entries(TROPHIES).map(([id, name]) => {
+          const li = document.createElement("li");
+          const code = document.createElement("strong");
+          const how = document.createElement("span");
+          if (trophies.has(id)) li.className = "got";
+          code.textContent = name;
+          how.textContent = TROPHY_HOW[id];
+          li.append(code, how);
+          return li;
+        }),
+      );
+      const all = Object.keys(TROPHIES);
+      $("cabinet-n").textContent = `${num.format(all.filter(trophies.has).length)}/${num.format(all.length)}`;
+    };
+    bests();
+    cabinet();
+    addEventListener("phantomptr:best", bests);
+    addEventListener("phantomptr:earned", cabinet);
+    // /play#stack starts that game: a link to share.
+    const asked = location.hash.slice(1);
+    if (document.querySelector(`[data-game="${CSS.escape(asked)}"]`)) play(asked);
+  });
+}
+
+// The tools (tools.html, tools.js).
+if ($("time-size")) {
+  ready.then(async () =>
+    (await import("/tools.js")).startTools({
+      lang,
+      projects: REPOS,
+      ago,
+      earn: () => trophies.earn("real"),
+      words: {
+        resume: t("time.resume", "If the connection drops at 30%, PS5Upload goes on from there: {time} left, not all of it again."),
+        checking: t("file.checking", "Checking…"),
+        real: t("file.real", "Yes, this is the real one: {file}, from {app} {tag}, released {when}."),
+        fake: t("file.fake", "This is not a file from my recent releases. If somebody sent it to you, don’t open it: get the app from its own site."),
+        big: t("file.big", "This file is too big to check here."),
+        failed: t("file.failed", "GitHub did not answer. Try again in a few minutes."),
+        release: t("file.release", "See the release"),
+        answers: t("up.answers", "Answered in {ms} ms"),
+        silent: t("up.silent", "No answer"),
+      },
+    }),
+  );
+}
+
+// Things to try in a blog post (toys.js).
+if (document.querySelector("[data-toy]")) import("/toys.js").then(({ startToys }) => startToys());
+
+// The city of releases (city.js).
+if ($("city")) {
+  Promise.all([import("/city.js"), fetch("/data/releases.json").then((r) => r.json()), ready])
+    .then(([{ startCity }, data]) => {
+      const date = new Intl.DateTimeFormat(lang, { month: "long", day: "numeric" });
+      $("city-text").textContent = t("city.text", "Every window is a release: {n} since {date}. Point at one.", {
+        n: new Intl.NumberFormat(lang).format(data.releases.length),
+        date: date.format(data.releases[0][0] * 60e3),
+      });
+      startCity({
+        data,
+        box: $("city"),
+        canvas: $("city-map"),
+        tip: $("city-tip"),
+        names: REPOS,
+        say: (app, tag, when) => `${app} ${tag}, ${date.format(when)}`,
+        still: reduceMotion,
+        winter: season === "winter",
+        onOpen: () => {},
+      });
+    })
+    .catch(() => {}); // without it the sky is empty, and the page is all there
+}
 
 // Where PS5Upload's own site lives.
 

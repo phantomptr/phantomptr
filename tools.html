@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-3BoZBAg7M3SlOr38Yuv97I1L1iTyd4XwXjtdDSy7xHk='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title data-i18n="tools.title">Tools · PhantomPtr</title>
+  <meta name="description" data-i18n-attr="content:tools.tagline" content="Small things that answer one question each." />
+  <link rel="canonical" id="canonical" href="https://phantomptr.com/tools" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://phantomptr.com/tools" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="Tools · PhantomPtr" />
+  <meta property="og:description" content="Small things that answer one question each." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      // Each language's address is its own page to a search engine (the hreflang list below).
+      if (/[?&]lang=/.test(location.search)) document.getElementById("canonical").href = "https://phantomptr.com/tools?lang=" + lang;
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+  <link rel="alternate" hreflang="x-default" href="https://phantomptr.com/tools" />
+  <link rel="alternate" hreflang="en" href="https://phantomptr.com/tools?lang=en" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://phantomptr.com/tools?lang=zh-CN" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://phantomptr.com/tools?lang=zh-TW" />
+  <link rel="alternate" hreflang="hi" href="https://phantomptr.com/tools?lang=hi" />
+  <link rel="alternate" hreflang="es" href="https://phantomptr.com/tools?lang=es" />
+  <link rel="alternate" hreflang="ar" href="https://phantomptr.com/tools?lang=ar" />
+  <link rel="alternate" hreflang="bn" href="https://phantomptr.com/tools?lang=bn" />
+  <link rel="alternate" hreflang="pl" href="https://phantomptr.com/tools?lang=pl" />
+  <link rel="alternate" hreflang="pt-BR" href="https://phantomptr.com/tools?lang=pt-BR" />
+  <link rel="alternate" hreflang="ru" href="https://phantomptr.com/tools?lang=ru" />
+  <link rel="alternate" hreflang="ja" href="https://phantomptr.com/tools?lang=ja" />
+  <link rel="alternate" hreflang="de" href="https://phantomptr.com/tools?lang=de" />
+  <link rel="alternate" hreflang="fr" href="https://phantomptr.com/tools?lang=fr" />
+  <link rel="alternate" hreflang="ko" href="https://phantomptr.com/tools?lang=ko" />
+  <link rel="alternate" hreflang="tr" href="https://phantomptr.com/tools?lang=tr" />
+  <link rel="alternate" hreflang="vi" href="https://phantomptr.com/tools?lang=vi" />
+  <link rel="alternate" hreflang="id" href="https://phantomptr.com/tools?lang=id" />
+  <link rel="alternate" hreflang="it" href="https://phantomptr.com/tools?lang=it" />
+  <link rel="alternate" hreflang="th" href="https://phantomptr.com/tools?lang=th" />
+  <link rel="alternate" hreflang="hu" href="https://phantomptr.com/tools?lang=hu" />
+  <link rel="alternate" hreflang="fa" href="https://phantomptr.com/tools?lang=fa" />
+</head>
+<body>
+  <nav class="top" data-i18n-attr="aria-label:nav.main" aria-label="Menu">
+    <a class="top-home" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28" /><span>PhantomPtr</span></a>
+    <div class="top-links" id="menu" popover>
+      <a href="/#projects-title" data-i18n="projects.title">Projects</a>
+      <a href="/play" data-i18n="nav.play">Play</a>
+      <a href="/tools" aria-current="page" data-i18n="nav.tools">Tools</a>
+      <a href="/blog/" data-i18n="blog.heading">Blog</a>
+      <a href="/#connect-title" data-i18n="connect.title">Work with me</a>
+    </div>
+    <button class="top-btn" type="button" id="search" data-i18n-attr="aria-label:nav.search;title:nav.search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5"/></svg></button>
+    <button class="top-btn" type="button" id="theme" data-i18n-attr="aria-label:nav.theme;title:nav.theme" aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+    <label class="lang" data-i18n-attr="title:nav.language" title="Language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>
+    <select id="lang" data-i18n-attr="aria-label:nav.language" aria-label="Language"></select>
+  </label>
+    <button class="top-btn top-menu" type="button" popovertarget="menu" data-i18n-attr="aria-label:nav.main" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+  <main class="page wide sub">
+    <header class="intro">
+      <h1 data-i18n="nav.tools">Tools</h1>
+      <p class="tagline" data-i18n="tools.tagline">Small things that answer one question each.</p>
+    </header>
+
+    <section class="tools">
+      <div class="card tool" id="time">
+        <h2 data-i18n="time.title">How long will it take?</h2>
+        <label><span><span data-i18n="time.size">Size of the game</span> <output id="time-size-now">50 GB</output></span><input type="range" id="time-size" min="0" max="16" value="7" /></label>
+        <label><span><span data-i18n="time.speed">Speed</span> <output id="time-speed-now">110 MB/s</output></span><input type="range" id="time-speed" min="1" max="400" value="110" /></label>
+        <p class="tool-say" role="status"><span data-i18n="time.takes">That takes about</span> <strong id="time-answer">8 minutes</strong></p>
+        <p class="fine left" id="time-resume"></p>
+        <div class="ways">
+          <button type="button" data-speed="350" aria-pressed="false"><svg aria-hidden="true"><rect height="100%" width="0" /></svg><span data-i18n="time.usb">Fast USB adapter</span><b></b></button>
+          <button type="button" data-speed="110" aria-pressed="false"><svg aria-hidden="true"><rect height="100%" width="0" /></svg><span data-i18n="time.port">PS5 network port</span><b></b></button>
+          <button type="button" data-speed="11" aria-pressed="false"><svg aria-hidden="true"><rect height="100%" width="0" /></svg><span data-i18n="time.slow">100 Mb/s cable</span><b></b></button>
+        </div>
+      </div>
+
+      <div class="card tool" id="file">
+        <h2 data-i18n="file.title">Is this file the real one?</h2>
+        <p data-i18n="file.text">Pick a file you downloaded. It is compared with the releases on GitHub, right here: the file never leaves your device.</p>
+        <label class="file-drop" id="file-drop"><input type="file" id="file-pick" /><strong data-i18n="file.pick">Choose a file</strong> <span data-i18n="file.drop">or drop it here</span></label>
+        <p class="file-answer" id="file-answer" role="status"></p>
+      </div>
+
+      <div class="card tool" id="up">
+        <h2 data-i18n="up.title">Are the sites up?</h2>
+        <p data-i18n="up.text">Asked just now, from your device.</p>
+        <ul id="up-list">
+          <li data-host="phantomptr.com"><a href="https://phantomptr.com/">PhantomPtr</a><span></span></li>
+          <li data-host="ps5upload.phantomptr.com"><a href="https://ps5upload.phantomptr.com/">PS5Upload</a><span></span></li>
+          <li data-host="ps4upload.phantomptr.com"><a href="https://ps4upload.phantomptr.com/">PS4Upload</a><span></span></li>
+          <li data-host="ns2bench.phantomptr.com"><a href="https://ns2bench.phantomptr.com/">NS2Bench</a><span></span></li>
+          <li data-host="ps5term.phantomptr.com"><a href="https://ps5term.phantomptr.com/">PS5Term</a><span></span></li>
+        </ul>
+        <button class="btn" type="button" id="up-again" data-i18n="up.again">Ask again</button>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
