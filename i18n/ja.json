@@ -37,6 +37,7 @@
   "curl.hint": "ご自分のターミナルからも：<code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "今日のバグ",
   "foot.built": "カフェインとトークンと、<code>undefined</code> へのほどよい恐怖で作られています。",
+  "foot.privacy": "このサイトは Cookie を使用しません。ページの閲覧数を自前のサーバーで匿名で数えています（個人データは扱わず、追跡もしません）。",
   "ghost.found": "{total} 回中 {n} 回つかまえました。またどこかのカードの後ろに隠れたようです。",
   "ghost.label": "おばけをつかまえる",
   "ghost.win": "ファントムポインターをつかまえました。null ではなく、恥ずかしがり屋だっただけ。",

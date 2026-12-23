@@ -37,6 +37,7 @@
   "curl.hint": "Oder im eigenen Terminal: <code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "Bug des Tages",
   "foot.built": "Gebaut mit Koffein, Tokens und einer gesunden Angst vor <code>undefined</code>.",
+  "foot.privacy": "Diese Seite setzt keine Cookies. Sie zählt Seitenaufrufe anonym auf unserem eigenen Server (keine persönlichen Daten, kein Tracking).",
   "ghost.found": "{n} von {total} gefangen. Er hat sich hinter einer Karte versteckt.",
   "ghost.label": "Fang den Geist",
   "ghost.win": "Du hast den Phantomzeiger gefangen. Er war nie null, nur schüchtern.",

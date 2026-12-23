@@ -37,6 +37,7 @@
   "curl.hint": "Ya da kendi terminalinizden: <code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "Günün hatası",
   "foot.built": "Kafein, token ve <code>undefined</code> korkusunun sağlıklı bir dozuyla yapıldı.",
+  "foot.privacy": "Bu site çerez kullanmaz. Sayfa ziyaretlerini kendi sunucumuzda anonim olarak sayar (kişisel veri yok, izleme yok).",
   "ghost.found": "{n}/{total} kez yakalandı. Kaçıp bir kartın arkasına saklandı.",
   "ghost.label": "Hayaleti yakala",
   "ghost.win": "Hayalet işaretçiyi yakaladın. Hiç null olmadı, sadece utangaçtı.",

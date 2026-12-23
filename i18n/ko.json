@@ -37,6 +37,7 @@
   "curl.hint": "내 터미널에서도: <code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "오늘의 버그",
   "foot.built": "카페인과 토큰, 그리고 <code>undefined</code>에 대한 건강한 두려움으로 만들었습니다.",
+  "foot.privacy": "이 사이트는 쿠키를 사용하지 않습니다. 페이지 방문 수를 저희 서버에서 익명으로 셉니다(개인 정보 없음, 추적 없음).",
   "ghost.found": "{total}번 중 {n}번 잡았습니다. 또 어느 카드 뒤로 숨었네요.",
   "ghost.label": "유령 잡기",
   "ghost.win": "팬텀 포인터를 잡았습니다. null이 아니라 그냥 수줍었던 거예요.",

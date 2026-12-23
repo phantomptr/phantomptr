@@ -37,6 +37,7 @@
   "curl.hint": "Oppure dal tuo terminale: <code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "Il bug di oggi",
   "foot.built": "Fatto con caffeina, token e una sana paura di <code>undefined</code>.",
+  "foot.privacy": "Questo sito non usa cookie. Conta le visite alle pagine in modo anonimo sul nostro server (nessun dato personale, nessun tracciamento).",
   "ghost.found": "Preso {n} volte su {total}. È scappato dietro una scheda.",
   "ghost.label": "Acchiappa il fantasma",
   "ghost.win": "Hai preso il puntatore fantasma. Non è mai stato null, solo timido.",

@@ -37,6 +37,7 @@
   "curl.hint": "也可以在你自己的終端機裡看：<code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "今日 Bug",
   "foot.built": "由咖啡因、token，以及對 <code>undefined</code> 的適度恐懼打造。",
+  "foot.privacy": "本網站不設定任何 Cookie。它在我們自己的伺服器上匿名統計頁面造訪次數（不涉及個人資料，不做追蹤）。",
   "ghost.found": "已抓到 {n}/{total}。它又躲到某張卡片後面了。",
   "ghost.label": "抓住這隻幽靈",
   "ghost.win": "你抓住了幻影指標。它從來不是 null，只是害羞。",

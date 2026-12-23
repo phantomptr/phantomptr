@@ -37,6 +37,7 @@
   "curl.hint": "Albo z własnego terminala: <code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "Dzisiejszy bug",
   "foot.built": "Zbudowane z kofeiny, tokenów i zdrowego lęku przed <code>undefined</code>.",
+  "foot.privacy": "Ta strona nie używa plików cookie. Liczy odwiedziny stron anonimowo na naszym własnym serwerze (bez danych osobowych i bez śledzenia).",
   "ghost.found": "Złapany {n} z {total}. Uciekł i schował się za kartą.",
   "ghost.label": "Złap ducha",
   "ghost.win": "Udało się złapać fantomowy wskaźnik. Nigdy nie był null, tylko nieśmiały.",

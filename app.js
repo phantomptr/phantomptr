@@ -1006,6 +1006,21 @@ if ($("dock")) {
   });
 }
 
+// Counts this page view on the projects' own server: the page and the referring site's name,
+// nothing else. No cookie, no id, no third party, and nothing at all when the browser asks not
+// to be tracked (Do Not Track or Global Privacy Control).
+try {
+  const n = navigator;
+  const asked = n.globalPrivacyControl === true || n.doNotTrack === "1" || window.doNotTrack === "1";
+  if (!asked && location.hostname === "phantomptr.com") {
+    const r = document.referrer ? new URL(document.referrer).hostname : "";
+    // text/plain is a simple request: no preflight.
+    n.sendBeacon("https://hub.phantomptr.com/v", new Blob([JSON.stringify({ p: $("crash-path") ? "other" : location.pathname, r })], { type: "text/plain" }));
+  }
+} catch {
+  /* not counted */
+}
+
 // For whoever opens the console.
 console.log("%c*phantomptr%c  Segmentation fault (core dumped). Just kidding. Press / for the terminal.", "color:#8a7dff;font-weight:bold", "");
 

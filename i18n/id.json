@@ -37,6 +37,7 @@
   "curl.hint": "Atau dari terminal Anda sendiri: <code>curl -L phantomptr.com/hi</code>",
   "daily.btn": "Bug hari ini",
   "foot.built": "Dibuat dengan kafein, token, dan rasa takut yang sehat terhadap <code>undefined</code>.",
+  "foot.privacy": "Situs ini tidak memasang cookie. Situs ini menghitung kunjungan halaman secara anonim di server kami sendiri (tanpa data pribadi, tanpa pelacakan).",
   "ghost.found": "Tertangkap {n} dari {total}. Ia kabur dan bersembunyi di balik sebuah kartu.",
   "ghost.label": "Tangkap hantunya",
   "ghost.win": "Kamu menangkap pointer hantu. Ia tak pernah null, cuma pemalu.",
