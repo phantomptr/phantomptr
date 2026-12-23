@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title>A 10G adapter, stuck at 220 MB/s · PhantomPtr</title>
+  <meta name="description" content="Somebody plugged a 10 gigabit network adapter into their PS5 and got 220 MB/s. My first three fixes did nothing. This is how it got to 350." />
+  <link rel="canonical" href="https://phantomptr.com/blog/usb-adapter" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://phantomptr.com/blog/usb-adapter" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="A 10G adapter, stuck at 220 MB/s" />
+  <meta property="og:description" content="Somebody plugged a 10 gigabit network adapter into their PS5 and got 220 MB/s. My first three fixes did nothing. This is how it got to 350." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page post" lang="en" dir="ltr">
+    <article>
+      <p class="fine"><a href="/blog/">Blog</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+      <h1>A 10G adapter, stuck at 220 MB/s</h1>
+      <p class="lead">Somebody plugged a 10 gigabit network adapter into their PS5 and got 220 MB/s. My first three fixes did nothing. This is how it got to 350.</p>
+
+      <p>The network port on the PS5 is gigabit. On a good day that is 110 to 120 MB/s, and no software will change it. Then somebody <a href="https://github.com/phantomptr/ps5upload/issues/986">asked on GitHub</a> if PS5Upload could go past that.</p>
+      <p>It can, with a USB network adapter and a driver for it running on the PS5. So 13.0.0 got one, on November 28. One problem: I don't have one of these adapters. I said so in the issue and asked for help.</p>
+      <p>The next day <a href="https://github.com/ViRGEdx">ViRGEdx</a> showed up with a 10G adapter and a 5G adapter. Both did about 220 MB/s. Same with a switch, same with a direct cable, same to the M.2 and to the internal drive.</p>
+      <p>That is twice the built-in port, so not bad. But when 5G and 10G give you the same number, the network is not your limit. Something else is.</p>
+
+      <h2>Everything a byte goes through</h2>
+
+      <figure class="fig">
+        <svg class="diagram" viewBox="0 0 360 372" role="img" aria-label="The way of a byte: PC, adapter chip, USB transfers, network stack, PS5Upload, drive, with what each test showed"><rect x="4" y="6" width="142" height="44" rx="9" class="d-box " /><text x="75" y="25" class="d-b" text-anchor="middle">Your PC</text><text x="75" y="40" class="d-s" text-anchor="middle">the file</text><text x="158" y="33" class="d-s" text-anchor="start">never the limit in these tests</text><path d="M75 52V66M71 61l4 5 4-5" class="d-line " /><rect x="4" y="68" width="142" height="44" rx="9" class="d-box " /><text x="75" y="87" class="d-b" text-anchor="middle">Adapter chip</text><text x="75" y="102" class="d-s" text-anchor="middle">8 receive buffers</text><text x="158" y="95" class="d-s" text-anchor="start">tried 32: less stable, not faster</text><path d="M75 114V128M71 123l4 5 4-5" class="d-line " /><rect x="4" y="130" width="142" height="44" rx="9" class="d-box hot" /><text x="75" y="149" class="d-b" text-anchor="middle">USB transfers</text><text x="75" y="164" class="d-s" text-anchor="middle">48 KiB each</text><text x="158" y="157" class="d-b" text-anchor="start">128 KiB: 260 to 350 MB/s</text><path d="M75 176V190M71 185l4 5 4-5" class="d-line " /><rect x="4" y="192" width="142" height="44" rx="9" class="d-box " /><text x="75" y="211" class="d-b" text-anchor="middle">Network stack</text><text x="75" y="226" class="d-s" text-anchor="middle">on the PS5</text><text x="158" y="219" class="d-s" text-anchor="start">bigger packets: no change</text><path d="M75 238V252M71 247l4 5 4-5" class="d-line " /><rect x="4" y="254" width="142" height="44" rx="9" class="d-box " /><text x="75" y="273" class="d-b" text-anchor="middle">PS5Upload</text><text x="75" y="288" class="d-s" text-anchor="middle">on the PS5</text><text x="158" y="281" class="d-s" text-anchor="start">waiting about 90% of the time</text><path d="M75 300V314M71 309l4 5 4-5" class="d-line " /><rect x="4" y="316" width="142" height="44" rx="9" class="d-box " /><text x="75" y="335" class="d-b" text-anchor="middle">Drive</text><text x="75" y="350" class="d-s" text-anchor="middle">M.2 or internal</text><text x="158" y="343" class="d-s" text-anchor="start">internal: about 230 MB/s</text></svg>
+        <figcaption>Six places to be slow. On the right, what testing said about each one.</figcaption>
+      </figure>
+
+      <h2>Three wrong guesses</h2>
+      <p><strong>Guess one: too many small packets.</strong> 13.0.7 added 9000-byte packets. Result: no change.</p>
+      <p><strong>Guess two: a sleep in the receive loop.</strong> The driver took a short nap after every batch. It asked for 50 µs, and on a PS5 it really got about 160. That is a real bug, so I was pretty sure about this one. Result: no change, maybe a bit slower.</p>
+      <p><strong>Guess three: not enough buffers.</strong> The report showed all 8 receive buffers full about 19 times a second. So 13.0.12 kept 32 ready. Result: the buffers never ran out again, the speed stayed at 200, and uploads started to fail half way. I put it back to 8 the same day.</p>
+      <p>What helped was not a fix at all. 13.0.10 started to time every step of an upload and put the numbers in the bug report. From then on I had something better than guesses. The PS5 was not busy. It was <em>waiting</em>.</p>
+
+      <h2>The one that worked</h2>
+      <p>If the PS5 is waiting, keep the USB side fed. 13.0.20 received on two threads, so USB never had to wait for the network code, and it had a setting for bigger USB transfers. By default they were 48 KiB. ViRGEdx tried 128 KiB and got 350 MB/s.</p>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>Upload speed through the 10G adapter, in MB/s</caption>
+          <thead class="sr"><tr><th scope="col">Version</th><td></td><th scope="col">MB/s</th></tr></thead>
+          <tbody>
+            <tr class="dim"><th scope="row">Built-in port</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="32.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">110–120</td></tr>
+            <tr><th scope="row">13.0.6</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="62.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">220</td></tr>
+            <tr><th scope="row">13.0.8, 9000-byte packets</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="62.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">220</td></tr>
+            <tr><th scope="row">13.0.10, no more nap</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="57.1%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">200</td></tr>
+            <tr><th scope="row">13.0.12, 32 buffers</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="57.1%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">200</td></tr>
+            <tr><th scope="row">13.0.18</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="74.3%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">260</td></tr>
+            <tr><th scope="row">13.0.20, 128 KiB transfers</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">350</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Measured by ViRGEdx on a PS5 Pro with an RTL8159, one or a few uploads per version, so read them as "about". The first row is what the PS5's own port does. I can't say for sure where the step to 260 came from.</figcaption>
+      </figure>
+
+      <h2>Then installs were slow</h2>
+      <p>Uploads were good, but Stream &amp; Install, where the PS5 installs a package while it downloads, ran at 80 MB/s through the same adapter.</p>
+      <p>The reason is kind of funny. The PS5's installer reads a few small pieces near the <em>end</em> of the package first, then goes back to the start. My read-ahead code saw the jump, got confused, and stopped reading ahead. After that every piece was fetched only when the installer asked for it.</p>
+      <p>I fixed it, and the fix made it worse: 50. Now it held on to the pieces from the end for the whole install, waiting for a reader who was never coming back. It took a few more rounds.</p>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>Stream &amp; Install through the same adapter, in MB/s</caption>
+          <thead class="sr"><tr><th scope="col">Version</th><td></td><th scope="col">MB/s</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">13.0.20</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="22.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">80</td></tr>
+            <tr><th scope="row">13.0.22, my fix</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="14.3%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">50</td></tr>
+            <tr><th scope="row">13.1.1</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="42.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">150</td></tr>
+            <tr><th scope="row">13.1.3, whole pieces at once</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="55.7%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">195</td></tr>
+            <tr><th scope="row">13.1.3, 64 MB cache</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="64.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">224</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Same tester, same adapter, to an M.2 drive. Same scale as the chart above. The 64 MB cache became the default in 13.1.6.</figcaption>
+      </figure>
+      <p>The last find was in the totals. A 64.6 GB install moved 73.6 GB over the wire. Data was fetched early, thrown away to make room, and fetched again. 13.1.9 stops that.</p>
+
+      <h2>What is still open</h2>
+      <p>Another tester, <a href="https://github.com/LPR6">LPR6</a>, runs a 2.5G adapter to the internal drive. Their uploads switch between about 180 and 245 MB/s, same file, same settings. I still don't know why.</p>
+      <p>Around 230 MB/s also looks like what the internal drive can take when it writes. That is what several people see, not something I have proven. If it holds, a cheap 2.5G adapter is all you need for internal storage, and 5G or 10G only pays off with a fast M.2.</p>
+
+      <h2>What I took from it</h2>
+      <ul>
+        <li><strong>Put timers in before the first guess.</strong> I did it together with the second. Until then somebody else was doing big uploads for my guesses.</li>
+        <li><strong>Same number on different hardware is a clue.</strong> 5G and 10G at the same speed ruled out half the list for free.</li>
+        <li><strong>A real bug is not always <em>the</em> bug.</strong> The nap was wrong. It was also not the problem.</li>
+        <li><strong>Compare bytes moved with bytes needed.</strong> 73.6 for 64.6 says it all.</li>
+        <li><strong>Reading a file is not always front to back.</strong> Packages and zips keep things at the end. Don't let one jump turn off your read-ahead.</li>
+      </ul>
+      <p>And thanks to both of them. Without people who test and send the logs, this feature would still be a guess.</p>
+
+      <h2>References</h2>
+      <ul class="refs">
+        <li><a href="https://github.com/phantomptr/ps5upload/issues/986">Issue #986</a>: the whole thread, every number and every wrong guess</li>
+        <li><a href="https://github.com/phantomptr/ps5upload/blob/main/CHANGELOG.md">PS5Upload changelog</a>: 13.0.0 to 13.1.9</li>
+        <li><a href="https://github.com/wujiezero/tom-ps5-usbnet">tom-ps5-usbnet by wujiezero</a>: the driver mine is adapted from (GPL-3.0), itself after Linux's r8152</li>
+        <li><a href="https://savannah.nongnu.org/projects/lwip/">lwIP</a>: the small network stack it runs on</li>
+      </ul>
+    </article>
+    <p class="next">Next: <a href="/blog/how-long-is-a-press">How long is a button press?</a></p>
+    <div class="actions">
+      <a class="btn primary" href="/blog/">All posts</a>
+      <a class="btn" href="/">Homepage</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

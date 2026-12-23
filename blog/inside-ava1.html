@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title>Inside AVA1: lanes, a journal, and not lying about it · PhantomPtr</title>
+  <meta name="description" content="How AVA1 decides how many connections to use, and why the console is careful about the word &quot;done&quot;." />
+  <link rel="canonical" href="https://phantomptr.com/blog/inside-ava1" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://phantomptr.com/blog/inside-ava1" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="Inside AVA1: lanes, a journal, and not lying about it" />
+  <meta property="og:description" content="How AVA1 decides how many connections to use, and why the console is careful about the word &quot;done&quot;." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page post" lang="en" dir="ltr">
+    <article>
+      <p class="fine"><a href="/blog/">Blog</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+      <h1>Inside AVA1: lanes, a journal, and not lying about it</h1>
+      <p class="lead">How AVA1 decides how many connections to use, and why the console is careful about the word "done".</p>
+
+      <p>I wrote a <a href="/notes#why-ava1">short note about why AVA1 exists</a>. This is the longer one, with how it works. AVA1 is what PS5Upload and PS4Upload use to send files to the console.</p>
+
+      <h2>How many connections?</h2>
+      <p>More connections is faster, until it is not. On some links the second one helps a lot. On others it only makes them fight. PS5Upload used to have a setting for it, and nobody can know the right answer, me included. So 6.0 removed the setting and measures instead.</p>
+
+      <figure class="fig">
+        <svg class="diagram" viewBox="0 0 360 212" role="img" aria-label="A sender and a receiver joined by one control connection and up to eight data lanes, two at the start"><rect x="4" y="14" width="106" height="184" rx="9" class="d-box " /><text x="57" y="103" class="d-b" text-anchor="middle">Sender</text><text x="57" y="118" class="d-s" text-anchor="middle">PC or phone</text><rect x="250" y="14" width="106" height="184" rx="9" class="d-box " /><text x="303" y="103" class="d-b" text-anchor="middle">Receiver</text><text x="303" y="118" class="d-s" text-anchor="middle">the console</text><path d="M112 34H248" class="d-line" /><rect x="136" y="25" width="88" height="18" rx="9" class="d-tag" /><text x="180" y="38" class="d-s" text-anchor="middle">control</text><path d="M112 70H246" class="d-line on" /><path d="M241 66l5 4-5 4" class="d-line" /><rect x="150" y="61" width="60" height="18" rx="9" class="d-tag" /><text x="180" y="74" class="d-s" text-anchor="middle">lane 1</text><path d="M112 98H246" class="d-line on" /><path d="M241 94l5 4-5 4" class="d-line" /><rect x="150" y="89" width="60" height="18" rx="9" class="d-tag" /><text x="180" y="102" class="d-s" text-anchor="middle">lane 2</text><path d="M112 126H246" class="d-line maybe" /><path d="M241 122l5 4-5 4" class="d-line" /><rect x="150" y="117" width="60" height="18" rx="9" class="d-tag" /><text x="180" y="130" class="d-s" text-anchor="middle">lane 3</text><text x="180" y="151" class="d-s" text-anchor="middle">⋮</text><path d="M112 174H246" class="d-line maybe" /><path d="M241 170l5 4-5 4" class="d-line" /><rect x="150" y="165" width="60" height="18" rx="9" class="d-tag" /><text x="180" y="178" class="d-s" text-anchor="middle">lane 8</text></svg>
+        <figcaption>One control connection, two lanes to start with, and up to six more if they earn it.</figcaption>
+      </figure>
+      <p>The rules are small enough to write down:</p>
+      <ul>
+        <li>Start with 2 lanes.</li>
+        <li>If the network is what we are waiting for, add one.</li>
+        <li>Did it get at least 10% faster? Keep it, try another. (5% is enough while we are still far below the best speed of this transfer.)</li>
+        <li>If not, take it away again and leave it alone for 30 seconds.</li>
+        <li>If a lane dies, go down by one and send smaller pieces.</li>
+        <li>Never more than 8.</li>
+      </ul>
+      <p>The important part is "if the network is what we are waiting for". When the drive is slow, more lanes don't help, they only fill up memory. So both sides keep track of who is waiting for whom, and the app can tell you: it is your network, or your disk, or the console.</p>
+
+      <h2>What "done" means</h2>
+      <p>Writing to a file does not mean it is on the drive. It is in memory, and the system will get to it. Pull the plug now and it is gone. If the console already said "got it", the sender will not send it again, and you have a game with a hole in it.</p>
+      <p>So the order matters:</p>
+
+      <figure class="fig">
+        <svg class="diagram" viewBox="0 0 360 300" role="img" aria-label="The order: data arrives, is checked, written, flushed to the drive, noted in the journal, and only then reported as safe"><rect x="60" y="6" width="240" height="44" rx="9" class="d-box " /><text x="180" y="25" class="d-b" text-anchor="middle">1. A piece arrives</text><text x="180" y="40" class="d-s" text-anchor="middle">encrypted, up to 15 MiB</text><path d="M180 52V64M176 59l4 5 4-5" class="d-line " /><rect x="60" y="66" width="240" height="44" rx="9" class="d-box " /><text x="180" y="85" class="d-b" text-anchor="middle">2. Write it</text><text x="180" y="100" class="d-s" text-anchor="middle">at its place in the file</text><path d="M180 112V124M176 119l4 5 4-5" class="d-line " /><rect x="60" y="126" width="240" height="44" rx="9" class="d-box " /><text x="180" y="145" class="d-b" text-anchor="middle">3. Flush it to the drive</text><text x="180" y="160" class="d-s" text-anchor="middle">wait until it is really there</text><path d="M180 172V184M176 179l4 5 4-5" class="d-line " /><rect x="60" y="186" width="240" height="44" rx="9" class="d-box " /><text x="180" y="205" class="d-b" text-anchor="middle">4. Note it in the journal</text><text x="180" y="220" class="d-s" text-anchor="middle">and flush the journal too</text><path d="M180 232V244M176 239l4 5 4-5" class="d-line " /><rect x="60" y="246" width="240" height="44" rx="9" class="d-box hot" /><text x="180" y="265" class="d-b" text-anchor="middle">5. Tell the sender: safe</text><text x="180" y="280" class="d-s" text-anchor="middle">now it can forget about it</text></svg>
+        <figcaption>Step 5 never comes before step 4. That is the whole trick.</figcaption>
+      </figure>
+      <p>If the console loses power, it reads the journal at the next start. If the last line is cut in half, its checksum is wrong, and the journal ends at the line before. What is in there is on the drive. The rest is sent again.</p>
+      <p>Each finished file is also checked against its <a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">BLAKE3</a> hash, in groups of 1 MiB. So if something is damaged, only that part has to be sent again, not 80 GB.</p>
+
+      <h2>Did it help?</h2>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>PS5Upload 6.0 with AVA1 against 5.41 without, in MB/s</caption>
+          <thead class="sr"><tr><th scope="col">Test</th><td></td><th scope="col">MB/s</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Real game, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="97.3%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">108</td></tr>
+            <tr class="dim"><th scope="row">Real game, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="79.3%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">88</td></tr>
+            <tr><th scope="row">Resume, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="86.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">94–97</td></tr>
+            <tr class="dim"><th scope="row">Resume, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="60.4%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">66–68</td></tr>
+            <tr><th scope="row">One 4 GiB file, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="95.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">105–108</td></tr>
+            <tr class="dim"><th scope="row">One 4 GiB file, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="98.6%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">108–111</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Two PS5s on gigabit. The game is 7 GiB in 1,018 files. Resume is after the console's side was killed. A bar ends in the middle of its range.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>2,000 tiny files, in files per second</caption>
+          <thead class="sr"><tr><th scope="col">Test</th><td></td><th scope="col">Files per second</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">To USB, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">446</td></tr>
+            <tr class="dim"><th scope="row">To USB, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="74.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">330</td></tr>
+            <tr><th scope="row">To internal, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="47.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">192–235</td></tr>
+            <tr class="dim"><th scope="row">To internal, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="65.8%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">260–327</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The last pair is the wrong way around. Tiny files are where careful flushing costs the most.</figcaption>
+      </figure>
+      <p>So: real games and resuming got better, one big file is about the same, and tiny files to the internal drive got slower. I put that in the release notes as a known limitation, and later AVA1 got a way to put many small files into one log first and flush them together. I have no clean before and after for that on a PS5, so no chart.</p>
+
+      <h2>Tricks from a console that bites</h2>
+      <ul>
+        <li><strong>Never rename across drives.</strong> On Linux you get an error, <code>EXDEV</code>, and you copy instead. On the PS5 the whole console went down. Now the code looks at both sides first and never even asks. This one is in the spec, as an error code of its own.</li>
+        <li><strong>Reserve the space, close the file, open it again.</strong> On some consoles a big copy to an exFAT drive dropped from 300 to 23 MB/s when it was written through the same handle that reserved the space. <a href="https://github.com/phantomptr/ps5upload/issues/1049">Maxym77 found this one</a>. I could never make it happen on mine.</li>
+        <li><strong>Rename is your friend on the same drive.</strong> Write to a temporary name, flush, rename. Nobody ever sees half a file.</li>
+        <li><strong>Write the crypto rules down.</strong> With ChaCha20-Poly1305, one key and one counter may never be used twice. There is a page in the repo that only checks that, line by line.</li>
+        <li><strong>Do it twice.</strong> One implementation in Rust, one in C, tested against each other. When they disagree, at least one of them is wrong, and I find out before you do.</li>
+      </ul>
+
+      <h2>References</h2>
+      <ul class="refs">
+        <li><a href="https://github.com/phantomptr/ava1/blob/main/spec/SPEC.md">The AVA1 spec</a>: lanes in §9, the journal in §14, the governor in §16</li>
+        <li><a href="https://github.com/phantomptr/ava1/blob/main/spec/AUDIT-nonce.md">The nonce audit</a>: the page about never using a counter twice</li>
+        <li><a href="https://github.com/phantomptr/ps5upload/blob/main/CHANGELOG.md">PS5Upload changelog</a>: 6.0 for the numbers, 3.3.21 for the rename</li>
+        <li><a href="https://noiseprotocol.org/noise.html">The Noise Protocol Framework</a>: the handshake (XX)</li>
+        <li><a href="https://datatracker.ietf.org/doc/html/rfc8439">RFC 8439</a>: ChaCha20-Poly1305</li>
+        <li><a href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-cpace/">CPace</a>: pairing with a short code</li>
+        <li><a href="https://www.man7.org/linux/man-pages/man2/rename.2.html">rename(2)</a>: what EXDEV should look like</li>
+      </ul>
+    </article>
+    <p class="next">Next: <a href="/blog/linux-on-a-ps5">Two ways to run Linux programs on a PS5</a></p>
+    <div class="actions">
+      <a class="btn primary" href="/blog/">All posts</a>
+      <a class="btn" href="/">Homepage</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

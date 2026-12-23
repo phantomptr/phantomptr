@@ -72,6 +72,7 @@ const FILES = {
   },
   "contact.txt": () => COMMANDS.contact(),
   "uses.txt": () => link("what is on the desk", `${location.origin}/uses`),
+  "blog.txt": () => link("what broke, and what it measured", `${location.origin}/blog/`),
   "notes.txt": () => link("short posts", `${location.origin}/notes`),
   ".env": () => print("TOKENS=∞   # nice try", "dim"),
 };

@@ -5,8 +5,24 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-23T04:49:08Z</updated>
+  <updated>2026-12-23T19:01:25Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.007</id>
+    <title>PS5Term 00.001.007</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.007" />
+    <updated>2026-12-23T19:01:25Z</updated>
+    <category term="ps5term" />
+    <summary>Your own keys and buttons</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.006</id>
+    <title>PS5Term 00.001.006</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.006" />
+    <updated>2026-12-23T18:30:11Z</updated>
+    <category term="ps5term" />
+    <summary>Linux at full speed (experimental)</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.37</id>
     <title>PS4Upload v0.0.37</title>
@@ -46,6 +62,38 @@
     <updated>2026-12-23T00:32:36Z</updated>
     <category term="ns2bench" />
     <summary>Each console keeps its own card</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/blog/usb-adapter</id>
+    <title>A 10G adapter, stuck at 220 MB/s</title>
+    <link href="https://phantomptr.com/blog/usb-adapter" />
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="note" />
+    <summary>Somebody plugged a 10 gigabit network adapter into their PS5 and got 220 MB/s. My first three fixes did nothing. This is how it got to 350.</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/blog/how-long-is-a-press</id>
+    <title>How long is a button press?</title>
+    <link href="https://phantomptr.com/blog/how-long-is-a-press" />
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="note" />
+    <summary>A computer can press a button for 8 milliseconds. A Switch 2 will not notice. So I measured how long is long enough.</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/blog/inside-ava1</id>
+    <title>Inside AVA1: lanes, a journal, and not lying about it</title>
+    <link href="https://phantomptr.com/blog/inside-ava1" />
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="note" />
+    <summary>How AVA1 decides how many connections to use, and why the console is careful about the word &quot;done&quot;.</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/blog/linux-on-a-ps5</id>
+    <title>Two ways to run Linux programs on a PS5</title>
+    <link href="https://phantomptr.com/blog/linux-on-a-ps5" />
+    <updated>2026-12-23T00:00:00Z</updated>
+    <category term="note" />
+    <summary>PS5Term runs Linux twice: once inside an emulator, and once straight on the PS5's CPU. One is slow and behaves. The other was about 45 times faster in my test, and has holes.</summary>
   </entry>
   <entry>
     <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42</id>
@@ -262,21 +310,5 @@
     <updated>2026-12-19T09:05:54Z</updated>
     <category term="ps4upload" />
     <summary>Swipes on a controller's touchpad reach the game over Bluetooth</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.45</id>
-    <title>PS5Upload v13.1.45</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.45" />
-    <updated>2026-12-19T08:23:50Z</updated>
-    <category term="ps5upload" />
-    <summary>Swipes on a DualShock 4's or DualSense's touchpad reach the game over Bluetooth</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.28</id>
-    <title>PS4Upload v0.0.28</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.28" />
-    <updated>2026-12-19T01:02:08Z</updated>
-    <category term="ps4upload" />
-    <summary>A DualSense on some Android phones reads right</summary>
   </entry>
 </feed>

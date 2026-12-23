@@ -10,7 +10,7 @@
 //   npx playwright install chromium
 //   node scripts/site-smoke.mjs            CHROME=/path/to/chrome uses that browser instead
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { extname, normalize } from "node:path";
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "playwright";
@@ -20,7 +20,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 // The way GitHub Pages serves it: /now is now.html, anything unknown is 404.html with a 404.
 const server = createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^\/+/, "") || "index.html";
+  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^\/+/, "").replace(/(^|\/)$/, "$1index.html");
   for (const [file, code] of [[path, 200], [`${path}.html`, 200], ["404.html", 404]]) {
     try {
       const body = await readFile(root + file);
@@ -98,7 +98,8 @@ async function useTerminal() {
 }
 
 const jobs = [useTerminal];
-for (const path of ["/", "/now", "/uses", "/notes", "/nowhere"]) {
+const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^index\.html$/, "").replace(/\.html$/, "")}`);
+for (const path of ["/", "/now", "/uses", "/notes", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
 }
 try {

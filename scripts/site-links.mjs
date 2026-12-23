@@ -9,8 +9,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 const SITE = "https://phantomptr.com";
 const read = (p) => readFileSync(new URL(p, root), "utf8");
-const pages = readdirSync(root).filter((f) => f.endsWith(".html"));
-const address = (page) => (page === "index.html" ? "/" : `/${page.replace(/\.html$/, "")}`);
+const pages = ["", "blog/"].flatMap((dir) => readdirSync(new URL(dir || ".", root)).filter((f) => f.endsWith(".html")).map((f) => dir + f));
+const address = (page) => `/${page.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "")}`;
 const isFile = (p) => existsSync(new URL(p, root)) && statSync(new URL(p, root)).isFile();
 
 let bad = 0;
@@ -22,7 +22,7 @@ const fail = (msg) => {
 
 /** The file GitHub Pages answers a path with, or null. */
 const fileOf = (path) => {
-  const p = decodeURIComponent(path).replace(/^\//, "") || "index.html";
+  const p = decodeURIComponent(path).replace(/^\//, "").replace(/(^|\/)$/, "$1index.html");
   return [p, `${p}.html`].find(isFile) ?? null;
 };
 const check = (from, href) => {

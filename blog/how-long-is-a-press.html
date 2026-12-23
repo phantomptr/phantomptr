@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title>How long is a button press? · PhantomPtr</title>
+  <meta name="description" content="A computer can press a button for 8 milliseconds. A Switch 2 will not notice. So I measured how long is long enough." />
+  <link rel="canonical" href="https://phantomptr.com/blog/how-long-is-a-press" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://phantomptr.com/blog/how-long-is-a-press" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="How long is a button press?" />
+  <meta property="og:description" content="A computer can press a button for 8 milliseconds. A Switch 2 will not notice. So I measured how long is long enough." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page post" lang="en" dir="ltr">
+    <article>
+      <p class="fine"><a href="/blog/">Blog</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+      <h1>How long is a button press?</h1>
+      <p class="lead">A computer can press a button for 8 milliseconds. A Switch 2 will not notice. So I measured how long is long enough.</p>
+
+      <p>NS2Bench lets a computer use a Switch 2. A capture card is the eyes, and a small board on the USB port is the hands. The console thinks it has a TV and a wired controller. Nothing is installed on it.</p>
+      <figure class="fig">
+        <picture>
+          <source srcset="/assets/shots/ns2bench-dark-640.webp 640w, /assets/shots/ns2bench-dark-1280.webp 1280w" sizes="(min-width: 760px) 720px, 92vw" media="(prefers-color-scheme: dark)" />
+          <img src="/assets/shots/ns2bench-light-1280.webp" srcset="/assets/shots/ns2bench-light-640.webp 640w, /assets/shots/ns2bench-light-1280.webp 1280w" sizes="(min-width: 760px) 720px, 92vw" alt="NS2Bench: the console's HOME menu in the middle, a Joy-Con on each side that lights up with every press, and logs below" width="1280" height="800" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption>What it looks like. The picture is live, and the Joy-Con on the sides light up when something is pressed, by me or by an agent.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <svg class="diagram" viewBox="0 0 360 206" role="img" aria-label="A loop: console to capture card over HDMI, capture card to computer, computer to a small board, board back to the console over USB"><rect x="4" y="14" width="116" height="50" rx="9" class="d-box " /><text x="62" y="36" class="d-b" text-anchor="middle">Switch 2</text><text x="62" y="51" class="d-s" text-anchor="middle">in its dock</text><path d="M122 39H238" class="d-line " /><path d="M233 35l5 4-5 4" class="d-line" /><text x="180" y="31" class="d-s" text-anchor="middle">HDMI</text><rect x="240" y="14" width="116" height="50" rx="9" class="d-box " /><text x="298" y="36" class="d-b" text-anchor="middle">Capture card</text><text x="298" y="51" class="d-s" text-anchor="middle">the eyes</text><path d="M298 66V140M294 135l4 5 4-5" class="d-line " /><text x="290" y="107" class="d-s" text-anchor="end">USB</text><rect x="240" y="142" width="116" height="50" rx="9" class="d-box " /><text x="298" y="164" class="d-b" text-anchor="middle">Computer</text><text x="298" y="179" class="d-s" text-anchor="middle">NS2Bench</text><path d="M238 167H122M127 163l-5 4 5 4" class="d-line" /><text x="180" y="159" class="d-s" text-anchor="middle">network</text><rect x="4" y="142" width="116" height="50" rx="9" class="d-box hot" /><text x="62" y="164" class="d-b" text-anchor="middle">Small board</text><text x="62" y="179" class="d-s" text-anchor="middle">the hands</text><path d="M62 140V66M58 71l4-5 4 5" class="d-line" /><text x="70" y="107" class="d-s" text-anchor="start">USB</text></svg>
+        <figcaption>The loop. The board can be a Luckfox Pico, a Raspberry Pi with a USB device port, or a Pico over serial.</figcaption>
+      </figure>
+
+      <h2>The press that never happened</h2>
+      <p>When you press a button with your thumb, it stays down for a while. You don't think about it. When a program presses a button, it sends "down" and then "up", and that can be a few milliseconds apart.</p>
+      <p>The board sends both just fine. The console misses it. And that is the worst kind of bug for a test tool, because sometimes it works.</p>
+      <p>So NS2Bench has a calibration: open a menu, press right and left with longer and longer holds, and watch the screen to see if the cursor moved.</p>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>Presses the menu noticed, out of 4</caption>
+          <thead class="sr"><tr><th scope="col">Held for</th><td></td><th scope="col">Noticed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">8 ms</th><td class="bar"><svg aria-hidden="true" height="14"></svg></td><td class="val">0 of 4</td></tr>
+            <tr><th scope="row">16 ms</th><td class="bar"><svg aria-hidden="true" height="14"></svg></td><td class="val">0 of 4</td></tr>
+            <tr><th scope="row">24 ms</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="25.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">1 of 4</td></tr>
+            <tr><th scope="row">33 ms</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="75.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">3 of 4</td></tr>
+            <tr><th scope="row">50 ms</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">4 of 4</td></tr>
+            <tr><th scope="row">66 ms</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">4 of 4</td></tr>
+            <tr><th scope="row">100 ms</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">4 of 4</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Measured on a Switch 2 menu. Four tries each is a small test. It is enough to find the edge, not enough to publish a paper.</figcaption>
+      </figure>
+      <p>Up to 16 ms: nothing. At 33: most of the time, which is the dangerous zone. From 50 ms: every time. 50 ms is three frames at 60 fps. I don't know what the menu does inside, so I'll leave it at that.</p>
+      <p>I took 50, added half again, and now every press is held for at least <strong>75 ms</strong>, even if you ask for less. Also when you tap a key quickly in the browser.</p>
+
+      <h2>Where the time goes</h2>
+      <p>From sending a press to seeing it on the capture card takes 126 ms (the median). My part, computer to board, is about 3 ms of that. The rest is the console drawing the next picture and the capture card handing it over.</p>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>One press, from the computer to the picture, in ms</caption>
+          <thead class="sr"><tr><th scope="col">Part</th><td></td><th scope="col">ms</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Computer to board</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="2.4%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">3</td></tr>
+            <tr><th scope="row">Console and capture card</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="97.6%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">123</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Median, on my setup. A different capture card will give a different number.</figcaption>
+      </figure>
+      <p>This was good to know. I could spend a month to make my 3 ms into 2, and nobody would see it.</p>
+
+      <h2>Tricks</h2>
+      <ul>
+        <li><strong>Don't sleep, look.</strong> "Press A, wait 2 seconds" breaks the day a menu is slow. Wait for the screen to change, or for a text to show up: <code>ns2bench wait-text "Airplane Mode" --timeout 10</code>.</li>
+        <li><strong>If it works 3 times out of 4, it is broken.</strong> Find the edge, then stay well away from it.</li>
+        <li><strong>Let go when the line drops.</strong> If the connection dies while a button is down, the board has to release it by itself. Otherwise your character keeps walking.</li>
+        <li><strong>Sticks have an edge too.</strong> Menus react to the left stick from about 70% tilt. Half way does nothing.</li>
+        <li><strong>Keep the last 30 seconds.</strong> When something fails at night, a clip of the moment before is worth more than any log.</li>
+      </ul>
+      <p>Can JavaScript do the hands part, without a board? I looked into it. No: a browser can talk to USB devices, but it can't <em>be</em> one. The notes are linked below.</p>
+
+      <h2>References</h2>
+      <ul class="refs">
+        <li><a href="https://github.com/phantomptr/ns2bench/blob/main/docs/REFERENCE.md">NS2Bench reference</a>: the calibration table, the latency and the API</li>
+        <li><a href="https://github.com/phantomptr/ns2bench/blob/main/docs/research/javascript-input.md">JavaScript as an input device</a>: my notes on why not</li>
+        <li><a href="https://github.com/OpenStickCommunity/GP2040-CE">GP2040-CE</a>: where the Switch 2 Pro Controller descriptors come from (MIT)</li>
+        <li><a href="https://github.com/ndeadly/switch2_controller_research">switch2_controller_research by ndeadly</a>: notes on how the controller talks</li>
+      </ul>
+    </article>
+    <p class="next">Next: <a href="/blog/inside-ava1">Inside AVA1: lanes, a journal, and not lying about it</a></p>
+    <div class="actions">
+      <a class="btn primary" href="/blog/">All posts</a>
+      <a class="btn" href="/">Homepage</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

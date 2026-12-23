@@ -7,10 +7,10 @@
 //   node scripts/site-csp.mjs          check: every page carries the policy its scripts need
 //   node scripts/site-csp.mjs --write  rewrite the <meta> in every page
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const PAGES = ["index.html", "404.html", "now.html", "uses.html", "notes.html"];
 const site = new URL("../", import.meta.url);
+const PAGES = ["", "blog/"].flatMap((dir) => readdirSync(new URL(dir || ".", site)).filter((f) => f.endsWith(".html")).map((f) => dir + f));
 const policy = (hashes) =>
   [
     "default-src 'self'",

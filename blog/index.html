@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title data-i18n="blog.title">Blog · PhantomPtr</title>
+  <meta name="description" data-i18n-attr="content:blog.tagline" content="What I built, what broke, and what I measured." />
+  <link rel="canonical" href="https://phantomptr.com/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://phantomptr.com/blog/" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="Blog" />
+  <meta property="og:description" content="What I built, what broke, and what I measured." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1 data-i18n="blog.heading">Blog</h1>
+      <p class="tagline" data-i18n="blog.tagline">What I built, what broke, and what I measured.</p>
+      <p class="fine" data-i18n="notes.english">The posts are written in English.</p>
+    </header>
+
+    <!-- A post is blog/<id>.html and an <article> here, newest first; the feed reads this list. -->
+    <section lang="en" dir="ltr">
+      <article class="card note" id="usb-adapter">
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+        <h3><a href="/blog/usb-adapter">A 10G adapter, stuck at 220 MB/s</a></h3>
+        <p>Somebody plugged a 10 gigabit network adapter into their PS5 and got 220 MB/s. My first three fixes did nothing. This is how it got to 350.</p>
+      </article>
+      <article class="card note" id="how-long-is-a-press">
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+        <h3><a href="/blog/how-long-is-a-press">How long is a button press?</a></h3>
+        <p>A computer can press a button for 8 milliseconds. A Switch 2 will not notice. So I measured how long is long enough.</p>
+      </article>
+      <article class="card note" id="inside-ava1">
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+        <h3><a href="/blog/inside-ava1">Inside AVA1: lanes, a journal, and not lying about it</a></h3>
+        <p>How AVA1 decides how many connections to use, and why the console is careful about the word "done".</p>
+      </article>
+      <article class="card note" id="linux-on-a-ps5">
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time></p>
+        <h3><a href="/blog/linux-on-a-ps5">Two ways to run Linux programs on a PS5</a></h3>
+        <p>PS5Term runs Linux twice: once inside an emulator, and once straight on the PS5's CPU. One is slow and behaves. The other was about 45 times faster in my test, and has holes.</p>
+      </article>
+    </section>
+
+    <div class="actions center">
+      <a class="btn primary" href="/" data-i18n="nf.home">Back to the homepage</a>
+      <a class="btn" href="/notes" data-i18n="notes.heading">Notes</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

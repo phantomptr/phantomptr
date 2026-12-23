@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title>Two ways to run Linux programs on a PS5 · PhantomPtr</title>
+  <meta name="description" content="PS5Term runs Linux twice: once inside an emulator, and once straight on the PS5's CPU. One is slow and behaves. The other was about 45 times faster in my test, and has holes." />
+  <link rel="canonical" href="https://phantomptr.com/blog/linux-on-a-ps5" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://phantomptr.com/blog/linux-on-a-ps5" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="Two ways to run Linux programs on a PS5" />
+  <meta property="og:description" content="PS5Term runs Linux twice: once inside an emulator, and once straight on the PS5's CPU. One is slow and behaves. The other was about 45 times faster in my test, and has holes." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="page post" lang="en" dir="ltr">
+    <article>
+      <p class="fine"><a href="/blog/">Blog</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+      <h1>Two ways to run Linux programs on a PS5</h1>
+      <p class="lead">PS5Term runs Linux twice: once inside an emulator, and once straight on the PS5's CPU. One is slow and behaves. The other was about 45 times faster in my test, and has holes.</p>
+
+      <p>PS5Term is a terminal on the PS5's own screen. A terminal without <code>curl</code>, <code>nano</code> and <code>htop</code> gets boring quickly, and those are Linux programs. The PS5 is not Linux. Its system comes from FreeBSD.</p>
+      <figure class="fig">
+        <img src="/assets/shots/ps5term-htop-1280.webp" srcset="/assets/shots/ps5term-htop-640.webp 640w, /assets/shots/ps5term-htop-1280.webp 1280w" sizes="(min-width: 760px) 720px, 92vw" alt="PS5Term with htop running in its Linux tab: eight tasks and 6 of 112 MB of memory in use" width="1280" height="720" loading="lazy" decoding="async" />
+        <figcaption>htop in PS5Term. 8 tasks, 6 MB of memory. This is the emulated one.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <svg class="diagram" viewBox="0 0 360 262" role="img" aria-label="Left: a program on a RISC-V Linux kernel on an emulator on the PS5. Right: a program whose system calls are translated by lxrun on the PS5"><text x="88" y="16" class="d-b" text-anchor="middle">Start Linux</text><text x="272" y="16" class="d-b" text-anchor="middle">lx</text><rect x="8" y="28" width="160" height="42" rx="9" class="d-box " /><text x="88" y="46" class="d-b" text-anchor="middle">nano, curl, htop</text><text x="88" y="61" class="d-s" text-anchor="middle">RISC-V programs</text><path d="M88 72V86M84 81l4 5 4-5" class="d-line " /><rect x="8" y="88" width="160" height="42" rx="9" class="d-box " /><text x="88" y="106" class="d-b" text-anchor="middle">Linux 6.12</text><text x="88" y="121" class="d-s" text-anchor="middle">a real kernel</text><path d="M88 132V146M84 141l4 5 4-5" class="d-line " /><rect x="8" y="148" width="160" height="42" rx="9" class="d-box hot" /><text x="88" y="166" class="d-b" text-anchor="middle">Emulator</text><text x="88" y="181" class="d-s" text-anchor="middle">a CPU made of software</text><path d="M88 192V206M84 201l4 5 4-5" class="d-line " /><rect x="8" y="208" width="160" height="42" rx="9" class="d-box " /><text x="88" y="233" class="d-b" text-anchor="middle">PS5</text><rect x="192" y="28" width="160" height="42" rx="9" class="d-box " /><text x="272" y="46" class="d-b" text-anchor="middle">python, git, apk</text><text x="272" y="61" class="d-s" text-anchor="middle">normal x86-64 programs</text><path d="M272 72V146M268 141l4 5 4-5" class="d-line " /><rect x="192" y="148" width="160" height="42" rx="9" class="d-box hot" /><text x="272" y="166" class="d-b" text-anchor="middle">lxrun</text><text x="272" y="181" class="d-s" text-anchor="middle">answers system calls</text><path d="M272 192V206M268 201l4 5 4-5" class="d-line " /><rect x="192" y="208" width="160" height="42" rx="9" class="d-box " /><text x="272" y="233" class="d-b" text-anchor="middle">PS5</text></svg>
+        <figcaption>Left, a whole computer in software. Right, no kernel at all, only a translator.</figcaption>
+      </figure>
+
+      <h2>The slow one</h2>
+      <p>The first way is a small Linux computer in software. There is a real Linux 6.12 kernel, built for RISC-V, and Fabrice Bellard's <a href="https://bellard.org/tinyemu/">TinyEMU</a> plays the CPU, one instruction at a time.</p>
+      <p>Why RISC-V, when the PS5 has a normal x86-64 CPU? Because that is the one TinyEMU can play in pure software. Its x86 mode needs KVM, which is a Linux thing, so not here. And it needs nothing special from the PS5: no code made at run time, no extra permissions. It just works inside the app.</p>
+      <p>It is slow. For a shell and a text editor you will not care.</p>
+
+      <h2>The fast one</h2>
+      <p>The PS5's CPU is x86-64. A Linux program for a normal PC is x86-64 too. So the CPU can run it as it is, right?</p>
+      <p>Almost. The moment the program wants something, to open a file or print a line, it makes a system call. It puts a number in a register and runs the instruction <code>syscall</code>. The number means one thing on Linux and another thing on the PS5. Number 20 is <code>writev</code> on Linux. On FreeBSD it is <code>getpid</code>.</p>
+      <p>So <code>lxrun</code> walks through the program before it starts, finds every <code>syscall</code>, and puts a jump there wherever one fits. The jump goes to my code, which does what Linux would do, with what the PS5 has. Then the program goes on and never knows.</p>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>Steps of the same shell loop, per second</caption>
+          <thead class="sr"><tr><th scope="col">Way</th><td></td><th scope="col">Steps per second</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">lx</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">250,000</td></tr>
+            <tr class="dim"><th scope="row">Start Linux</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="2.2%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">5,600</td></tr>
+          </tbody>
+        </table>
+        <figcaption>One console, firmware 13.60, a BusyBox shell loop, timed in whole seconds. So "about 45 times", not 44.6.</figcaption>
+      </figure>
+      <p>It runs Alpine, Debian, Ubuntu and Fedora. <code>apk add python3</code> works, and so does <code>apt-get install</code>.</p>
+
+      <h2>The part that hurts</h2>
+      <ul>
+        <li><strong>You can't just search for the bytes.</strong> <code>syscall</code> is two bytes, <code>0F 05</code>. The same two bytes can sit in the middle of another instruction. You have to know how long every instruction is and walk one by one.</li>
+        <li><strong>The jump does not fit.</strong> Two bytes is too small for a jump that goes far. So one or two neighbours have to move out of the way, and they have to still work in their new place.</li>
+        <li><strong>Signals are not reliable after a fork.</strong> About one time in ten, the first signal just ended the process. That is why it uses jumps and not traps. Child processes ask for their signals at each system call instead.</li>
+        <li><strong>Memory pages are 16 KiB.</strong> Linux programs for a PC think they are 4.</li>
+        <li><strong>One missing function and nothing starts.</strong> No error, no message. Some functions are in the SDK but not on the console. So most calls go by number, not by name.</li>
+        <li><strong>No symbolic links on <code>/data</code>.</strong> And a Linux system is full of them. They are kept as small files and shown to the program as links.</li>
+      </ul>
+
+      <h2>So which one?</h2>
+      <p>Both, for now. "Start Linux" needs nothing else and it is a real kernel, so things behave. <code>lx</code> is for when you want Python or git and don't want to wait. It is experimental, it needs an ELF loader on port 9021, and I have tried it on exactly one console. If you try it on another one, please <a href="https://github.com/phantomptr/ps5term/issues">tell me how it went</a>.</p>
+
+      <h2>References</h2>
+      <ul class="refs">
+        <li><a href="https://github.com/phantomptr/ps5term/blob/main/tooling/native-linux/README.md">How lx works</a>: what was tried, the timings and everything that doesn't work</li>
+        <li><a href="https://github.com/phantomptr/ps5term/blob/main/docs/SUBSYSTEM.md">The built-in Linux</a>: network, storage and limits</li>
+        <li><a href="https://bellard.org/tinyemu/">TinyEMU by Fabrice Bellard</a>: the emulator (MIT)</li>
+        <li><a href="https://man7.org/linux/man-pages/man2/syscall.2.html">syscall(2)</a>: which register holds what</li>
+        <li><a href="https://github.com/freebsd/freebsd-src/blob/main/sys/kern/syscalls.master">FreeBSD's system call list</a>: the other set of numbers</li>
+        <li><a href="https://github.com/torvalds/linux/blob/master/arch/x86/entry/syscalls/syscall_64.tbl">Linux's list for x86-64</a>: to compare</li>
+      </ul>
+    </article>
+    <p class="next">Next: <a href="/blog/usb-adapter">A 10G adapter, stuck at 220 MB/s</a></p>
+    <div class="actions">
+      <a class="btn primary" href="/blog/">All posts</a>
+      <a class="btn" href="/">Homepage</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

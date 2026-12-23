@@ -1,38 +1,38 @@
 {
-  "generated": "2026-12-23T12:22:58.407Z",
+  "generated": "2026-12-23T19:06:00.536Z",
   "totals": {
-    "stars": 1910,
-    "downloads": 1197625,
-    "releases": 426
+    "stars": 1920,
+    "downloads": 1203065,
+    "releases": 428
   },
   "repos": {
     "ps5upload": {
-      "stars": 1859,
-      "forks": 125,
-      "downloads": 1188078,
+      "stars": 1869,
+      "forks": 128,
+      "downloads": 1193419,
       "releases": 324,
       "latest": "v13.1.56"
     },
     "ps4upload": {
       "stars": 37,
       "forks": 4,
-      "downloads": 5932,
+      "downloads": 6001,
       "releases": 36,
       "latest": "v0.0.37"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2326,
+      "downloads": 2336,
       "releases": 41,
       "latest": "v0.0.43"
     },
     "ps5term": {
       "stars": 4,
       "forks": 2,
-      "downloads": 1255,
-      "releases": 6,
-      "latest": "00.001.005"
+      "downloads": 1275,
+      "releases": 8,
+      "latest": "00.001.007"
     },
     "ava1": {
       "stars": 2,
@@ -43,21 +43,21 @@
     }
   },
   "community": {
-    "discord": 1555,
-    "crates": 19064
+    "discord": 1562,
+    "crates": 19405
   },
   "platforms": {
-    "windows": 655337,
-    "mac": 125768,
-    "linux": 133971,
-    "android": 152413,
-    "ios": 16210,
-    "console": 113662,
+    "windows": 658305,
+    "mac": 126305,
+    "linux": 134536,
+    "android": 153014,
+    "ios": 16306,
+    "console": 114335,
     "other": 264
   },
-  "checks": 1205996,
+  "checks": 1211481,
   "status": {
-    "checked": "2026-12-23T12:22:58.407Z",
+    "checked": "2026-12-23T19:06:00.536Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -67,6 +67,20 @@
     }
   },
   "log": [
+    {
+      "repo": "ps5term",
+      "tag": "00.001.007",
+      "at": "2026-12-23T19:01:25Z",
+      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.007",
+      "note": "Your own keys and buttons"
+    },
+    {
+      "repo": "ps5term",
+      "tag": "00.001.006",
+      "at": "2026-12-23T18:30:11Z",
+      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.006",
+      "note": "Linux at full speed (experimental)"
+    },
     {
       "repo": "ps4upload",
       "tag": "v0.0.37",
@@ -94,23 +108,11 @@
       "at": "2026-12-23T00:59:00Z",
       "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.22",
       "note": "An upload resumed after its source had changed at the same size could end as a mix of the old and the new file and be reported as good"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.43",
-      "at": "2026-12-23T00:32:36Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.43",
-      "note": "Each console keeps its own card"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.42",
-      "at": "2026-12-22T20:51:06Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42",
-      "note": "Change keys and buttons"
     }
   ],
   "recent": [
+    1798052485,
+    1798050611,
     1798001348,
     1797995663,
     1797992505,
@@ -264,17 +266,16 @@
     1795603018,
     1795592459,
     1795565500,
-    1795497292,
-    1795442386
+    1795497292
   ],
   "trend": [
     [
       "2026-12-23",
-      14826
+      16253
     ]
   ],
   "calendar": {
-    "2026-12-23": 5,
+    "2026-12-23": 7,
     "2026-12-22": 9,
     "2026-12-21": 5,
     "2026-12-20": 6,
