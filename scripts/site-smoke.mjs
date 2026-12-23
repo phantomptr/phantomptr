@@ -71,7 +71,22 @@ async function look(path, lang, width, scheme) {
   }));
   if (state.lang !== lang || state.dir !== (lang === "ar" ? "rtl" : "ltr")) fail(`came up as ${state.lang} ${state.dir}`);
   if (state.waiting) fail("still waits for its words");
-  if (state.over > 0) fail(`${state.over}px wider than the window`);
+  if (state.over > 0) {
+    // Who it is: the elements and the lines of text that end past the edge.
+    const who = await page.evaluate(() => {
+      const edge = document.documentElement.clientWidth + 0.5;
+      const name = (e) => `${e.tagName.toLowerCase()}${e.id && `#${e.id}`}${e.classList.length ? `.${[...e.classList].join(".")}` : ""}`;
+      const out = [...document.querySelectorAll("body *")].filter((e) => !e.closest("svg, .city") && e.getBoundingClientRect().right > edge).map((e) => `${name(e)} to ${Math.round(e.getBoundingClientRect().right)}`);
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) {
+        const range = document.createRange();
+        range.selectNodeContents(walk.currentNode);
+        if ([...range.getClientRects()].some((r) => r.width && r.right > edge)) out.push(`the text "${walk.currentNode.data.trim().slice(0, 30)}" in ${name(walk.currentNode.parentElement)}`);
+      }
+      return out.slice(0, 8).join("; ");
+    });
+    fail(`${state.over}px wider than the window: ${who}`);
+  }
   if (!state.h1) fail("no heading");
   if ((path === "/" || path === "/now") && !(await page.locator("#log-list li").count())) fail("no releases in the list");
   if (path === "/" && !/\d/.test(await page.locator("#stat-downloads").textContent())) fail("no downloads figure");

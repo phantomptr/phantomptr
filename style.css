@@ -2938,3 +2938,13 @@ html {
     overflow-wrap: anywhere;
   }
 }
+@media (max-width: 759px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts .stats {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px 18px;
+  }
+}
