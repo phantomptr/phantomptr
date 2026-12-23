@@ -7,7 +7,7 @@ Works until it doesn't.
 Full stack software engineer. Currently in my **vibe coding** era: a new journey of building with AI in fast cycles of idea → prototype → break → fix → ship → repeat. I take on challenges that stretch what I know, turn them into projects, and try to leave behind good software and real solutions.
 
 <!-- stats:start -->
-**1.1M downloads · 1.9K stars · 421 releases.** Shipped lately: [NS2Bench v0.0.42](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42) · [AVA1 v1.0.21](https://github.com/phantomptr/ava1/releases/tag/v1.0.21) · [PS4Upload v0.0.36](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.36) · [PS5Upload v13.1.55](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55)
+**1.1M downloads · 1.9K stars · 426 releases.** Shipped lately: [PS4Upload v0.0.37](https://github.com/phantomptr/ps4upload/releases/tag/v0.0.37) · [AVA1 v1.0.23](https://github.com/phantomptr/ava1/releases/tag/v1.0.23) · [PS5Upload v13.1.56](https://github.com/phantomptr/ps5upload/releases/tag/v13.1.56) · [AVA1 v1.0.22](https://github.com/phantomptr/ava1/releases/tag/v1.0.22)
 <!-- stats:end -->
 
 - **[PS5Upload](https://github.com/phantomptr/ps5upload)**: play your PS5 from your computer, phone or browser, let friends join your game from a link, and manage the console from the same app: install games, move files, keep your saves. [Website and downloads](https://ps5upload.phantomptr.com/)

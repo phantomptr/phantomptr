@@ -1,63 +1,63 @@
 {
-  "generated": "2026-12-22T21:24:04.433Z",
+  "generated": "2026-12-23T12:22:58.407Z",
   "totals": {
-    "stars": 1905,
-    "downloads": 1188370,
-    "releases": 421
+    "stars": 1910,
+    "downloads": 1197625,
+    "releases": 426
   },
   "repos": {
     "ps5upload": {
-      "stars": 1854,
-      "forks": 124,
-      "downloads": 1179128,
-      "releases": 323,
-      "latest": "v13.1.55"
+      "stars": 1859,
+      "forks": 125,
+      "downloads": 1188078,
+      "releases": 324,
+      "latest": "v13.1.56"
     },
     "ps4upload": {
       "stars": 37,
       "forks": 4,
-      "downloads": 5717,
-      "releases": 35,
-      "latest": "v0.0.36"
+      "downloads": 5932,
+      "releases": 36,
+      "latest": "v0.0.37"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2247,
-      "releases": 40,
-      "latest": "v0.0.42"
+      "downloads": 2326,
+      "releases": 41,
+      "latest": "v0.0.43"
     },
     "ps5term": {
       "stars": 4,
       "forks": 2,
-      "downloads": 1249,
+      "downloads": 1255,
       "releases": 6,
       "latest": "00.001.005"
     },
     "ava1": {
       "stars": 2,
       "forks": 0,
-      "downloads": 29,
-      "releases": 17,
-      "latest": "v1.0.21"
+      "downloads": 34,
+      "releases": 19,
+      "latest": "v1.0.23"
     }
   },
   "community": {
-    "discord": 1545,
-    "crates": 18957
+    "discord": 1555,
+    "crates": 19064
   },
   "platforms": {
-    "windows": 650690,
-    "mac": 124852,
-    "linux": 132715,
-    "android": 151433,
-    "ios": 16044,
-    "console": 112384,
-    "other": 252
+    "windows": 655337,
+    "mac": 125768,
+    "linux": 133971,
+    "android": 152413,
+    "ios": 16210,
+    "console": 113662,
+    "other": 264
   },
-  "checks": 1197057,
+  "checks": 1205996,
   "status": {
-    "checked": "2026-12-22T21:24:04.433Z",
+    "checked": "2026-12-23T12:22:58.407Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -68,49 +68,54 @@
   },
   "log": [
     {
+      "repo": "ps4upload",
+      "tag": "v0.0.37",
+      "at": "2026-12-23T04:49:08Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.37",
+      "note": "GoldHEN works on firmware 13.52 to 14.04 (#188, #190)"
+    },
+    {
+      "repo": "ava1",
+      "tag": "v1.0.23",
+      "at": "2026-12-23T03:14:23Z",
+      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.23",
+      "note": "Shortening the job's journal left out the files that only the log was sure to hold"
+    },
+    {
+      "repo": "ps5upload",
+      "tag": "v13.1.56",
+      "at": "2026-12-23T02:21:45Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.56",
+      "note": "Linux: the AppImage and the zip work again"
+    },
+    {
+      "repo": "ava1",
+      "tag": "v1.0.22",
+      "at": "2026-12-23T00:59:00Z",
+      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.22",
+      "note": "An upload resumed after its source had changed at the same size could end as a mix of the old and the new file and be reported as good"
+    },
+    {
+      "repo": "ns2bench",
+      "tag": "v0.0.43",
+      "at": "2026-12-23T00:32:36Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.43",
+      "note": "Each console keeps its own card"
+    },
+    {
       "repo": "ns2bench",
       "tag": "v0.0.42",
       "at": "2026-12-22T20:51:06Z",
       "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.42",
       "note": "Change keys and buttons"
-    },
-    {
-      "repo": "ava1",
-      "tag": "v1.0.21",
-      "at": "2026-12-22T20:04:59Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.21",
-      "note": "ava1servercfgt.onrpcfail: an application can decide which failed RPCs are worth a log line"
-    },
-    {
-      "repo": "ps4upload",
-      "tag": "v0.0.36",
-      "at": "2026-12-22T13:33:47Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.36",
-      "note": "Clear steps for GoldHEN and nexHEN (#188)"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v13.1.55",
-      "at": "2026-12-22T11:43:47Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.55",
-      "note": "Copying a save to another PS5 no longer fails on the first try (#1101)"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.41",
-      "at": "2026-12-22T10:52:32Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.41",
-      "note": "New: Tests & clips"
-    },
-    {
-      "repo": "ava1",
-      "tag": "v1.0.20",
-      "at": "2026-12-22T06:36:08Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.20",
-      "note": "Files deleted from a finished upload or download are sent again when the same job is run again"
     }
   ],
   "recent": [
+    1798001348,
+    1797995663,
+    1797992505,
+    1797987540,
+    1797985956,
     1797972666,
     1797969899,
     1797946427,
@@ -260,12 +265,16 @@
     1795592459,
     1795565500,
     1795497292,
-    1795442386,
-    1795420949,
-    1795392149
+    1795442386
   ],
-  "trend": [],
+  "trend": [
+    [
+      "2026-12-23",
+      14826
+    ]
+  ],
   "calendar": {
+    "2026-12-23": 5,
     "2026-12-22": 9,
     "2026-12-21": 5,
     "2026-12-20": 6,
