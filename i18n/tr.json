@@ -89,7 +89,6 @@
   "nf.text": "Bu adreste hiçbir şey yok. Ya taşıdım, ya hiç yapmadım, ya da bağlantıyı yapay zekâ uydurdu. Üçü de yaşandı.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Yazılar İngilizce yazılıyor.",
-  "nowpage.updated": "Aralık 2026'da güncellendi.",
   "ns2bench.text": "Nintendo Switch 2'yi bilgisayarından gör, duy ve kullan, elle ya da bir yapay zekâ ajanıyla. Jailbreak gerekmez: konsol bir TV'si ve kumandası olduğunu sanır.",
   "pad.on": "Kumanda bağlandı. Yön tuşları projeler arasında gezer, alttaki düğme birini açar. Kodu da biliyorsunuz.",
   "platforms.label": "Platforma göre uygulama indirmeleri",
@@ -176,18 +175,5 @@
   "up.answers": "{ms} ms içinde yanıtladı",
   "up.silent": "Yanıt yok",
   "up.text": "Az önce senin cihazından soruldu.",
-  "up.title": "Siteler çalışıyor mu?",
-  "uses.ai": "Yapay zekâ",
-  "uses.bench": "Test tezgâhı",
-  "uses.capture": "HDMI yakalama kartı, Switch 2'nin görüntüsü ve sesi için",
-  "uses.computers": "Bilgisayarlar",
-  "uses.consoles": "Konsollar",
-  "uses.fat": "PS5 (ilk model)",
-  "uses.heading": "Donanım",
-  "uses.local": "Çıkar çıkmaz en yeni yerel modeller",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: her şey burada yazılıyor",
-  "uses.phones": "Telefonlar",
-  "uses.tagline": "Masada neler var.",
-  "uses.title": "Donanım · PhantomPtr",
-  "uses.ubuntu": "Ubuntu masaüstü bilgisayar"
+  "up.title": "Siteler çalışıyor mu?"
 }

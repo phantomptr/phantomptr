@@ -89,7 +89,6 @@
   "nf.text": "Il n'y a rien à cette adresse. Soit je l'ai déplacée, soit je ne l'ai jamais construite, soit l'IA a halluciné le lien. Les trois sont déjà arrivés.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Les billets sont écrits en anglais.",
-  "nowpage.updated": "Mis à jour en décembre 2026.",
   "ns2bench.text": "Voyez, écoutez et pilotez une Nintendo Switch 2 depuis votre ordinateur, à la main ou avec un agent IA. Sans jailbreak : la console croit avoir une télé et une manette.",
   "pad.on": "Manette connectée. La croix directionnelle parcourt les projets, le bouton du bas en ouvre un. Et vous connaissez le code.",
   "platforms.label": "Téléchargements des applications, par plateforme",
@@ -176,18 +175,5 @@
   "up.answers": "Réponse en {ms} ms",
   "up.silent": "Pas de réponse",
   "up.text": "Demandé à l’instant, depuis votre appareil.",
-  "up.title": "Les sites marchent-ils ?",
-  "uses.ai": "IA",
-  "uses.bench": "Banc de test",
-  "uses.capture": "Carte de capture HDMI, pour l'image et le son de la Switch 2",
-  "uses.computers": "Ordinateurs",
-  "uses.consoles": "Consoles",
-  "uses.fat": "PS5 (le premier modèle)",
-  "uses.heading": "Matériel",
-  "uses.local": "Les modèles locaux les plus récents, dès leur sortie",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong> : c'est là que tout s'écrit",
-  "uses.phones": "Téléphones",
-  "uses.tagline": "Ce qu'il y a sur le bureau.",
-  "uses.title": "Matériel · PhantomPtr",
-  "uses.ubuntu": "PC de bureau sous Ubuntu"
+  "up.title": "Les sites marchent-ils ?"
 }

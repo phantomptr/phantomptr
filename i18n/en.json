@@ -89,7 +89,6 @@
   "nf.text": "There's nothing at this address. Either I moved it, I never built it, or the AI hallucinated the link. All three have happened.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "The posts are written in English.",
-  "nowpage.updated": "Updated December 2026.",
   "ns2bench.text": "See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller.",
   "pad.on": "Controller connected. The D-pad walks the projects, the bottom button opens one. And you know the code.",
   "platforms.label": "App downloads, by platform",
@@ -176,18 +175,5 @@
   "up.answers": "Answered in {ms} ms",
   "up.silent": "No answer",
   "up.text": "Asked just now, from your device.",
-  "up.title": "Are the sites up?",
-  "uses.ai": "AI",
-  "uses.bench": "Test bench",
-  "uses.capture": "HDMI capture card, for the Switch 2's picture and sound",
-  "uses.computers": "Computers",
-  "uses.consoles": "Consoles",
-  "uses.fat": "PS5 (the original model)",
-  "uses.heading": "Uses",
-  "uses.local": "The latest local models, as they come out",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: where everything gets written",
-  "uses.phones": "Phones",
-  "uses.tagline": "What's on the desk.",
-  "uses.title": "Uses · PhantomPtr",
-  "uses.ubuntu": "Ubuntu desktop"
+  "up.title": "Are the sites up?"
 }

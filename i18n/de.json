@@ -89,7 +89,6 @@
   "nf.text": "Unter dieser Adresse gibt es nichts. Entweder habe ich es verschoben, nie gebaut, oder die KI hat den Link halluziniert. Alle drei sind schon vorgekommen.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Die Beiträge sind auf Englisch geschrieben.",
-  "nowpage.updated": "Stand: Dezember 2026.",
   "ns2bench.text": "Sieh, höre und steuere eine Nintendo Switch 2 vom Computer aus, von Hand oder mit einem KI-Agenten. Kein Jailbreak nötig: Die Konsole denkt, sie hat einen Fernseher und einen Controller.",
   "pad.on": "Controller verbunden. Das Steuerkreuz wandert durch die Projekte, die untere Taste öffnet eines. Und den Code kennst du.",
   "platforms.label": "App-Downloads nach Plattform",
@@ -176,18 +175,5 @@
   "up.answers": "Antwort in {ms} ms",
   "up.silent": "Keine Antwort",
   "up.text": "Gerade eben von deinem Gerät aus gefragt.",
-  "up.title": "Laufen die Seiten?",
-  "uses.ai": "KI",
-  "uses.bench": "Prüfstand",
-  "uses.capture": "HDMI-Capture-Karte, für Bild und Ton der Switch 2",
-  "uses.computers": "Computer",
-  "uses.consoles": "Konsolen",
-  "uses.fat": "PS5 (das erste Modell)",
-  "uses.heading": "Ausrüstung",
-  "uses.local": "Die neuesten lokalen Modelle, sobald sie erscheinen",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: hier wird alles geschrieben",
-  "uses.phones": "Handys",
-  "uses.tagline": "Was auf dem Schreibtisch steht.",
-  "uses.title": "Ausrüstung · PhantomPtr",
-  "uses.ubuntu": "Ubuntu-Desktop"
+  "up.title": "Laufen die Seiten?"
 }

@@ -89,7 +89,6 @@
   "nf.text": "Không có gì ở địa chỉ này. Hoặc mình đã chuyển nó đi, hoặc chưa từng làm, hoặc AI đã bịa ra đường dẫn. Cả ba đều từng xảy ra.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Các bài viết bằng tiếng Anh.",
-  "nowpage.updated": "Cập nhật tháng 12 năm 2026.",
   "ns2bench.text": "Xem, nghe và điều khiển Nintendo Switch 2 từ máy tính, bằng tay hoặc bằng tác nhân AI. Không cần jailbreak: máy tưởng mình có TV và tay cầm.",
   "pad.on": "Đã kết nối tay cầm. D-pad di chuyển giữa các dự án, nút dưới mở dự án. Và bạn biết mã rồi đấy.",
   "platforms.label": "Lượt tải ứng dụng theo nền tảng",
@@ -176,18 +175,5 @@
   "up.answers": "Trả lời sau {ms} ms",
   "up.silent": "Không trả lời",
   "up.text": "Vừa hỏi xong, từ thiết bị của bạn.",
-  "up.title": "Các trang có hoạt động không?",
-  "uses.ai": "AI",
-  "uses.bench": "Bàn thử nghiệm",
-  "uses.capture": "Card ghi hình HDMI, cho hình ảnh và âm thanh của Switch 2",
-  "uses.computers": "Máy tính",
-  "uses.consoles": "Máy chơi game",
-  "uses.fat": "PS5 (mẫu đầu tiên)",
-  "uses.heading": "Thiết bị",
-  "uses.local": "Các mô hình chạy cục bộ mới nhất, ngay khi ra mắt",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: nơi mọi thứ được viết ra",
-  "uses.phones": "Điện thoại",
-  "uses.tagline": "Trên bàn có những gì.",
-  "uses.title": "Thiết bị · PhantomPtr",
-  "uses.ubuntu": "Máy tính để bàn chạy Ubuntu"
+  "up.title": "Các trang có hoạt động không?"
 }

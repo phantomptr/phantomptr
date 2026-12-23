@@ -89,7 +89,6 @@
   "nf.text": "這個網址什麼都沒有。不是我搬走了，就是我從沒做過，或者是 AI 幻想出了這個連結。三種情況都發生過。",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "這些文章以英文撰寫。",
-  "nowpage.updated": "更新於 2026 年 12 月。",
   "ns2bench.text": "在電腦上看、聽、操控 Nintendo Switch 2，自己動手或交給 AI 代理。不需要越獄：主機以為自己接著電視和手把。",
   "pad.on": "手把已連接。方向鍵在專案間移動，下方按鍵開啟專案。那串密技你懂的。",
   "platforms.label": "各平台的應用程式下載量",
@@ -176,18 +175,5 @@
   "up.answers": "{ms} 毫秒內回應",
   "up.silent": "沒有回應",
   "up.text": "剛剛從你的裝置查詢。",
-  "up.title": "網站在線嗎？",
-  "uses.ai": "AI",
-  "uses.bench": "測試台",
-  "uses.capture": "HDMI 擷取卡，用於 Switch 2 的畫面和聲音",
-  "uses.computers": "電腦",
-  "uses.consoles": "遊戲主機",
-  "uses.fat": "PS5（初代機型）",
-  "uses.heading": "裝備",
-  "uses.local": "最新的本機模型，一推出就用",
-  "uses.mac": "<strong>MacBook Pro（M1 Max）</strong>：所有東西都在這上面寫",
-  "uses.phones": "手機",
-  "uses.tagline": "桌上都有什麼。",
-  "uses.title": "裝備 · PhantomPtr",
-  "uses.ubuntu": "Ubuntu 桌上型電腦"
+  "up.title": "網站在線嗎？"
 }

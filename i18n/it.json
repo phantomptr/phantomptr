@@ -89,7 +89,6 @@
   "nf.text": "A questo indirizzo non c'è niente. O l'ho spostato, o non l'ho mai costruito, o l'IA ha allucinato il link. Sono successe tutte e tre le cose.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Le note sono scritte in inglese.",
-  "nowpage.updated": "Aggiornato a dicembre 2026.",
   "ns2bench.text": "Guarda, ascolta e guida una Nintendo Switch 2 dal computer, a mano o con un agente IA. Senza jailbreak: la console crede di avere una TV e un controller.",
   "pad.on": "Controller collegato. La croce direzionale scorre i progetti, il tasto in basso ne apre uno. E il codice lo conosci.",
   "platforms.label": "Download delle app, per piattaforma",
@@ -176,18 +175,5 @@
   "up.answers": "Risposta in {ms} ms",
   "up.silent": "Nessuna risposta",
   "up.text": "Chiesto adesso, dal tuo dispositivo.",
-  "up.title": "I siti funzionano?",
-  "uses.ai": "IA",
-  "uses.bench": "Banco di prova",
-  "uses.capture": "Scheda di acquisizione HDMI, per immagine e audio della Switch 2",
-  "uses.computers": "Computer",
-  "uses.consoles": "Console",
-  "uses.fat": "PS5 (il primo modello)",
-  "uses.heading": "Attrezzatura",
-  "uses.local": "I modelli locali più recenti, appena escono",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: dove si scrive tutto",
-  "uses.phones": "Telefoni",
-  "uses.tagline": "Che cosa c'è sulla scrivania.",
-  "uses.title": "Attrezzatura · PhantomPtr",
-  "uses.ubuntu": "Desktop con Ubuntu"
+  "up.title": "I siti funzionano?"
 }

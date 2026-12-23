@@ -89,7 +89,6 @@
   "nf.text": "Pod tym adresem nic nie ma. Albo to przeniosłem, albo nigdy nie zbudowałem, albo AI wymyśliła ten link. Wszystkie trzy już się zdarzyły.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Notatki są pisane po angielsku.",
-  "nowpage.updated": "Zaktualizowano w grudniu 2026.",
   "ns2bench.text": "Oglądaj, słuchaj i steruj Nintendo Switch 2 z komputera, ręcznie lub agentem AI. Bez jailbreaka: konsola myśli, że ma telewizor i kontroler.",
   "pad.on": "Kontroler podłączony. Krzyżak przechodzi po projektach, dolny przycisk otwiera projekt. A kod znasz.",
   "platforms.label": "Pobrania aplikacji według platformy",
@@ -176,18 +175,5 @@
   "up.answers": "Odpowiedź w {ms} ms",
   "up.silent": "Brak odpowiedzi",
   "up.text": "Zapytano przed chwilą, z Twojego urządzenia.",
-  "up.title": "Czy strony działają?",
-  "uses.ai": "AI",
-  "uses.bench": "Stanowisko testowe",
-  "uses.capture": "Karta przechwytująca HDMI, do obrazu i dźwięku Switcha 2",
-  "uses.computers": "Komputery",
-  "uses.consoles": "Konsole",
-  "uses.fat": "PS5 (pierwszy model)",
-  "uses.heading": "Sprzęt",
-  "uses.local": "Najnowsze modele lokalne, gdy tylko się pojawią",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: tu powstaje wszystko",
-  "uses.phones": "Telefony",
-  "uses.tagline": "Co stoi na biurku.",
-  "uses.title": "Sprzęt · PhantomPtr",
-  "uses.ubuntu": "Komputer stacjonarny z Ubuntu"
+  "up.title": "Czy strony działają?"
 }

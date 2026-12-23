@@ -153,7 +153,7 @@ async function useFinder() {
 
 /** Search: everything is in it, in the visitor's language too, and Enter goes there. */
 async function useSearch() {
-  const page = await open("/uses");
+  const page = await open("/play");
   await page.keyboard.press("Control+k");
   const input = page.locator("dialog.search input");
   await input.waitFor({ timeout: 5000 });
@@ -225,7 +225,7 @@ async function useCity() {
 
 const jobs = [useTerminal, useFinder, useSearch, useArcade, useCity];
 const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^index\.html$/, "").replace(/\.html$/, "")}`);
-for (const path of ["/", "/uses", "/play", "/tools", "/nowhere", ...posts]) {
+for (const path of ["/", "/play", "/tools", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
 }
 try {

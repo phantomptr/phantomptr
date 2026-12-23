@@ -264,7 +264,6 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 
 ## More
 
-- [Uses](${SITE}/uses): the consoles, computers, phones and AI models in use
 - [Play](${SITE}/play): six small games and a trophy cabinet
 - [Tools](${SITE}/tools): how long a transfer takes, whether a downloaded file is the real one (SHA-256 against the GitHub releases), whether the sites are up
 - [Blog](${SITE}/blog/): longer posts about the projects: what broke, how it was fixed, with measurements and sources

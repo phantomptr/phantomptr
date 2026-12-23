@@ -89,7 +89,6 @@
   "nf.text": "Tidak ada apa-apa di alamat ini. Entah saya memindahkannya, tidak pernah membuatnya, atau AI mengarang tautannya. Ketiganya pernah terjadi.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "Catatan ditulis dalam bahasa Inggris.",
-  "nowpage.updated": "Diperbarui Desember 2026.",
   "ns2bench.text": "Lihat, dengar, dan kendalikan Nintendo Switch 2 dari komputer, dengan tangan atau agen AI. Tanpa jailbreak: konsolnya mengira punya TV dan controller.",
   "pad.on": "Kontroler terhubung. D-pad berpindah antarproyek, tombol bawah membuka proyek. Dan Anda tahu kodenya.",
   "platforms.label": "Unduhan aplikasi, per platform",
@@ -176,18 +175,5 @@
   "up.answers": "Menjawab dalam {ms} ms",
   "up.silent": "Tidak ada jawaban",
   "up.text": "Baru saja ditanyakan, dari perangkatmu.",
-  "up.title": "Apakah situs-situsnya hidup?",
-  "uses.ai": "AI",
-  "uses.bench": "Meja uji",
-  "uses.capture": "Capture card HDMI, untuk gambar dan suara Switch 2",
-  "uses.computers": "Komputer",
-  "uses.consoles": "Konsol",
-  "uses.fat": "PS5 (model pertama)",
-  "uses.heading": "Perangkat",
-  "uses.local": "Model lokal terbaru, begitu dirilis",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: tempat semuanya ditulis",
-  "uses.phones": "Ponsel",
-  "uses.tagline": "Yang ada di meja.",
-  "uses.title": "Perangkat · PhantomPtr",
-  "uses.ubuntu": "Desktop Ubuntu"
+  "up.title": "Apakah situs-situsnya hidup?"
 }

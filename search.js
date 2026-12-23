@@ -39,7 +39,6 @@ function build() {
   add(w.pages, w.tools, "/tools", "tools calculator check download status", true);
   add(w.pages, w.blog, "/blog/", "blog posts articles", true);
   add(w.pages, w.work, "/#connect-title", "hire job contact email work", true);
-  add(w.pages, w.uses, "/uses", "uses hardware desk");
   add(w.pages, w.guestbook, "/#guest-title", "guestbook sign");
   for (const [id, name] of Object.entries(ctx.projects)) {
     const site = id === "ava1" ? "https://github.com/phantomptr/ava1" : `https://${id}.phantomptr.com/?lang=${ctx.lang}`;

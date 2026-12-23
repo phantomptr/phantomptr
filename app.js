@@ -322,7 +322,6 @@ const search = async () => {
       tools: t("nav.tools", "Tools"),
       blog: t("blog.heading", "Blog"),
       work: t("connect.title", "Work with me"),
-      uses: t("uses.heading", "Uses"),
       guestbook: t("guest.title", "Guestbook"),
       daily: t("daily.btn", "Today's bug"),
       time: t("time.title", "How long will it take?"),

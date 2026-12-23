@@ -89,7 +89,6 @@
   "nf.text": "このアドレスには何もありません。私が移動したか、作らなかったか、AI がリンクを幻覚したか。どれも実際に起きたことです。",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "記事は英語で書いています。",
-  "nowpage.updated": "2026 年 12 月更新。",
   "ns2bench.text": "Nintendo Switch 2 をパソコンから見て、聞いて、操作。手でも AI エージェントでも。脱獄は不要で、本体はテレビとコントローラーがつながっていると思っています。",
   "pad.on": "コントローラーを接続しました。方向キーでプロジェクトを移動、下側のボタンで開きます。あのコマンドも使えます。",
   "platforms.label": "プラットフォーム別のアプリのダウンロード",
@@ -176,18 +175,5 @@
   "up.answers": "{ms} ミリ秒で応答",
   "up.silent": "応答なし",
   "up.text": "たった今、お使いの端末から確認しました。",
-  "up.title": "サイトは動いてる？",
-  "uses.ai": "AI",
-  "uses.bench": "テスト環境",
-  "uses.capture": "HDMI キャプチャーカード(Switch 2 の映像と音声用)",
-  "uses.computers": "コンピューター",
-  "uses.consoles": "ゲーム機",
-  "uses.fat": "PS5（初期モデル）",
-  "uses.heading": "使っているもの",
-  "uses.local": "最新のローカルモデル（出たらすぐ）",
-  "uses.mac": "<strong>MacBook Pro（M1 Max）</strong>：すべてここで書いています",
-  "uses.phones": "スマートフォン",
-  "uses.tagline": "机の上にあるもの。",
-  "uses.title": "使っているもの · PhantomPtr",
-  "uses.ubuntu": "Ubuntu デスクトップ"
+  "up.title": "サイトは動いてる？"
 }

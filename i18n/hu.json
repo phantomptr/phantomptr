@@ -89,7 +89,6 @@
   "nf.text": "Ezen a címen nincs semmi. Vagy áthelyeztem, vagy sosem építettem meg, vagy az MI hallucinálta a linket. Mindhárom előfordult már.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "A jegyzetek angolul íródnak.",
-  "nowpage.updated": "Frissítve: 2026. december.",
   "ns2bench.text": "Nézd, hallgasd és irányítsd a Nintendo Switch 2-t a számítógépedről, kézzel vagy MI-ügynökkel. Nem kell jailbreak: a konzol azt hiszi, tévéje és kontrollere van.",
   "pad.on": "Kontroller csatlakoztatva. A D-pad a projektek között lépked, az alsó gomb megnyit egyet. A kódot pedig ismered.",
   "platforms.label": "Alkalmazásletöltések platformonként",
@@ -176,18 +175,5 @@
   "up.answers": "Válasz {ms} ms alatt",
   "up.silent": "Nincs válasz",
   "up.text": "Most kérdeztük meg, a te eszközödről.",
-  "up.title": "Működnek az oldalak?",
-  "uses.ai": "MI",
-  "uses.bench": "Tesztpad",
-  "uses.capture": "HDMI-felvevőkártya a Switch 2 képéhez és hangjához",
-  "uses.computers": "Számítógépek",
-  "uses.consoles": "Konzolok",
-  "uses.fat": "PS5 (az első modell)",
-  "uses.heading": "Felszerelés",
-  "uses.local": "A legújabb helyi modellek, amint megjelennek",
-  "uses.mac": "<strong>MacBook Pro (M1 Max)</strong>: itt készül minden",
-  "uses.phones": "Telefonok",
-  "uses.tagline": "Mi van az asztalon.",
-  "uses.title": "Felszerelés · PhantomPtr",
-  "uses.ubuntu": "Ubuntus asztali gép"
+  "up.title": "Működnek az oldalak?"
 }

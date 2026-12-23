@@ -89,7 +89,6 @@
   "nf.text": "이 주소에는 아무것도 없습니다. 제가 옮겼거나, 만든 적이 없거나, AI가 링크를 지어냈거나. 셋 다 실제로 있었던 일입니다.",
   "nf.title": "404 · PhantomPtr",
   "notes.english": "글은 영어로 씁니다.",
-  "nowpage.updated": "2026년 12월 업데이트.",
   "ns2bench.text": "Nintendo Switch 2를 컴퓨터에서 보고 듣고 조작하세요. 손으로도, AI 에이전트로도. 탈옥은 필요 없어요. 콘솔은 TV와 컨트롤러가 있다고 생각하거든요.",
   "pad.on": "컨트롤러가 연결되었습니다. 방향 패드로 프로젝트를 이동하고 아래 버튼으로 엽니다. 그 코드도 아시죠.",
   "platforms.label": "플랫폼별 앱 다운로드",
@@ -176,18 +175,5 @@
   "up.answers": "{ms}ms 만에 응답",
   "up.silent": "응답 없음",
   "up.text": "방금 이 기기에서 확인했어요.",
-  "up.title": "사이트가 켜져 있나요?",
-  "uses.ai": "AI",
-  "uses.bench": "테스트 장비",
-  "uses.capture": "HDMI 캡처 카드, Switch 2의 화면과 소리용",
-  "uses.computers": "컴퓨터",
-  "uses.consoles": "콘솔",
-  "uses.fat": "PS5(초기 모델)",
-  "uses.heading": "쓰는 것들",
-  "uses.local": "나오는 대로 써 보는 최신 로컬 모델",
-  "uses.mac": "<strong>MacBook Pro(M1 Max)</strong>: 모든 것을 여기서 작성합니다",
-  "uses.phones": "휴대폰",
-  "uses.tagline": "책상 위에 있는 것들.",
-  "uses.title": "쓰는 것들 · PhantomPtr",
-  "uses.ubuntu": "Ubuntu 데스크톱"
+  "up.title": "사이트가 켜져 있나요?"
 }
