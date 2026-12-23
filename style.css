@@ -2787,6 +2787,7 @@ html {
   letter-spacing: -0.04em;
 }
 .file-drop {
+  position: relative;
   display: block;
   margin-top: 18px;
   padding: 34px 20px;
@@ -2804,6 +2805,8 @@ html {
 }
 .file-drop input {
   position: absolute;
+  inset: 0;
+  width: 100%;
   opacity: 0;
   pointer-events: none;
 }
