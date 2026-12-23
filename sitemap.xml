@@ -5,9 +5,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://phantomptr.com/now</loc>
-  </url>
-  <url>
     <loc>https://phantomptr.com/uses</loc>
   </url>
   <url>
@@ -15,9 +12,6 @@
   </url>
   <url>
     <loc>https://phantomptr.com/tools</loc>
-  </url>
-  <url>
-    <loc>https://phantomptr.com/notes</loc>
   </url>
   <url>
     <loc>https://phantomptr.com/blog/</loc>
@@ -36,5 +30,11 @@
   </url>
   <url>
     <loc>https://phantomptr.com/blog/linux-on-a-ps5</loc>
+  </url>
+  <url>
+    <loc>https://phantomptr.com/blog/how-a-friend-joins</loc>
+  </url>
+  <url>
+    <loc>https://phantomptr.com/blog/2026-in-review</loc>
   </url>
 </urlset>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://phantomptr.com/feed.xml</id>
-  <title>PhantomPtr: releases and notes</title>
+  <title>PhantomPtr: releases and posts</title>
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
@@ -184,28 +184,20 @@
     <summary>Play in a background tab or app no longer restarts its picture every few seconds</summary>
   </entry>
   <entry>
-    <id>https://phantomptr.com/notes#2026-in-review</id>
-    <title>2026 in review</title>
-    <link href="https://phantomptr.com/notes#2026-in-review" />
-    <updated>2026-12-22T00:00:00Z</updated>
-    <category term="note" />
-    <summary>One project in January, five in December. The short version, by date:</summary>
-  </entry>
-  <entry>
-    <id>https://phantomptr.com/notes#why-ava1</id>
-    <title>Why AVA1 exists</title>
-    <link href="https://phantomptr.com/notes#why-ava1" />
-    <updated>2026-12-22T00:00:00Z</updated>
-    <category term="note" />
-    <summary>Sending a game to a console sounds like a solved problem: open a connection, write bytes. Then the Wi-Fi drops at 80 GB, or the game turns out to be thousands of tiny files, or the drive is slower than the network.</summary>
-  </entry>
-  <entry>
-    <id>https://phantomptr.com/notes#how-a-friend-joins</id>
+    <id>https://phantomptr.com/blog/how-a-friend-joins</id>
     <title>How a friend ends up on your PS5</title>
-    <link href="https://phantomptr.com/notes#how-a-friend-joins" />
+    <link href="https://phantomptr.com/blog/how-a-friend-joins" />
     <updated>2026-12-22T00:00:00Z</updated>
     <category term="note" />
-    <summary>You open a Play Room and send a link. Your friend opens it in a browser, picks up a controller, and is Player 2 on your console. This is what happens in between.</summary>
+    <summary>You send a link, and your friend is Player 2 on your console. This is what happens in between.</summary>
+  </entry>
+  <entry>
+    <id>https://phantomptr.com/blog/2026-in-review</id>
+    <title>2026 in review</title>
+    <link href="https://phantomptr.com/blog/2026-in-review" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <category term="note" />
+    <summary>One project in January, five in December.</summary>
   </entry>
   <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35</id>
@@ -246,14 +238,6 @@
     <updated>2026-12-21T00:53:06Z</updated>
     <category term="ps5upload" />
     <summary>Installs started on the PS5 itself now show in the app and the web UI (#1299)</summary>
-  </entry>
-  <entry>
-    <id>https://phantomptr.com/notes#three-months-by-the-numbers</id>
-    <title>Three months, by the numbers</title>
-    <link href="https://phantomptr.com/notes#three-months-by-the-numbers" />
-    <updated>2026-12-21T00:00:00Z</updated>
-    <category term="note" />
-    <summary>A snapshot, for the record.</summary>
   </entry>
   <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.33</id>

@@ -25,7 +25,7 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
-  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and posts" href="/feed.xml" />
   <link rel="author" href="/humans.txt" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -150,19 +150,16 @@
       <h2>What I took from it</h2>
       <ul>
         <li><strong>Put timers in before the first guess.</strong> I did it together with the second. Until then somebody else was doing big uploads for my guesses.</li>
-        <li><strong>Same number on different hardware is a clue.</strong> 5G and 10G at the same speed ruled out half the list for free.</li>
         <li><strong>A real bug is not always <em>the</em> bug.</strong> The nap was wrong. It was also not the problem.</li>
         <li><strong>Compare bytes moved with bytes needed.</strong> 73.6 for 64.6 says it all.</li>
-        <li><strong>Reading a file is not always front to back.</strong> Packages and zips keep things at the end. Don't let one jump turn off your read-ahead.</li>
       </ul>
-      <p>And thanks to both of them. Without people who test and send the logs, this feature would still be a guess.</p>
+      <p>And thank you, both. Without people who test and send the logs, this would still be a guess.</p>
 
       <h2>References</h2>
       <ul class="refs">
         <li><a href="https://github.com/phantomptr/ps5upload/issues/986">Issue #986</a>: the whole thread, every number and every wrong guess</li>
         <li><a href="https://github.com/phantomptr/ps5upload/blob/main/CHANGELOG.md">PS5Upload changelog</a>: 13.0.0 to 13.1.9</li>
         <li><a href="https://github.com/wujiezero/tom-ps5-usbnet">tom-ps5-usbnet by wujiezero</a>: the driver mine is adapted from (GPL-3.0), itself after Linux's r8152</li>
-        <li><a href="https://savannah.nongnu.org/projects/lwip/">lwIP</a>: the small network stack it runs on</li>
       </ul>
     </article>
     <p class="next">Next: <a href="/blog/how-long-is-a-press">How long is a button press?</a></p>

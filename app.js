@@ -322,8 +322,6 @@ const search = async () => {
       tools: t("nav.tools", "Tools"),
       blog: t("blog.heading", "Blog"),
       work: t("connect.title", "Work with me"),
-      notes: t("notes.heading", "Notes"),
-      now: t("nowpage.heading", "Now"),
       uses: t("uses.heading", "Uses"),
       guestbook: t("guest.title", "Guestbook"),
       daily: t("daily.btn", "Today's bug"),
@@ -485,20 +483,6 @@ const stars = (n) => `★ ${compact(n)}`;
 const REPOS = { ps5upload: "PS5Upload", ps4upload: "PS4Upload", ns2bench: "NS2Bench", ps5term: "PS5Term", ava1: "AVA1" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** "Next stop: 2M downloads": how far along the way to the next round number. */
-function showMilestone(n) {
-  const el = $("milestone");
-  if (!el || !n) return;
-  const step = n < 1e6 ? 1e5 : 5e5;
-  const goal = (Math.floor(n / step) + 1) * step;
-  $("milestone-bar").value = n / goal;
-  $("milestone-text").textContent = t("milestone", "Next stop: {goal} downloads. {left} to go.", {
-    goal: compact(goal),
-    left: new Intl.NumberFormat(lang).format(goal - n),
-  });
-  el.hidden = false;
-}
-
 /** Counts a figure up to its value once, the first time it is on screen. */
 function countUp(el, value) {
   if (reduceMotion || !("IntersectionObserver" in window)) return void (el.textContent = compact(value));
@@ -514,89 +498,6 @@ function countUp(el, value) {
     requestAnimationFrame(step);
   });
   io.observe(el);
-}
-
-/** Downloads a day for the last month, as bars. Under them: the last 7 days, or the bar under the pointer. */
-function showTrend(trend) {
-  const box = $("trend");
-  if (!box || !trend || trend.length < 7) return;
-  const num = new Intl.NumberFormat(lang);
-  const day = new Intl.DateTimeFormat(lang, { month: "short", day: "numeric", timeZone: "UTC" });
-  const max = Math.max(1, ...trend.map(([, n]) => n));
-  const week = trend.slice(-7).reduce((n, [, v]) => n + v, 0);
-  const rest = t("trend.week", "+{n} downloads in the last 7 days", { n: num.format(week) });
-  const bars = $("trend-bars");
-  const text = $("trend-text");
-  bars.setAttribute("aria-label", `${t("trend.label", "Downloads a day, last {days} days", { days: trend.length })}. ${rest}`);
-  bars.replaceChildren(
-    ...trend.map(([date, n]) => {
-      const bar = document.createElement("i");
-      bar.style.setProperty("--h", `${Math.max(3, (n / max) * 100)}%`);
-      bar.dataset.say = `${day.format(new Date(date))}: +${num.format(n)}`;
-      return bar;
-    }),
-  );
-  text.textContent = rest;
-  bars.addEventListener("pointerover", (e) => e.target.dataset.say && (text.textContent = e.target.dataset.say));
-  bars.addEventListener("pointerleave", () => (text.textContent = rest));
-  box.hidden = false;
-}
-
-/** The release calendar: a square a day, a column a week, darker the more was shipped. It goes
- *  back to the first release, or as far as fits; while that is a few weeks, the squares are big. */
-function showCalendar(calendar, generated) {
-  const box = $("cal");
-  if (!box || !calendar || !generated) return;
-  const DAY = 86400e3;
-  const [map, grid, months, text] = [$("cal-map"), $("cal-grid"), $("cal-months"), $("cal-text")];
-  const end = Date.parse(generated.slice(0, 10)); // the last day counted, in UTC like the days
-  const num = new Intl.NumberFormat(lang);
-  const date = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" });
-  const month = new Intl.DateTimeFormat(lang, { month: "short", timeZone: "UTC" });
-  const oldest = Date.parse(Object.keys(calendar).sort()[0] ?? generated.slice(0, 10));
-  const lastSunday = end - new Date(end).getUTCDay() * DAY;
-  const lived = Math.ceil((lastSunday - oldest) / (7 * DAY)) + 1; // weeks since the first release
-  let rest = "";
-  const draw = () => {
-    const room = parseFloat(getComputedStyle(box).width) - parseFloat(getComputedStyle(box).paddingLeft) * 2;
-    const weeks = Math.max(8, Math.min(lived, 53, Math.floor((room + 3) / 14))); // squares of 11px at least, 3px apart
-    const cell = Math.max(11, Math.min(20, Math.floor((room + 3) / weeks) - 3));
-    if (grid.dataset.drawn === `${weeks}:${cell}`) return;
-    grid.dataset.drawn = `${weeks}:${cell}`;
-    map.style.setProperty("--cell", `${cell}px`);
-    const first = lastSunday - (weeks - 1) * 7 * DAY;
-    const cells = [];
-    const labels = [];
-    let total = 0;
-    let days = 0;
-    for (let at = first, i = 0; at <= end; at += DAY, i++) {
-      const n = calendar[new Date(at).toISOString().slice(0, 10)] ?? 0;
-      total += n;
-      if (n) days++;
-      const cell = document.createElement("i");
-      cell.dataset.n = n >= 5 ? 4 : n >= 3 ? 3 : n;
-      cell.dataset.say = `${date.format(at)} · 🚀 ${num.format(n)}`;
-      cells.push(cell);
-      // A month is named over the first week that starts in it.
-      if (i % 7 === 0 && (i === 0 || new Date(at).getUTCMonth() !== new Date(at - 7 * DAY).getUTCMonth())) {
-        const label = document.createElement("span");
-        label.textContent = month.format(at);
-        label.style.gridColumnStart = i / 7 + 1;
-        labels.push(label);
-      }
-    }
-    if (labels[1] && labels[1].style.gridColumnStart - labels[0].style.gridColumnStart < 3) labels.shift(); // no room for both
-    grid.replaceChildren(...cells);
-    months.replaceChildren(...labels);
-    rest = t("cal.summary", "{n} releases in the last {weeks} weeks, on {days} different days.", { n: num.format(total), weeks: num.format(weeks), days: num.format(days) });
-    grid.setAttribute("aria-label", rest);
-    text.textContent = rest;
-  };
-  grid.addEventListener("pointerover", (e) => e.target.dataset.say && (text.textContent = e.target.dataset.say));
-  grid.addEventListener("pointerleave", () => (text.textContent = rest));
-  box.hidden = false;
-  draw();
-  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
 }
 
 /** Downloads of the apps by platform: one thin bar, and under it each part's name and share. */
@@ -683,8 +584,6 @@ ready.then(async () => {
       const el = $(`stat-${key}`);
       if (el && stats.totals[key]) countUp(el, stats.totals[key]);
     }
-    showMilestone(stats.totals.downloads);
-    showTrend(stats.trend);
     // The Discord server's members, and AVA1's downloads from crates.io (it has no installers).
     if ($("discord-count") && stats.community?.discord >= 100) $("discord-count").textContent = compact(stats.community.discord);
     if ($("crates-ava1") && stats.community?.crates >= 100) $("crates-ava1").textContent = `↓ ${compact(stats.community.crates)}`;
@@ -721,11 +620,7 @@ ready.then(async () => {
       }
       $("log").hidden = false;
     }
-    if ($("numbers")) {
-      $("numbers").hidden = false; // before the calendar is drawn: it measures its room
-      showCalendar(stats.calendar, stats.generated);
-      showPlatforms(stats.platforms);
-    }
+    showPlatforms(stats.platforms);
     showStatus(stats.status);
   }
   if (fresh || !$("projects-title")) return;
@@ -765,7 +660,7 @@ ready.then(() => {
   }
 });
 
-// "Last push: 3 hours ago, to ava1" under the projects, the time in the visitor's language.
+/** "3 hours ago", in the visitor's language. */
 const ago = (date) => {
   const s = Math.max(1, (Date.now() - date.getTime()) / 1000);
   const units = [["year", 31536000], ["month", 2592000], ["day", 86400], ["hour", 3600], ["minute", 60]];
@@ -776,42 +671,6 @@ const ago = (date) => {
   }
   return rtf.format(-1, "minute");
 };
-/** The newest public push, asked from GitHub at most once every ten minutes per tab. */
-async function lastPush() {
-  const KEY = "phantomptr.site.push";
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(KEY));
-    if (saved && Date.now() - saved.at < 600e3) return saved.push;
-  } catch {
-    /* no storage: ask */
-  }
-  const events = await api("users/phantomptr/events/public?per_page=30");
-  const e = events.find((x) => x.type === "PushEvent" && x.public);
-  const push = e ? { repo: e.repo.name, when: e.created_at } : null;
-  try {
-    sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), push }));
-  } catch {
-    /* fine */
-  }
-  return push;
-}
-ready.then(() => {
-  const el = $("activity");
-  if (!el) return;
-  lastPush()
-    .then((push) => {
-      if (!push) return;
-      const a = document.createElement("a");
-      a.href = `https://github.com/${push.repo}`;
-      a.textContent = push.repo.replace(/^phantomptr\//, "");
-      // "Last push: {when}, to {repo}." with the repo as a link.
-      const [before, after] = t("activity.push", "Last push: {when}, to {repo}.", { when: ago(new Date(push.when)) }).split("{repo}");
-      el.replaceChildren(before, a, after ?? "");
-      el.hidden = false;
-    })
-    .catch(() => {});
-});
-
 // The terminal: a button in the corner, or "/" anywhere. Its code (shell.js) loads on first use.
 // `line` is a command to run in it straight away (the footer's trophies open it with "trophies").
 const shellWords = () => ({
@@ -819,7 +678,7 @@ const shellWords = () => ({
   how: t("shell.how", "Press a button below, or type a command. Nothing you do here can break anything."),
   me: t("shell.me", "About me"),
   projects: t("projects.title", "Projects"),
-  numbers: t("numbers.title", "By the numbers"),
+  numbers: t("shell.numbers", "Numbers"),
   daily: t("daily.btn", "Today's bug"),
   play: t("shell.play", "Play a game"),
   contact: t("shell.contact", "Contact"),
@@ -1080,73 +939,6 @@ if ($("find")) {
     );
     task.scrollIntoView({ block: "nearest" });
   });
-}
-
-// The map under the projects: who uses what, and which console it talks to. Pick a box and the
-// rest steps back. The wires are drawn between the boxes wherever the layout has put them.
-{
-  const grid = $("map-grid");
-  if (grid) {
-    // "from to", and what the wire is called where it has a name: AVA1 is the wire itself.
-    const WIRES = ["you ps5upload", "you ps4upload", "you ps5term", "you ns2bench", "friends ps5upload", "agents ns2bench", "ps5upload ps5 AVA1", "ps4upload ps4 AVA1", "ps5term ps5", "ns2bench switch2"].map((w) => w.split(" "));
-    const SVG = "http://www.w3.org/2000/svg";
-    const wires = $("map-wires");
-    const nodes = [...grid.querySelectorAll("[data-node]")];
-    const node = (id) => nodes.find((n) => n.dataset.node === id);
-    let pinned = null; // chosen with a click
-    let shown = null; // under the pointer or the focus, or the pinned one
-    const paint = () => {
-      const near = new Set(shown ? [shown, ...WIRES.filter(([a, b]) => a === shown || b === shown).flat()] : []);
-      grid.classList.toggle("picking", Boolean(shown));
-      for (const n of nodes) {
-        n.classList.toggle("lit", near.has(n.dataset.node));
-        if (n.tagName === "BUTTON") n.setAttribute("aria-pressed", String(n.dataset.node === pinned));
-      }
-      for (const wire of wires.children) wire.classList.toggle("lit", wire.dataset.ends.split(" ").includes(shown));
-    };
-    const draw = () => {
-      const box = grid.getBoundingClientRect();
-      wires.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
-      wires.replaceChildren();
-      for (const [a, b, label] of WIRES) {
-        const [from, to] = [node(a).getBoundingClientRect(), node(b).getBoundingClientRect()];
-        const forward = from.left < to.left; // right-to-left pages have the columns the other way
-        const [x1, x2] = [(forward ? from.right : from.left) - box.left, (forward ? to.left : to.right) - box.left];
-        const [y1, y2] = [from.top + from.height / 2 - box.top, to.top + to.height / 2 - box.top];
-        const mid = (x1 + x2) / 2;
-        const path = document.createElementNS(SVG, "path");
-        path.setAttribute("d", `M${x1} ${y1}C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`);
-        path.dataset.ends = `${a} ${b}`;
-        wires.append(path);
-        if (!label || Math.abs(x2 - x1) < 60) continue; // on a phone there is no room for the name
-        const text = document.createElementNS(SVG, "text");
-        text.textContent = label;
-        text.setAttribute("x", mid);
-        text.setAttribute("y", (y1 + y2) / 2 + 4);
-        text.dataset.ends = `${a} ${b}`;
-        wires.append(text);
-      }
-      paint();
-    };
-    const show = (id) => {
-      shown = id ?? pinned;
-      paint();
-    };
-    grid.addEventListener("pointerover", (e) => show(e.target.closest("[data-node]")?.dataset.node));
-    grid.addEventListener("pointerleave", () => show(null));
-    grid.addEventListener("focusin", (e) => show(e.target.closest("[data-node]")?.dataset.node));
-    grid.addEventListener("focusout", () => show(null));
-    grid.addEventListener("click", (e) => {
-      const button = e.target.closest("button[data-node]");
-      if (!button) return; // a project's box is a link to its card
-      pinned = pinned === button.dataset.node ? null : button.dataset.node;
-      show(null);
-    });
-    ready.then(() => {
-      draw();
-      if ("ResizeObserver" in window) new ResizeObserver(draw).observe(grid);
-    });
-  }
 }
 
 // The guestbook: the lines people left (data/guestbook.json, which only holds what was read and

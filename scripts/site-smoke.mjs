@@ -88,7 +88,7 @@ async function look(path, lang, width, scheme) {
     fail(`${state.over}px wider than the window: ${who}`);
   }
   if (!state.h1) fail("no heading");
-  if ((path === "/" || path === "/now") && !(await page.locator("#log-list li").count())) fail("no releases in the list");
+  if (path === "/" && !(await page.locator("#log-list li").count())) fail("no releases in the list");
   if (path === "/" && !/\d/.test(await page.locator("#stat-downloads").textContent())) fail("no downloads figure");
   const { violations } = await new AxeBuilder({ page }).analyze();
   for (const v of violations.filter((x) => ["serious", "critical"].includes(x.impact))) fail(`axe ${v.id} (${v.impact}): ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
@@ -153,7 +153,7 @@ async function useFinder() {
 
 /** Search: everything is in it, in the visitor's language too, and Enter goes there. */
 async function useSearch() {
-  const page = await open("/now");
+  const page = await open("/uses");
   await page.keyboard.press("Control+k");
   const input = page.locator("dialog.search input");
   await input.waitFor({ timeout: 5000 });
@@ -225,7 +225,7 @@ async function useCity() {
 
 const jobs = [useTerminal, useFinder, useSearch, useArcade, useCity];
 const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^index\.html$/, "").replace(/\.html$/, "")}`);
-for (const path of ["/", "/now", "/uses", "/notes", "/play", "/tools", "/nowhere", ...posts]) {
+for (const path of ["/", "/uses", "/play", "/tools", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
 }
 try {

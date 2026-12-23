@@ -25,7 +25,7 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
-  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and posts" href="/feed.xml" />
   <link rel="author" href="/humans.txt" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -84,7 +84,7 @@
       <h1>Inside AVA1: lanes, a journal, and not lying about it</h1>
       <p class="lead">How AVA1 decides how many connections to use, and why the console is careful about the word "done".</p>
 
-      <p>I wrote a <a href="/notes#why-ava1">short note about why AVA1 exists</a>. This is the longer one, with how it works. AVA1 is what PS5Upload and PS4Upload use to send files to the console.</p>
+      <p>Sending a game to a console sounds easy: open a connection, write bytes. Then the Wi-Fi drops at 80 GB, or the game is thousands of tiny files, or the drive is slower than the network. AVA1 is what PS5Upload and PS4Upload use for this.</p>
 
       <h2>How many connections?</h2>
       <p>More connections is faster, until it is not. On some links the second one helps a lot. On others it only makes them fight. PS5Upload used to have a setting for it, and nobody can know the right answer, me included. So 6.0 removed the setting and measures instead.</p>
@@ -143,38 +143,19 @@
         <figcaption>Two PS5s on gigabit. The game is 7 GiB in 1,018 files. Resume is after the console's side was killed. A bar ends in the middle of its range.</figcaption>
       </figure>
 
-      <figure class="fig">
-        <table class="bars">
-          <caption>2,000 tiny files, in files per second</caption>
-          <thead class="sr"><tr><th scope="col">Test</th><td></td><th scope="col">Files per second</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">To USB, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">446</td></tr>
-            <tr class="dim"><th scope="row">To USB, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="74.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">330</td></tr>
-            <tr><th scope="row">To internal, 6.0</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="47.9%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">192–235</td></tr>
-            <tr class="dim"><th scope="row">To internal, 5.41</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="65.8%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">260–327</td></tr>
-          </tbody>
-        </table>
-        <figcaption>The last pair is the wrong way around. Tiny files are where careful flushing costs the most.</figcaption>
-      </figure>
-      <p>So: real games and resuming got better, one big file is about the same, and tiny files to the internal drive got slower. I put that in the release notes as a known limitation, and later AVA1 got a way to put many small files into one log first and flush them together. I have no clean before and after for that on a PS5, so no chart.</p>
+      <p>Real games and resuming got better, one big file is about the same. And thousands of tiny files to the internal drive got <em>slower</em>, because flushing each one properly costs time. It was in the release notes as a known limitation.</p>
 
       <h2>Tricks from a console that bites</h2>
       <ul>
         <li><strong>Never rename across drives.</strong> On Linux you get an error, <code>EXDEV</code>, and you copy instead. On the PS5 the whole console went down. Now the code looks at both sides first and never even asks. This one is in the spec, as an error code of its own.</li>
         <li><strong>Reserve the space, close the file, open it again.</strong> On some consoles a big copy to an exFAT drive dropped from 300 to 23 MB/s when it was written through the same handle that reserved the space. <a href="https://github.com/phantomptr/ps5upload/issues/1049">Maxym77 found this one</a>. I could never make it happen on mine.</li>
-        <li><strong>Rename is your friend on the same drive.</strong> Write to a temporary name, flush, rename. Nobody ever sees half a file.</li>
-        <li><strong>Write the crypto rules down.</strong> With ChaCha20-Poly1305, one key and one counter may never be used twice. There is a page in the repo that only checks that, line by line.</li>
         <li><strong>Do it twice.</strong> One implementation in Rust, one in C, tested against each other. When they disagree, at least one of them is wrong, and I find out before you do.</li>
       </ul>
 
       <h2>References</h2>
       <ul class="refs">
         <li><a href="https://github.com/phantomptr/ava1/blob/main/spec/SPEC.md">The AVA1 spec</a>: lanes in §9, the journal in §14, the governor in §16</li>
-        <li><a href="https://github.com/phantomptr/ava1/blob/main/spec/AUDIT-nonce.md">The nonce audit</a>: the page about never using a counter twice</li>
         <li><a href="https://github.com/phantomptr/ps5upload/blob/main/CHANGELOG.md">PS5Upload changelog</a>: 6.0 for the numbers, 3.3.21 for the rename</li>
-        <li><a href="https://noiseprotocol.org/noise.html">The Noise Protocol Framework</a>: the handshake (XX)</li>
-        <li><a href="https://datatracker.ietf.org/doc/html/rfc8439">RFC 8439</a>: ChaCha20-Poly1305</li>
-        <li><a href="https://datatracker.ietf.org/doc/draft-irtf-cfrg-cpace/">CPace</a>: pairing with a short code</li>
         <li><a href="https://www.man7.org/linux/man-pages/man2/rename.2.html">rename(2)</a>: what EXDEV should look like</li>
       </ul>
     </article>

@@ -33,7 +33,7 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
-  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and posts" href="/feed.xml" />
   <link rel="alternate" type="text/markdown" title="For AI agents" href="/llms.txt" />
   <link rel="author" href="/humans.txt" />
   <link rel="alternate" type="application/atom+xml" title="PS5Upload releases" href="https://github.com/phantomptr/ps5upload/releases.atom" />
@@ -199,13 +199,7 @@
         <img class="avatar" src="assets/avatar.webp" alt="PhantomPtr" width="112" height="112" decoding="async" fetchpriority="high" />
         <h1>PhantomPtr</h1>
         <p class="tagline"><span id="tagline" data-i18n="tagline.0">Works until it doesn't.</span><span class="cursor" aria-hidden="true"></span></p>
-        <p class="bio" data-i18n="bio">
-          Hi, I'm a <strong>full stack software engineer</strong> who likes shipping things people
-          actually use. Lately I'm deep in my <strong>vibe coding</strong> era: a new journey of building
-          with AI in fast cycles of idea, prototype, break, fix, ship, repeat. I take on challenges that
-          stretch what I know, turn them into projects, and try to leave behind good software and real
-          solutions.
-        </p>
+        <p class="bio" data-i18n="bio">Hi, I'm a <strong>full stack software engineer</strong>. I make free, open-source tools for game consoles, mostly by <strong>vibe coding</strong> with AI: idea, prototype, break, fix, ship, repeat.</p>
         <div class="coffee">
           <a class="btn primary hero-btn" href="#find" data-i18n="hero.find">Find the right app</a>
           <a class="btn coffee-btn" href="https://ko-fi.com/B0B81S0WUA" data-i18n="coffee.btn" data-i18n-attr="title:coffee.title" title="Everything here is free. A coffee for me, or tokens for the AI that writes the code, keeps it going.">☕ Coffee or tokens</a>
@@ -240,28 +234,13 @@
             UndefinedLab<span class="count" id="discord-count"></span>
           </a>
         </nav>
-        <div class="milestone" id="milestone" hidden>
-          <progress id="milestone-bar" max="1" value="0" aria-labelledby="milestone-text"></progress>
-          <p id="milestone-text"></p>
+        <div class="platforms" id="platforms" hidden>
+          <p class="platforms-label" data-i18n="platforms.label">App downloads, by platform</p>
+          <div class="platforms-bar" id="platforms-bar" aria-hidden="true"></div>
+          <ul class="platforms-key" id="platforms-key"></ul>
         </div>
-        <div class="trend" id="trend" hidden>
-          <div class="trend-bars" id="trend-bars" role="img"></div>
-          <p id="trend-text"></p>
-        </div>
-        <ul class="chips" data-i18n-attr="aria-label:chips.label" aria-label="Currently">
-          <li data-i18n="chips.stack">🧑‍💻 Full stack</li>
-          <li data-i18n="chips.vibe">🤖 Vibe coding with AI</li>
-          <li data-i18n="chips.loops">⚡ Fast build→learn→ship loops</li>
-          <li data-i18n="chips.oss">🧩 Open source</li>
-          <li data-i18n="chips.works">🫠 Works until it doesn't</li>
-        </ul>
         <p class="rooms-now" id="rooms-now" hidden><a href="https://ps5upload.phantomptr.com/rooms/"></a></p>
-        <p class="now">
-          <a href="/now"><strong data-i18n="now.label">Now:</strong></a>
-          <span data-i18n="now.text">working on every project at once, and learning how to build in the AI era.</span>
-          <a href="#connect-title" class="muted" data-i18n="now.link">Hiring, or want to work together?</a>
-        </p>
-      </div>
+    </div>
 
     <section aria-labelledby="projects-title">
       <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
@@ -302,9 +281,7 @@
             <img src="assets/shots/ps5upload-light.webp" srcset="assets/shots/ps5upload-light-640.webp 640w, assets/shots/ps5upload-light-1280.webp 1280w, assets/shots/ps5upload-light.webp 1920w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" data-i18n-attr="alt:alt.play" alt="Play: a PS5 game streamed into PS5Upload on a computer, with its controls bar." width="1920" height="1200" loading="lazy" decoding="async" />
           </picture>
         </a>
-        <p data-i18n="ps5upload.text">
-          PS5Upload streams your PS5 to your computer, phone or browser, lets friends join your game from a link, and manages the console from there: play, install, move games and saves, all in one app. Free and open source for macOS, Windows, Linux, Android, iPhone and Docker.
-        </p>
+        <p data-i18n="ps5upload.text">Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5.</p>
         <div class="actions">
           <a class="btn primary" href="https://ps5upload.phantomptr.com/" data-site="ps5upload" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ps5upload" data-i18n="projects.source">Source on GitHub</a>
@@ -330,9 +307,7 @@
             <img src="assets/shots/ps4upload-light.webp" srcset="assets/shots/ps4upload-light-640.webp 640w, assets/shots/ps4upload-light-1280.webp 1280w, assets/shots/ps4upload-light.webp 1600w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" data-i18n-attr="alt:alt.ps4home" alt="Home: the PS4 is connected, with its temperatures, free space and the games installed lately." width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
         </a>
-        <p data-i18n="ps4upload.text">
-          The PS4 sibling of PS5Upload: send games, apps and homebrew to a jailbroken PS4, with uploads that pick up where they stopped, and manage its packages, games, files and saves from your computer, phone or browser. An early version, tested on a PS4 Pro with firmware 9.00 so far. Free and open source.
-        </p>
+        <p data-i18n="ps4upload.text">The PS4 sibling of PS5Upload: send games and files, install them, and manage the console from your computer, phone or browser. Still young, tested on one PS4 Pro so far. Needs a jailbroken PS4.</p>
         <div class="actions">
           <a class="btn primary" href="https://ps4upload.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ps4upload" data-i18n="projects.source">Source on GitHub</a>
@@ -357,12 +332,7 @@
             <img src="assets/shots/ns2bench-light.webp" srcset="assets/shots/ns2bench-light-640.webp 640w, assets/shots/ns2bench-light-1280.webp 1280w, assets/shots/ns2bench-light.webp 1600w" sizes="(min-width: 1100px) min(30vw, 380px), (min-width: 760px) 46vw, 92vw" data-i18n-attr="alt:alt.ns2bench" alt="NS2Bench showing the console's HOME menu with on-screen Joy-Con, the Driving and Video panels and logs" width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
         </a>
-        <p data-i18n="ns2bench.text">
-          See, hear and drive a Nintendo Switch 2 from your computer, by hand or by AI agents.
-          Live video and sound from a capture card, keyboard, mouse and gamepad input through a
-          small USB input device, an MCP server and an HTTP API for agents, and repeatable tests,
-          while the console stays offline. For macOS, Windows and Linux.
-        </p>
+        <p data-i18n="ns2bench.text">See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller.</p>
         <div class="actions">
           <a class="btn primary" href="https://ns2bench.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ns2bench" data-i18n="projects.source">Source on GitHub</a>
@@ -384,11 +354,7 @@
         <a class="shot" href="https://ps5term.phantomptr.com/" tabindex="-1">
           <img src="assets/shots/ps5term.webp" srcset="assets/shots/ps5term-640.webp 640w, assets/shots/ps5term-1280.webp 1280w, assets/shots/ps5term.webp 1920w" sizes="(min-width: 1100px) min(30vw, 380px), (min-width: 760px) 46vw, 92vw" data-i18n-attr="alt:alt.shell" alt="PS5Term on a PS5: a Linux shell running uname, free, curl over HTTPS and df." width="1920" height="1080" loading="lazy" decoding="async" />
         </a>
-        <p data-i18n="ps5term.text">
-          A terminal for a jailbroken PS5, right on the console's screen: a native shell for the
-          PS5's own files, a real Linux shell with curl, nano, tmux and htop, and SSH and SFTP
-          from your computer. Works with a keyboard, a mouse or a controller alone.
-        </p>
+        <p data-i18n="ps5term.text">A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5.</p>
         <div class="actions">
           <a class="btn primary" href="https://ps5term.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ps5term" data-i18n="projects.source">Source on GitHub</a>
@@ -408,13 +374,7 @@
             </p>
           </div>
         </div>
-        <p data-i18n="ava1.text">
-          A fast, encrypted, resumable file-transfer protocol, designed for sending files to a
-          PS5 and built for any two devices: parallel lanes that adapt to whatever is slowest,
-          pick-up-where-it-stopped resume, and every file verified with BLAKE3. A written spec,
-          test vectors, and matching Rust and C implementations. It carries every transfer in
-          PS5Upload and PS4Upload.
-        </p>
+        <p data-i18n="ava1.text">The file transfer inside PS5Upload and PS4Upload, as a library for Rust and C. Fast, encrypted, and when the connection drops it goes on where it stopped.</p>
         <div class="lanes" id="lanes" hidden>
           <div class="lanes-blocks" id="lanes-blocks" aria-hidden="true"></div>
           <div class="lanes-foot">
@@ -434,32 +394,8 @@
         </div>
       </article>
 
-      <div class="card map" id="map">
-        <p class="map-lead" data-i18n="map.lead">What's on your desk? Pick anything to see what goes with it.</p>
-        <div class="map-grid" id="map-grid">
-          <svg class="map-wires" id="map-wires" aria-hidden="true"></svg>
-          <div class="map-col">
-            <button type="button" class="map-node" data-node="you" data-i18n="map.you">💻 You</button>
-            <button type="button" class="map-node" data-node="friends" data-i18n="map.friends">🎮 Friends</button>
-            <button type="button" class="map-node" data-node="agents" data-i18n="map.agents">🤖 AI agents</button>
-          </div>
-          <div class="map-col">
-            <a class="map-node" href="#ps5upload" data-node="ps5upload"><img src="assets/ps5upload.png" alt="" width="20" height="20" />PS5Upload</a>
-            <a class="map-node" href="#ps4upload" data-node="ps4upload"><img src="assets/ps4upload.svg" alt="" width="20" height="20" />PS4Upload</a>
-            <a class="map-node" href="#ps5term" data-node="ps5term"><img src="assets/ps5term.svg" alt="" width="20" height="20" />PS5Term</a>
-            <a class="map-node" href="#ns2bench" data-node="ns2bench"><img src="assets/ns2bench.svg" alt="" width="20" height="20" />NS2Bench</a>
-          </div>
-          <div class="map-col">
-            <button type="button" class="map-node" data-node="ps5">PS5</button>
-            <button type="button" class="map-node" data-node="ps4">PS4</button>
-            <button type="button" class="map-node" data-node="switch2">Switch 2</button>
-          </div>
-        </div>
-      </div>
 
       </div>
-
-      <p class="activity" id="activity" hidden></p>
     </section>
 
     <section aria-labelledby="more-title">
@@ -480,27 +416,6 @@
           <h3 data-i18n="blog.heading">Blog</h3>
           <p data-i18n="blog.tagline">What I built, what broke, and what I measured.</p>
         </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="numbers-title" id="numbers" hidden>
-      <h2 id="numbers-title" data-i18n="numbers.title">By the numbers</h2>
-      <div class="numbers">
-      <div class="cal card" id="cal" hidden>
-        <div class="cal-map" id="cal-map">
-          <div class="cal-months" id="cal-months" aria-hidden="true"></div>
-          <div class="cal-grid" id="cal-grid" role="img"></div>
-        </div>
-        <div class="cal-foot">
-          <p id="cal-text"></p>
-          <p class="cal-key" aria-hidden="true"><span data-i18n="cal.less">Less</span><i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><span data-i18n="cal.more">More</span></p>
-        </div>
-      </div>
-      <div class="card platforms" id="platforms" hidden>
-        <p class="platforms-label" data-i18n="platforms.label">App downloads, by platform</p>
-        <div class="platforms-bar" id="platforms-bar" aria-hidden="true"></div>
-        <ul class="platforms-key" id="platforms-key"></ul>
-      </div>
       </div>
     </section>
 
@@ -528,7 +443,7 @@
           <a class="btn primary" id="email" href="#connect-title" data-u="phantomptr" data-d="gmail.com" data-i18n="connect.email">✉️ Email me</a>
           <a class="btn" href="https://x.com/phantomptr" data-i18n="connect.x">DM on X</a>
           <a class="btn" href="https://github.com/phantomptr" data-i18n="connect.github">My GitHub</a>
-          <a class="story" href="/blog/" data-i18n="connect.stories">How I work, in five stories</a>
+          <a class="btn" href="/blog/" data-i18n="blog.heading">Blog</a>
         </div>
         <p class="fine left" data-i18n="connect.fine">
           A couple of lines about you and what you need is plenty. I usually reply within a day or
@@ -552,10 +467,9 @@
 
     <footer class="foot">
       <span>© <span id="year">2026</span> PhantomPtr</span>
-      <span class="foot-links"><a href="/now" data-i18n="nowpage.heading">Now</a> · <a href="/uses" data-i18n="uses.heading">Uses</a> · <a href="/blog/" data-i18n="blog.heading">Blog</a> · <a href="/notes" data-i18n="notes.heading">Notes</a> · <a href="/feed.xml" type="application/atom+xml">RSS</a></span>
+      <span class="foot-links"><a href="/uses" data-i18n="uses.heading">Uses</a> · <a href="/blog/" data-i18n="blog.heading">Blog</a> · <a href="/feed.xml" type="application/atom+xml">RSS</a></span>
       <span class="muted" data-i18n="foot.built">Built with caffeine, tokens, and a healthy fear of <code>undefined</code>.</span>
       <span class="muted shell-hint" data-i18n="shell.hint">Press <kbd>/</kbd> for a terminal.</span>
-      <span class="muted" data-i18n="curl.hint">Or from your own terminal: <code>curl -L phantomptr.com/hi</code></span>
       <span class="muted" data-i18n="foot.privacy">This site sets no cookies. It counts page visits anonymously on our own server (no personal data, no tracking).</span>
       <span class="muted" id="status" hidden></span>
       <button class="trophies" type="button" id="daily" hidden><span aria-hidden="true">🐛</span><span data-i18n="daily.btn">Today's bug</span><span id="daily-done" hidden>✓</span></button>

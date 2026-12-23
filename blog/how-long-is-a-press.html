@@ -25,7 +25,7 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
-  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and posts" href="/feed.xml" />
   <link rel="author" href="/humans.txt" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -129,17 +129,6 @@
       <h2>Where the time goes</h2>
       <p>From sending a press to seeing it on the capture card takes 126 ms (the median). My part, computer to board, is about 3 ms of that. The rest is the console drawing the next picture and the capture card handing it over.</p>
 
-      <figure class="fig">
-        <table class="bars">
-          <caption>One press, from the computer to the picture, in ms</caption>
-          <thead class="sr"><tr><th scope="col">Part</th><td></td><th scope="col">ms</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Computer to board</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="2.4%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">3</td></tr>
-            <tr><th scope="row">Console and capture card</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="97.6%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">123</td></tr>
-          </tbody>
-        </table>
-        <figcaption>Median, on my setup. A different capture card will give a different number.</figcaption>
-      </figure>
       <p>This was good to know. I could spend a month to make my 3 ms into 2, and nobody would see it.</p>
 
       <h2>Tricks</h2>
@@ -147,15 +136,11 @@
         <li><strong>Don't sleep, look.</strong> "Press A, wait 2 seconds" breaks the day a menu is slow. Wait for the screen to change, or for a text to show up: <code>ns2bench wait-text "Airplane Mode" --timeout 10</code>.</li>
         <li><strong>If it works 3 times out of 4, it is broken.</strong> Find the edge, then stay well away from it.</li>
         <li><strong>Let go when the line drops.</strong> If the connection dies while a button is down, the board has to release it by itself. Otherwise your character keeps walking.</li>
-        <li><strong>Sticks have an edge too.</strong> Menus react to the left stick from about 70% tilt. Half way does nothing.</li>
-        <li><strong>Keep the last 30 seconds.</strong> When something fails at night, a clip of the moment before is worth more than any log.</li>
       </ul>
-      <p>Can JavaScript do the hands part, without a board? I looked into it. No: a browser can talk to USB devices, but it can't <em>be</em> one. The notes are linked below.</p>
 
       <h2>References</h2>
       <ul class="refs">
         <li><a href="https://github.com/phantomptr/ns2bench/blob/main/docs/REFERENCE.md">NS2Bench reference</a>: the calibration table, the latency and the API</li>
-        <li><a href="https://github.com/phantomptr/ns2bench/blob/main/docs/research/javascript-input.md">JavaScript as an input device</a>: my notes on why not</li>
         <li><a href="https://github.com/OpenStickCommunity/GP2040-CE">GP2040-CE</a>: where the Switch 2 Pro Controller descriptors come from (MIT)</li>
         <li><a href="https://github.com/ndeadly/switch2_controller_research">switch2_controller_research by ndeadly</a>: notes on how the controller talks</li>
       </ul>

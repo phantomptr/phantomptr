@@ -25,7 +25,7 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
-  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and posts" href="/feed.xml" />
   <link rel="author" href="/humans.txt" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -123,9 +123,7 @@
         <li><strong>You can't just search for the bytes.</strong> <code>syscall</code> is two bytes, <code>0F 05</code>. The same two bytes can sit in the middle of another instruction. You have to know how long every instruction is and walk one by one.</li>
         <li><strong>The jump does not fit.</strong> Two bytes is too small for a jump that goes far. So one or two neighbours have to move out of the way, and they have to still work in their new place.</li>
         <li><strong>Signals are not reliable after a fork.</strong> About one time in ten, the first signal just ended the process. That is why it uses jumps and not traps. Child processes ask for their signals at each system call instead.</li>
-        <li><strong>Memory pages are 16 KiB.</strong> Linux programs for a PC think they are 4.</li>
         <li><strong>One missing function and nothing starts.</strong> No error, no message. Some functions are in the SDK but not on the console. So most calls go by number, not by name.</li>
-        <li><strong>No symbolic links on <code>/data</code>.</strong> And a Linux system is full of them. They are kept as small files and shown to the program as links.</li>
       </ul>
 
       <h2>So which one?</h2>
@@ -137,8 +135,6 @@
         <li><a href="https://github.com/phantomptr/ps5term/blob/main/docs/SUBSYSTEM.md">The built-in Linux</a>: network, storage and limits</li>
         <li><a href="https://bellard.org/tinyemu/">TinyEMU by Fabrice Bellard</a>: the emulator (MIT)</li>
         <li><a href="https://man7.org/linux/man-pages/man2/syscall.2.html">syscall(2)</a>: which register holds what</li>
-        <li><a href="https://github.com/freebsd/freebsd-src/blob/main/sys/kern/syscalls.master">FreeBSD's system call list</a>: the other set of numbers</li>
-        <li><a href="https://github.com/torvalds/linux/blob/master/arch/x86/entry/syscalls/syscall_64.tbl">Linux's list for x86-64</a>: to compare</li>
       </ul>
     </article>
     <p class="next">Next: <a href="/blog/ps4-in-a-day">A PS4 app in a day, and the part that took longer</a></p>

@@ -8,7 +8,7 @@
 //   data/history.json  one row a day: [when, downloads, stars]; the trend is made from it
 //   hi                 the site as a terminal card:  curl -L phantomptr.com/hi
 //   llms.txt           the site for AI agents (llmstxt.org)
-//   feed.xml           every project's releases, the notes of notes.html and the posts of blog/, in one Atom feed
+//   feed.xml           every project's releases, and the posts of blog/, in one Atom feed
 //   index.html         the three figures in its HTML, for readers without JavaScript
 //   README.md          the lines between <!-- stats:start --> and <!-- stats:end -->
 //
@@ -117,11 +117,12 @@ shipped.sort((a, b) => b.at.localeCompare(a.at));
   write("data/releases.json", `${JSON.stringify({ projects: names, releases: list })}\n`);
 }
 
-// The two newest of each project, so one that ships daily does not fill the list.
+// The newest of each project, so one that ships daily does not fill the list.
 const seen = {};
 const log = shipped
-  .filter((r) => (seen[r.repo] = (seen[r.repo] ?? 0) + 1) <= 2)
-  .slice(0, 6)
+  .filter((r) => r.repo !== "ava1") // a library: its notes are for who builds with it
+  .filter((r) => (seen[r.repo] = (seen[r.repo] ?? 0) + 1) <= 1)
+  .slice(0, 4)
   .map(({ repo, tag, at, url, notes }) => ({ repo, tag, at, url, note: gist(notes) }));
 
 /** What a release was about, in its own words: the first bold line of its notes ("- **Play no
@@ -263,12 +264,10 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 
 ## More
 
-- [Now](${SITE}/now): what PhantomPtr is working on these days
 - [Uses](${SITE}/uses): the consoles, computers, phones and AI models in use
 - [Play](${SITE}/play): six small games and a trophy cabinet
 - [Tools](${SITE}/tools): how long a transfer takes, whether a downloaded file is the real one (SHA-256 against the GitHub releases), whether the sites are up
 - [Blog](${SITE}/blog/): longer posts about the projects: what broke, how it was fixed, with measurements and sources
-- [Notes](${SITE}/notes): short posts
 
 ## Machine-readable
 
@@ -278,7 +277,7 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
 `,
 );
 
-// feed.xml: the 30 newest releases of all the projects, and the 10 newest notes and blog posts.
+// feed.xml: the 30 newest releases of all the projects, and the 10 newest blog posts.
 {
   const x = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   // XML 1.0 has no place for most control characters, and release notes are pasted text.
@@ -305,7 +304,7 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
   </entry>`;
     return { at: r.at, xml };
   });
-  // The notes and the posts: each <article> of notes.html and blog/index.html, with its first paragraph as the summary. The words
+  // The posts: each <article> of blog/index.html, with its first paragraph as the summary. The words
   // are HTML already, so only the tags are taken out and the rest is escaped once.
   const words = (html) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
   const written = (page, to) => [...read(page).matchAll(/<article class="card note" id="([^"]+)">([\s\S]*?)<\/article>/g)].slice(0, 10).map(([, id, html]) => {
@@ -321,14 +320,14 @@ ${plain("connect.lead")} Full-time roles, founding or early engineer at a startu
   </entry>`;
     return { at, xml };
   });
-  const notes = [...written("blog/index.html", "/blog/"), ...written("notes.html", "/notes#")];
+  const notes = [...written("blog/index.html", "/blog/")];
   const entries = [...releases, ...notes].sort((a, b) => b.at.localeCompare(a.at));
   write(
     "feed.xml",
     `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>${SITE}/feed.xml</id>
-  <title>PhantomPtr: releases and notes</title>
+  <title>PhantomPtr: releases and posts</title>
   <subtitle>Releases of ${Object.values(PROJECTS).map((p) => p.name).join(", ")}, and short posts</subtitle>
   <link href="${SITE}/" />
   <link rel="self" href="${SITE}/feed.xml" />

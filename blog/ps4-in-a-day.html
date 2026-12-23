@@ -25,7 +25,7 @@
   <script>
     try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
   </script>
-  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and posts" href="/feed.xml" />
   <link rel="author" href="/humans.txt" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -88,26 +88,8 @@
       <p>I still think that is right. So PS4Upload is not a mode in PS5Upload. It is its own app, with its own repository.</p>
 
       <h2>The fast part</h2>
-      <p>The repository starts on December 7. The next day has 58 commits.</p>
 
-      <figure class="fig">
-        <table class="bars">
-          <caption>Commits to PS4Upload, by day</caption>
-          <thead class="sr"><tr><th scope="col">Day</th><td></td><th scope="col">Commits</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">December 7</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="27.6%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">16</td></tr>
-            <tr><th scope="row">December 8</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">58</td></tr>
-            <tr><th scope="row">December 9</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="48.3%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">28</td></tr>
-            <tr><th scope="row">December 10</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="19.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">11</td></tr>
-            <tr><th scope="row">December 11</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="19.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">11</td></tr>
-            <tr><th scope="row">December 12</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="13.8%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">8</td></tr>
-            <tr><th scope="row">December 13</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="3.4%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">2</td></tr>
-          </tbody>
-        </table>
-        <figcaption>The first week, on the main branch. Most of the 58 are whole pull requests, squashed into one commit each.</figcaption>
-      </figure>
-
-      <p>That only works because so little of it was new:</p>
+      <p>The repository starts on December 7. The next day has 58 commits. That only works because so little of it was new:</p>
       <ul>
         <li><strong>The transfer was done.</strong> <a href="/blog/inside-ava1">AVA1</a> has a C side that doesn't know what a PlayStation is. PS4Upload uses the same protocol, with the same method numbers.</li>
         <li><strong>The app was half done.</strong> The same kind of window, the same engine behind it, the same 21 languages.</li>
@@ -143,7 +125,6 @@
         <figcaption>The bug that came back after every update, until the PS4 restarted.</figcaption>
       </figure>
 
-      <p>I checked the fix on my PS4 Pro by starting the installer twice in one helper. On port 9090 itself I had not tried it when it went out, and the changelog says so.</p>
 
       <h2>Four seconds</h2>
       <p>Somebody else wrote that <a href="https://github.com/phantomptr/ps4upload/issues/191">the wait between two installs is too long</a>, also for tiny add-ons. I looked, and it was true: about four seconds for each one, no matter how small. The PS4 was done sooner. My app was slow to notice.</p>
@@ -153,14 +134,6 @@
       <p>I have one PS4. It is a Pro, on firmware 9.00. "Not tested on a PS4 yet" and "not tried on a PS4 yet" are on more than 90 lines of the changelog.</p>
       <p>It would look nicer without them. But if something doesn't work for you, it matters a lot if I ever saw it work. So I write it down. If you try one of them and tell me, I can take the line out.</p>
 
-      <h2>What I took from it</h2>
-      <ul>
-        <li><strong>A second product is the test of the first one.</strong> What moves over without a change was well separated. What doesn't, wasn't.</li>
-        <li><strong>Log before the step, not after.</strong> A log that stops tells you more than a log that says OK.</li>
-        <li><strong>Send something that does nothing first.</strong> It splits every problem in half.</li>
-        <li><strong>"Already running" is not always an error.</strong> Ask if it is good enough to use.</li>
-        <li><strong>Fast is only the start.</strong> One day for the app, and two weeks and 36 releases so far for the rest.</li>
-      </ul>
       <p>If you have a PS4 on another firmware and an evening to spare, <a href="https://github.com/phantomptr/ps4upload/issues">tell me what happens</a>. That is worth more than my next 58 commits.</p>
 
       <h2>References</h2>
@@ -171,7 +144,7 @@
         <li><a href="/blog/inside-ava1">Inside AVA1</a>: the part that didn't have to be written twice</li>
       </ul>
     </article>
-    <p class="next">Next: <a href="/blog/usb-adapter">A 10G adapter, stuck at 220 MB/s</a></p>
+    <p class="next">Next: <a href="/blog/how-a-friend-joins">How a friend ends up on your PS5</a></p>
     <div class="actions">
       <a class="btn primary" href="/blog/">All posts</a>
       <a class="btn" href="/">Homepage</a>

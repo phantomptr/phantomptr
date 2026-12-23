@@ -127,16 +127,11 @@ const num = (n) => new Intl.NumberFormat(ctx.lang).format(n);
 
 const FILES = {
   "about.txt": () => print(pageText(".bio", "Full stack software engineer. Works until it doesn't.")),
-  "now.txt": () => {
-    print(pageText(".now span", "Shipping."));
-    link("the longer version", `${location.origin}/now`);
-  },
   "contact.txt": () => COMMANDS.contact(),
   "uses.txt": () => link("what is on the desk", `${location.origin}/uses`),
   "blog.txt": () => link("what broke, and what it measured", `${location.origin}/blog/`),
   "arcade.txt": () => link("six small games", `${location.origin}/play`),
   "tools.txt": () => link("small things that answer one question", `${location.origin}/tools`),
-  "notes.txt": () => link("short posts", `${location.origin}/notes`),
   ".env": () => print("TOKENS=∞   # nice try", "dim"),
 };
 

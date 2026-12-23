@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-23T21:37:41.151Z",
+  "generated": "2026-12-23T21:49:19.268Z",
   "totals": {
     "stars": 1926,
-    "downloads": 1205922,
+    "downloads": 1206087,
     "releases": 429
   },
   "repos": {
     "ps5upload": {
       "stars": 1875,
       "forks": 128,
-      "downloads": 1196224,
+      "downloads": 1196386,
       "releases": 325,
       "latest": "v13.1.57"
     },
     "ps4upload": {
       "stars": 37,
       "forks": 4,
-      "downloads": 6031,
+      "downloads": 6033,
       "releases": 36,
       "latest": "v0.0.37"
     },
@@ -30,7 +30,7 @@
     "ps5term": {
       "stars": 4,
       "forks": 2,
-      "downloads": 1295,
+      "downloads": 1296,
       "releases": 8,
       "latest": "00.001.007"
     },
@@ -43,21 +43,21 @@
     }
   },
   "community": {
-    "discord": 1568,
+    "discord": 1569,
     "crates": 19405
   },
   "platforms": {
-    "windows": 659921,
-    "mac": 126587,
-    "linux": 134862,
-    "android": 153251,
-    "ios": 16351,
-    "console": 114686,
+    "windows": 660013,
+    "mac": 126601,
+    "linux": 134868,
+    "android": 153278,
+    "ios": 16353,
+    "console": 114710,
     "other": 264
   },
-  "checks": 1213857,
+  "checks": 1214009,
   "status": {
-    "checked": "2026-12-23T21:37:41.151Z",
+    "checked": "2026-12-23T21:49:19.268Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -82,13 +82,6 @@
       "note": "Your own keys and buttons"
     },
     {
-      "repo": "ps5term",
-      "tag": "00.001.006",
-      "at": "2026-12-23T18:30:11Z",
-      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.006",
-      "note": "Linux at full speed (experimental)"
-    },
-    {
       "repo": "ps4upload",
       "tag": "v0.0.37",
       "at": "2026-12-23T04:49:08Z",
@@ -96,18 +89,11 @@
       "note": "GoldHEN works on firmware 13.52 to 14.04 (#188, #190)"
     },
     {
-      "repo": "ava1",
-      "tag": "v1.0.23",
-      "at": "2026-12-23T03:14:23Z",
-      "url": "https://github.com/phantomptr/ava1/releases/tag/v1.0.23",
-      "note": "Shortening the job's journal left out the files that only the log was sure to hold"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v13.1.56",
-      "at": "2026-12-23T02:21:45Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.56",
-      "note": "Linux: the AppImage and the zip work again"
+      "repo": "ns2bench",
+      "tag": "v0.0.43",
+      "at": "2026-12-23T00:32:36Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.43",
+      "note": "Each console keeps its own card"
     }
   ],
   "recent": [
@@ -272,7 +258,7 @@
   "trend": [
     [
       "2026-12-23",
-      17388
+      17412
     ]
   ],
   "calendar": {
