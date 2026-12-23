@@ -18,8 +18,8 @@ jobs:
       - run: node scripts/site-i18n.mjs
       - run: node scripts/site-csp.mjs
       - run: node scripts/site-links.mjs
-      - run: for f in app.js shell.js pad.js quest.js daily.js city.js search.js arcade.js tools.js toys.js scripts/stats.mjs scripts/guestbook.mjs scripts/site-csp.mjs scripts/site-links.mjs scripts/site-smoke.mjs; do node --check "$f"; done
-      - run: node -e "for (const f of ['stats', 'history', 'releases', 'guestbook']) JSON.parse(require('fs').readFileSync('data/' + f + '.json', 'utf8'))"
+      - run: for f in app.js shell.js pad.js quest.js daily.js city.js search.js arcade.js tools.js toys.js scores.js scripts/stats.mjs scripts/guestbook.mjs scripts/site-csp.mjs scripts/site-links.mjs scripts/site-smoke.mjs; do node --check "$f"; done
+      - run: node -e "for (const f of ['stats', 'history', 'releases', 'scores', 'guestbook']) JSON.parse(require('fs').readFileSync('data/' + f + '.json', 'utf8'))"
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 5

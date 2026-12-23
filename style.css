@@ -2578,7 +2578,7 @@ html {
   display: grid;
   align-content: center;
   padding: 24px;
-  background: rgb(10 11 42 / 0.78);
+  background: rgb(10 11 42 / 0.93);
   text-align: center;
   cursor: default;
 }
@@ -2947,4 +2947,71 @@ html {
     justify-content: space-between;
     gap: 14px 18px;
   }
+}
+
+/* The shared scores, and the offer to join them. */
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.board {
+  margin: 0;
+}
+.board h3 {
+  font-family: "Unbounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+}
+.board ol {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: place;
+}
+.board li {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  counter-increment: place;
+}
+.board li:not(.none)::before {
+  content: counter(place);
+  min-width: 1.4em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.board li b {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.board .none {
+  color: var(--muted);
+}
+.arcade-offer {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.arcade-offer .actions {
+  margin-top: 12px;
+}
+.rooms-now a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 600;
+}
+.rooms-now a::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1fa971;
+  box-shadow: 0 0 0 4px rgb(31 169 113 / 0.22);
+}
+.rooms-now[hidden] {
+  display: none;
 }

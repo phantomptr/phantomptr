@@ -99,6 +99,16 @@ for (const name of Object.keys(PROJECTS)) {
 }
 shipped.sort((a, b) => b.at.localeCompare(a.at));
 
+// data/scores.json: the arcade's best scores. The server has them in memory only, so once a day the
+// best of what is kept here and what is there now is written down. No answer: they stay as they are.
+{
+  const { merge } = await import("../scores.js");
+  const kept = readJson("data/scores.json", {});
+  const now_ = await get("https://hub.phantomptr.com/arcade").catch(() => ({}));
+  const all = Object.fromEntries(["stack", "flight", "memory"].map((id) => [id, merge(kept[id], now_[id], id === "memory")]));
+  write("data/scores.json", `${JSON.stringify(all)}\n`);
+}
+
 // data/releases.json: every release, oldest first, for the city on the homepage (city.js):
 // [minutes since 1970, which project, tag].
 {

@@ -2,9 +2,13 @@
 // below), Phantom Flight (hold to fly through the city) and Free Memory (find the pairs). They
 // are played with one finger, a mouse, a key or a controller's bottom button. Best scores stay in
 // this browser. Loaded by app.js on that page.
+import { boards, merge, myName, nameOf, otherName, send, ticketFor } from "/scores.js";
+
 const GHOST = new Path2D("M136 250C136 160 190 104 256 104s120 56 120 146v160q-20 30-40 0t-40 0-40 0-40 0-40 0-40 0Z");
 const EYES = new Path2D("M212 228v48m-21-36 42 24m-42 0 42-24M300 228v48m-21-36 42 24m-42 0 42-24");
 const W = 360; // every game is drawn 360 wide, and as tall as the window allows
+let ticket = null; // a promise of the one this game started with
+let top = null; // the shared boards, as last seen
 let ctx, dialog, stage, canvas, g, H, scale, panel, scoreEl, hint, titleEl, game, raf;
 
 const best = {
@@ -330,6 +334,7 @@ function start(id) {
   show(0);
   stage.querySelector(".pairs")?.remove();
   size();
+  ticket = ticketFor(id);
   const now = make((n) => finish(id, n));
   game = now;
   canvas.hidden = !!now.board;
@@ -390,10 +395,76 @@ function finish(id, n) {
     }),
   );
   panel.replaceChildren(big, small, row);
+  offer(id, n, button);
   panel.hidden = false;
   // Whoever was still holding the key when it ended did not mean "again".
   setTimeout(() => !panel.hidden && again.focus(), 600);
   dispatchEvent(new Event("phantomptr:best"));
+}
+
+/** A score that belongs on the shared board can be put there, under a ghost name; only when the
+ *  player says so. */
+async function offer(id, n, button) {
+  const w = ctx.words;
+  const { lower } = GAMES[id];
+  const mine = await ticket;
+  if (!mine || !n || panel.hidden) return;
+  const board = top?.[id] ?? [];
+  if (board.length === 10 && !(lower ? n < board[9][0] : n > board[9][0])) return;
+  let who = myName();
+  const box = document.createElement("div");
+  box.className = "arcade-offer";
+  const name = document.createElement("strong");
+  name.textContent = nameOf(who);
+  const row = document.createElement("div");
+  row.className = "actions center";
+  row.append(
+    button(w.put, "", async () => {
+      row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      try {
+        const said = await send(mine, n, who);
+        const all = merge(top?.[id], said.boards[id], lower);
+        top = { ...top, [id]: all };
+        const place = all.findIndex(([, x]) => x === who) + 1;
+        box.replaceChildren(name, document.createTextNode(` ${place ? w.place.replace("{n}", ctx.num(place)) : ""}`));
+        showBoards();
+      } catch {
+        box.replaceChildren(document.createTextNode(w.failed));
+      }
+    }),
+    button(w.other, "", () => (name.textContent = nameOf((who = otherName())))),
+  );
+  box.append(name, row);
+  panel.append(box);
+}
+
+function showBoards() {
+  for (const id of Object.keys(GAMES)) {
+    const list = document.getElementById(`board-${id}`);
+    const rows = (top?.[id] ?? []).map(([n, who]) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      const score = document.createElement("b");
+      name.textContent = nameOf(who);
+      name.lang = "en";
+      score.textContent = ctx.num(n);
+      li.append(name, score);
+      return li;
+    });
+    if (!rows.length) {
+      const li = document.createElement("li");
+      li.className = "none";
+      li.textContent = ctx.words.none;
+      rows.push(li);
+    }
+    list.replaceChildren(...rows);
+  }
+}
+/** Fills the boards on the page. */
+export async function loadBoards(context) {
+  ctx = context;
+  top = await boards((id) => !!GAMES[id].lower);
+  showBoards();
 }
 
 export const bestOf = (id) => best.get(id);

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7mEPWXnUTE3OFkdHSPTgcGu0o8FG9GMpIIG4gYRjHfY=' 'sha256-x27ndu+5Hh2bUcWHbpV0n0dBb/Pz63et0hzD1gMrVU0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://phantomptr.com https://*.phantomptr.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <title>A PS4 app in a day, and the part that took longer · PhantomPtr</title>
+  <meta name="description" content="The first commit was on a Monday evening. The first release was out before Tuesday morning. Then the real work started, on one PS4 Pro." />
+  <link rel="canonical" href="https://phantomptr.com/blog/ps4-in-a-day" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://phantomptr.com/blog/ps4-in-a-day" />
+  <meta property="og:site_name" content="PhantomPtr" />
+  <meta property="og:title" content="A PS4 app in a day, and the part that took longer" />
+  <meta property="og:description" content="The first commit was on a Monday evening. The first release was out before Tuesday morning. Then the real work started, on one PS4 Pro." />
+  <meta property="og:image" content="https://phantomptr.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="PhantomPtr. Works until it doesn't." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@phantomptr" />
+  <meta name="twitter:image" content="https://phantomptr.com/assets/og.png" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("phantomptr.site.scheme") || "light dark"; } catch (e) {}
+  </script>
+  <link rel="alternate" type="application/atom+xml" title="PhantomPtr: releases and notes" href="/feed.xml" />
+  <link rel="author" href="/humans.txt" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- The language, decided before anything is drawn (the same list as app.js): the page waits
+       for its words instead of flashing English, and right-to-left languages lay out that way
+       from the start. Same mechanism as ps5upload.phantomptr.com. -->
+  <script>
+    (function () {
+      var codes = ["en","zh-CN","zh-TW","hi","es","ar","bn","pl","pt-BR","ru","ja","de","fr","ko","tr","vi","id","it","th","hu","fa"];
+      var pick = function (c) {
+        if (!c) return null;
+        c = String(c).toLowerCase();
+        for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === c) return codes[i];
+        if (/^zh-(tw|hk|mo|hant)/.test(c)) return "zh-TW";
+        if (/^zh/.test(c)) return "zh-CN";
+        if (/^pt/.test(c)) return "pt-BR";
+        var p = c.split("-")[0];
+        return codes.indexOf(p) >= 0 ? p : null;
+      };
+      var lang = null;
+      try { lang = pick(new URLSearchParams(location.search).get("lang")) || pick(localStorage.getItem("phantomptr.site.lang")); } catch (e) {}
+      if (!lang) {
+        var nav = navigator.languages || [navigator.language];
+        for (var j = 0; j < nav.length && !lang; j++) lang = pick(nav[j]);
+      }
+      lang = lang || "en";
+      var root = document.documentElement;
+      root.lang = lang;
+      root.dir = lang === "ar" || lang === "fa" ? "rtl" : "ltr";
+      if (lang !== "en") {
+        root.classList.add("i18n-wait");
+        setTimeout(function () { root.classList.remove("i18n-wait"); }, 2500);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <nav class="top" data-i18n-attr="aria-label:nav.main" aria-label="Menu">
+    <a class="top-home" href="/"><img src="/assets/favicon.png" alt="" width="28" height="28" /><span>PhantomPtr</span></a>
+    <div class="top-links" id="menu" popover>
+      <a href="/#projects-title" data-i18n="projects.title">Projects</a>
+      <a href="/play" data-i18n="nav.play">Play</a>
+      <a href="/tools" data-i18n="nav.tools">Tools</a>
+      <a href="/blog/" aria-current="page" data-i18n="blog.heading">Blog</a>
+      <a href="/#connect-title" data-i18n="connect.title">Work with me</a>
+    </div>
+    <button class="top-btn" type="button" id="search" data-i18n-attr="aria-label:nav.search;title:nav.search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 5 5"/></svg></button>
+    <button class="top-btn" type="button" id="theme" data-i18n-attr="aria-label:nav.theme;title:nav.theme" aria-label="Light or dark" title="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+    <button class="top-btn top-menu" type="button" popovertarget="menu" data-i18n-attr="aria-label:nav.main" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </nav>
+  <main class="page post" lang="en" dir="ltr">
+    <article>
+      <p class="fine"><a href="/blog/">Blog</a> · <time datetime="2026-12-23">December 23, 2026</time></p>
+      <h1>A PS4 app in a day, and the part that took longer</h1>
+      <p class="lead">The first commit was on a Monday evening. The first release was out before Tuesday morning. Then the real work started, on one PS4 Pro.</p>
+
+      <p>In June somebody asked if PS5Upload could do the PS4 and the older ones too. I <a href="https://github.com/phantomptr/ps5upload/issues/103#issuecomment-4722804309">said no</a>: every console has its own protocols, its own files and its own testing, and the fastest way to make a tool mediocre is to spread it over all of them.</p>
+      <p>I still think that is right. So PS4Upload is not a mode in PS5Upload. It is its own app, with its own repository.</p>
+
+      <h2>The fast part</h2>
+      <p>The repository starts on December 7. The next day has 58 commits.</p>
+
+      <figure class="fig">
+        <table class="bars">
+          <caption>Commits to PS4Upload, by day</caption>
+          <thead class="sr"><tr><th scope="col">Day</th><td></td><th scope="col">Commits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">December 7</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="27.6%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">16</td></tr>
+            <tr><th scope="row">December 8</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="100.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">58</td></tr>
+            <tr><th scope="row">December 9</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="48.3%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">28</td></tr>
+            <tr><th scope="row">December 10</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="19.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">11</td></tr>
+            <tr><th scope="row">December 11</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="19.0%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">11</td></tr>
+            <tr><th scope="row">December 12</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="13.8%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">8</td></tr>
+            <tr><th scope="row">December 13</th><td class="bar"><svg aria-hidden="true" height="14"><rect width="3.4%" height="14" rx="4" /><rect width="4" height="14" /></svg></td><td class="val">2</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The first week, on the main branch. Most of the 58 are whole pull requests, squashed into one commit each.</figcaption>
+      </figure>
+
+      <p>That only works because so little of it was new:</p>
+      <ul>
+        <li><strong>The transfer was done.</strong> <a href="/blog/inside-ava1">AVA1</a> has a C side that doesn't know what a PlayStation is. PS4Upload uses the same protocol, with the same method numbers.</li>
+        <li><strong>The app was half done.</strong> The same kind of window, the same engine behind it, the same 21 languages.</li>
+        <li><strong>The mistakes were done.</strong> Never rename across drives, check the free space first, keep a journal. I had already paid for those on the PS5.</li>
+      </ul>
+      <p>Version 0.0.1 is in the changelog too, in two sentences: "Tagged but never published: its build failed. Everything planned for it is in 0.0.2." So that is how it started.</p>
+
+      <figure class="fig">
+        <picture>
+          <source srcset="/assets/shots/ps4upload-dark-640.webp 640w, /assets/shots/ps4upload-dark-1280.webp 1280w" sizes="(min-width: 760px) 720px, 92vw" media="(prefers-color-scheme: dark)" />
+          <img src="/assets/shots/ps4upload-light-1280.webp" srcset="/assets/shots/ps4upload-light-640.webp 640w, /assets/shots/ps4upload-light-1280.webp 1280w" sizes="(min-width: 760px) 720px, 92vw" alt="PS4Upload's Home: the PS4 is connected, with its temperatures, its free space and the games installed lately" width="1280" height="800" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption>PS4Upload's Home. If you know PS5Upload, you know this one.</figcaption>
+      </figure>
+
+      <h2>START, and then nothing</h2>
+      <p>The helper is the small program that runs on the console. I sent an early one to my PS4, it wrote one line in its log, <code>START</code>, and that was it. The FTP server on the PS4 stopped answering as well.</p>
+      <p>To see all the files, the helper has to move its own idea of "the top folder" to the real one. For that it needs an address inside the kernel. The SDK gives you that address. My code thought it was the address <em>of</em> the address, went there, read eight bytes, and used whatever it found as the top folder.</p>
+      <p>The next time it opened a file, it never came back. One level of pointer too many. With my name on the door, that is a bit embarrassing.</p>
+      <p>The fix was small. What I added around it was not:</p>
+      <ul>
+        <li>every step is written to the log <em>before</em> it is done, so the last line says where it died;</li>
+        <li>an address has to look like a kernel address, or it is not used;</li>
+        <li>there is a second, tiny payload that does nothing but say hello. If that one works, the loader is fine and the problem is mine.</li>
+      </ul>
+
+      <h2>"Every install ends at once"</h2>
+      <p>This one needed somebody else. <strong>SzDredd</strong> reported it and sent the logs, and they showed the pattern: after an update of the app every install failed, until the PS4 was restarted.</p>
+      <p>There are two ways to start a program on a jailbroken PS4. One loader gives every program a process of its own. The other one, on port 9090, runs all of them in <em>one shared process</em>. I didn't think about what that means for the second helper that arrives there.</p>
+
+      <figure class="fig">
+        <svg class="diagram" viewBox="0 0 360 196" role="img" aria-label="Before: two helpers in one shared process, and the second one finds the installer already started. After: it uses the one that runs."><rect x="6" y="24" width="348" height="104" rx="12" class="d-tag" /><rect x="6" y="24" width="348" height="104" rx="12" class="d-box" /><text x="180" y="16" class="d-s" text-anchor="middle">the loader on port 9090: one process for everybody</text><rect x="20" y="44" width="96" height="64" rx="9" class="d-box" /><text x="68.0" y="73.0" class="d-b" text-anchor="middle">Old helper</text><text x="68.0" y="88.0" class="d-s" text-anchor="middle">still there</text><rect x="244" y="44" width="96" height="64" rx="9" class="d-box" /><text x="292.0" y="73.0" class="d-b" text-anchor="middle">New helper</text><text x="292.0" y="88.0" class="d-s" text-anchor="middle">just sent</text><rect x="132" y="44" width="96" height="64" rx="9" class="d-box hot" /><text x="180.0" y="73.0" class="d-b" text-anchor="middle">Installer</text><text x="180.0" y="88.0" class="d-s" text-anchor="middle">started once</text><path d="M116 76L132 76" class="d-line" /><path d="M244 76L228 76" class="d-line" /><text x="180" y="152" class="d-s" text-anchor="middle">Before 0.0.30: "already started" was an error, and installs ended.</text><text x="180" y="174" class="d-b" text-anchor="middle">Now: already started is fine, use it.</text></svg>
+        <figcaption>The bug that came back after every update, until the PS4 restarted.</figcaption>
+      </figure>
+
+      <p>I checked the fix on my PS4 Pro by starting the installer twice in one helper. On port 9090 itself I had not tried it when it went out, and the changelog says so.</p>
+
+      <h2>Four seconds</h2>
+      <p>Somebody else wrote that <a href="https://github.com/phantomptr/ps4upload/issues/191">the wait between two installs is too long</a>, also for tiny add-ons. I looked, and it was true: about four seconds for each one, no matter how small. The PS4 was done sooner. My app was slow to notice.</p>
+      <p>That is my favourite kind of bug report. Nothing is broken, it is only a bit stupid, and once you see it you can't unsee it. Since 0.0.37 add-ons go one right after the other.</p>
+
+      <h2>The honest part</h2>
+      <p>I have one PS4. It is a Pro, on firmware 9.00. "Not tested on a PS4 yet" and "not tried on a PS4 yet" are on more than 90 lines of the changelog.</p>
+      <p>It would look nicer without them. But if something doesn't work for you, it matters a lot if I ever saw it work. So I write it down. If you try one of them and tell me, I can take the line out.</p>
+
+      <h2>What I took from it</h2>
+      <ul>
+        <li><strong>A second product is the test of the first one.</strong> What moves over without a change was well separated. What doesn't, wasn't.</li>
+        <li><strong>Log before the step, not after.</strong> A log that stops tells you more than a log that says OK.</li>
+        <li><strong>Send something that does nothing first.</strong> It splits every problem in half.</li>
+        <li><strong>"Already running" is not always an error.</strong> Ask if it is good enough to use.</li>
+        <li><strong>Fast is only the start.</strong> One day for the app, and two weeks and 36 releases so far for the rest.</li>
+      </ul>
+      <p>If you have a PS4 on another firmware and an evening to spare, <a href="https://github.com/phantomptr/ps4upload/issues">tell me what happens</a>. That is worth more than my next 58 commits.</p>
+
+      <h2>References</h2>
+      <ul class="refs">
+        <li><a href="https://github.com/phantomptr/ps4upload/blob/main/CHANGELOG.md">PS4Upload changelog</a>: 0.0.1 for the build that failed, 0.0.30 for port 9090, 0.0.37 for the four seconds</li>
+        <li><a href="https://github.com/phantomptr/ps4upload/commits/main">The commits</a>: "fix the root-folder step that hung the PS4" is from December 8</li>
+        <li><a href="https://github.com/ps4-payload-dev/sdk">ps4-payload-dev/sdk</a>: what the helper is built with</li>
+        <li><a href="/blog/inside-ava1">Inside AVA1</a>: the part that didn't have to be written twice</li>
+      </ul>
+    </article>
+    <p class="next">Next: <a href="/blog/usb-adapter">A 10G adapter, stuck at 220 MB/s</a></p>
+    <div class="actions">
+      <a class="btn primary" href="/blog/">All posts</a>
+      <a class="btn" href="/">Homepage</a>
+    </div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

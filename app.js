@@ -361,6 +361,11 @@ if ($("cabinet")) {
         share: t("play.share", "Share"),
         copied: t("copied", "Copied"),
         again: t("shell.again", "Play again"),
+        none: t("scores.none", "Nobody yet. Be the first."),
+        put: t("scores.put", "Put it on the board"),
+        other: t("scores.other", "Another name"),
+        place: t("scores.place", "You are number {n}!"),
+        failed: t("scores.failed", "That did not work. Try again later."),
         how: { stack: t("play.howstack", "Tap, click or press the space bar to drop."), flight: t("play.howflight", "Hold to fly up, let go to sink: a finger, the mouse or the space bar."), memory: t("play.howmemory", "Turn over two cards at a time.") },
       },
     };
@@ -390,6 +395,7 @@ if ($("cabinet")) {
     };
     bests();
     cabinet();
+    arcade.loadBoards(context);
     addEventListener("phantomptr:best", bests);
     addEventListener("phantomptr:earned", cabinet);
     // /play#stack starts that game: a link to share.
@@ -423,6 +429,20 @@ if ($("time-size")) {
 
 // Things to try in a blog post (toys.js).
 if (document.querySelector("[data-toy]")) import("/toys.js").then(({ startToys }) => startToys());
+
+// How many Play Rooms anybody could join right now, from the projects' own server. Nothing is
+// shown when there is none, or no answer.
+if ($("rooms-now")) {
+  Promise.all([fetch("https://hub.phantomptr.com/now").then((r) => r.json()), ready])
+    .then(([{ rooms }]) => {
+      if (!(rooms > 0)) return;
+      const a = $("rooms-now").firstElementChild;
+      a.href = `https://ps5upload.phantomptr.com/rooms/?lang=${lang}`;
+      a.textContent = t("rooms.now", "Play Rooms open right now: {n}", { n: new Intl.NumberFormat(lang).format(rooms) });
+      $("rooms-now").hidden = false;
+    })
+    .catch(() => {});
+}
 
 // The city of releases (city.js).
 if ($("city")) {
