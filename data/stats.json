@@ -1,63 +1,63 @@
 {
-  "generated": "2026-12-23T22:02:41.356Z",
+  "generated": "2026-12-24T12:32:11.648Z",
   "totals": {
-    "stars": 1926,
-    "downloads": 1206382,
-    "releases": 429
+    "stars": 1944,
+    "downloads": 1218509,
+    "releases": 435
   },
   "repos": {
     "ps5upload": {
-      "stars": 1875,
-      "forks": 128,
-      "downloads": 1196677,
-      "releases": 325,
-      "latest": "v13.1.57"
+      "stars": 1893,
+      "forks": 130,
+      "downloads": 1208538,
+      "releases": 326,
+      "latest": "v14.0.0"
     },
     "ps4upload": {
       "stars": 37,
-      "forks": 4,
-      "downloads": 6037,
+      "forks": 5,
+      "downloads": 6172,
       "releases": 36,
       "latest": "v0.0.37"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2338,
-      "releases": 41,
-      "latest": "v0.0.43"
+      "downloads": 2411,
+      "releases": 42,
+      "latest": "v0.0.44"
     },
     "ps5term": {
       "stars": 4,
       "forks": 2,
-      "downloads": 1296,
-      "releases": 8,
-      "latest": "00.001.007"
+      "downloads": 1347,
+      "releases": 9,
+      "latest": "00.001.008"
     },
     "ava1": {
       "stars": 2,
       "forks": 0,
-      "downloads": 34,
-      "releases": 19,
-      "latest": "v1.0.23"
+      "downloads": 41,
+      "releases": 22,
+      "latest": "v1.0.26"
     }
   },
   "community": {
-    "discord": 1569,
-    "crates": 19405
+    "discord": 1586,
+    "crates": 19730
   },
   "platforms": {
-    "windows": 660210,
-    "mac": 126617,
-    "linux": 134886,
-    "android": 153308,
-    "ios": 16356,
-    "console": 114741,
-    "other": 264
+    "windows": 666466,
+    "mac": 127859,
+    "linux": 136072,
+    "android": 154639,
+    "ios": 16560,
+    "console": 116636,
+    "other": 277
   },
-  "checks": 1214329,
+  "checks": 1225714,
   "status": {
-    "checked": "2026-12-23T22:02:41.356Z",
+    "checked": "2026-12-24T12:32:11.648Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -68,18 +68,25 @@
   },
   "log": [
     {
+      "repo": "ns2bench",
+      "tag": "v0.0.44",
+      "at": "2026-12-24T07:55:22Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.44",
+      "note": "NetLoader opens by itself"
+    },
+    {
       "repo": "ps5upload",
-      "tag": "v13.1.57",
-      "at": "2026-12-23T19:25:46Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v13.1.57",
-      "note": "PS5Upload no longer starts things on your PS5 through Payload Manager by itself (#903)"
+      "tag": "v14.0.0",
+      "at": "2026-12-24T05:54:35Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.0",
+      "note": "14.0.0 has been tested on computers and in browsers, and only a little on a real PS5"
     },
     {
       "repo": "ps5term",
-      "tag": "00.001.007",
-      "at": "2026-12-23T19:01:25Z",
-      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.007",
-      "note": "Your own keys and buttons"
+      "tag": "00.001.008",
+      "at": "2026-12-24T00:13:15Z",
+      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.008",
+      "note": "A Guide for new users"
     },
     {
       "repo": "ps4upload",
@@ -87,16 +94,15 @@
       "at": "2026-12-23T04:49:08Z",
       "url": "https://github.com/phantomptr/ps4upload/releases/tag/v0.0.37",
       "note": "GoldHEN works on firmware 13.52 to 14.04 (#188, #190)"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.43",
-      "at": "2026-12-23T00:32:36Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.43",
-      "note": "Each console keeps its own card"
     }
   ],
   "recent": [
+    1798107070,
+    1798100227,
+    1798098922,
+    1798091675,
+    1798081476,
+    1798071195,
     1798053946,
     1798052485,
     1798050611,
@@ -252,16 +258,20 @@
     1795618261,
     1795603018,
     1795592459,
-    1795565500,
-    1795497292
+    1795565500
   ],
   "trend": [
     [
       "2026-12-23",
       17542
+    ],
+    [
+      "2026-12-24",
+      20084
     ]
   ],
   "calendar": {
+    "2026-12-24": 6,
     "2026-12-23": 8,
     "2026-12-22": 9,
     "2026-12-21": 5,

@@ -5,8 +5,56 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-23T19:25:46Z</updated>
+  <updated>2026-12-24T10:11:10Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.26</id>
+    <title>AVA1 v1.0.26</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.26" />
+    <updated>2026-12-24T10:11:10Z</updated>
+    <category term="ava1" />
+    <summary>Opening a download could fail with &quot;the job could not be attached&quot; when reading its folder took longer than a parked job is kept (10 minute…</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.25</id>
+    <title>AVA1 v1.0.25</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.25" />
+    <updated>2026-12-24T08:17:07Z</updated>
+    <category term="ava1" />
+    <summary>When an app went away while the sender was still reading the folder to send, the sender read it to the end for nobody, and refused to open…</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.44</id>
+    <title>NS2Bench v0.0.44</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.44" />
+    <updated>2026-12-24T07:55:22Z</updated>
+    <category term="ns2bench" />
+    <summary>NetLoader opens by itself</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.0</id>
+    <title>PS5Upload v14.0.0</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.0" />
+    <updated>2026-12-24T05:54:35Z</updated>
+    <category term="ps5upload" />
+    <summary>14.0.0 has been tested on computers and in browsers, and only a little on a real PS5</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.24</id>
+    <title>AVA1 v1.0.24</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.24" />
+    <updated>2026-12-24T03:04:36Z</updated>
+    <category term="ava1" />
+    <summary>A finished folder that was sent again with changes could get stuck: if the receiver could not save its records at that moment (a full drive…</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.008</id>
+    <title>PS5Term 00.001.008</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.008" />
+    <updated>2026-12-24T00:13:15Z</updated>
+    <category term="ps5term" />
+    <summary>A Guide for new users</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.57</id>
     <title>PS5Upload v13.1.57</title>
@@ -254,53 +302,5 @@
     <updated>2026-12-20T10:21:30Z</updated>
     <category term="ps5upload" />
     <summary>Swiping on the on-screen touchpad works</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.48</id>
-    <title>PS5Upload v13.1.48</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.48" />
-    <updated>2026-12-20T07:06:07Z</updated>
-    <category term="ps5upload" />
-    <summary>The helper is built with the newer PS5 Payload SDK (v0.50), which knows FW 14.20 and 14.22</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.32</id>
-    <title>PS4Upload v0.0.32</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.32" />
-    <updated>2026-12-20T04:58:49Z</updated>
-    <category term="ps4upload" />
-    <summary>No more flash when the app opens</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.47</id>
-    <title>PS5Upload v13.1.47</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.47" />
-    <updated>2026-12-20T03:18:26Z</updated>
-    <category term="ps5upload" />
-    <summary>No more white flash when the Android app opens (#1292)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.31</id>
-    <title>PS4Upload v0.0.31</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.31" />
-    <updated>2026-12-20T01:56:12Z</updated>
-    <category term="ps4upload" />
-    <summary>Installing or updating PS4Upload Play and Minion from the app works again</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.46</id>
-    <title>PS5Upload v13.1.46</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.46" />
-    <updated>2026-12-19T21:37:30Z</updated>
-    <category term="ps5upload" />
-    <summary>A PS5 that loads its own payloads at start-up gets its helper again (#1265)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.30</id>
-    <title>PS4Upload v0.0.30</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.30" />
-    <updated>2026-12-19T19:59:18Z</updated>
-    <category term="ps4upload" />
-    <summary>Installs work again after sending the helper to port 9090</summary>
   </entry>
 </feed>
