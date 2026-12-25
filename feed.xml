@@ -5,8 +5,80 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-24T10:11:10Z</updated>
+  <updated>2026-12-25T10:24:10Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.3</id>
+    <title>PS5Upload v14.0.3</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.3" />
+    <updated>2026-12-25T10:24:10Z</updated>
+    <category term="ps5upload" />
+    <summary>A large upload no longer starts over at 100 % because of one damaged block</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46</id>
+    <title>NS2Bench v0.0.46</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46" />
+    <updated>2026-12-25T03:08:21Z</updated>
+    <category term="ns2bench" />
+    <summary>Routes start sooner on a real console</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.28</id>
+    <title>AVA1 v1.0.28</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.28" />
+    <updated>2026-12-25T01:47:01Z</updated>
+    <category term="ava1" />
+    <summary>When bytes changed between the sender's read and the receiver's check (faulty memory, a network card), only the hash of the whole file show…</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.45</id>
+    <title>NS2Bench v0.0.45</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.45" />
+    <updated>2026-12-25T01:04:45Z</updated>
+    <category term="ns2bench" />
+    <summary>Routes no longer open the wrong item when the picture comes late,</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.27</id>
+    <title>AVA1 v1.0.27</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.27" />
+    <updated>2026-12-24T23:25:13Z</updated>
+    <category term="ava1" />
+    <summary>A large file that was overwritten during a transfer could arrive as a mix of old and new content, and nothing said so</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.2</id>
+    <title>PS4Upload v14.0.2</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.2" />
+    <updated>2026-12-24T22:05:56Z</updated>
+    <category term="ps4upload" />
+    <summary>Say what you want</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.2</id>
+    <title>PS5Upload v14.0.2</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.2" />
+    <updated>2026-12-24T19:48:32Z</updated>
+    <category term="ps5upload" />
+    <summary>The app opens again on older Macs, iPhones and iPads</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.009</id>
+    <title>PS5Term 00.001.009</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.009" />
+    <updated>2026-12-24T17:28:53Z</updated>
+    <category term="ps5term" />
+    <summary>SSH works again after rest mode</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.1</id>
+    <title>PS5Upload v14.0.1</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.1" />
+    <updated>2026-12-24T13:26:37Z</updated>
+    <category term="ps5upload" />
+    <summary>Installing right after you switch the PS5 on works</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.26</id>
     <title>AVA1 v1.0.26</title>
@@ -216,22 +288,6 @@
     <summary>After a power cut, a file that could not be written back yet (a full or read-only drive, no free descriptors) was given up: its log, the on…</summary>
   </entry>
   <entry>
-    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.39</id>
-    <title>NS2Bench v0.0.39</title>
-    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.39" />
-    <updated>2026-12-22T03:01:09Z</updated>
-    <category term="ns2bench" />
-    <summary>Mac: NS2Bench keeps working when its window is hidden</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.53</id>
-    <title>PS5Upload v13.1.53</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.53" />
-    <updated>2026-12-22T02:59:45Z</updated>
-    <category term="ps5upload" />
-    <summary>Play in a background tab or app no longer restarts its picture every few seconds</summary>
-  </entry>
-  <entry>
     <id>https://phantomptr.com/blog/how-a-friend-joins</id>
     <title>How a friend ends up on your PS5</title>
     <link href="https://phantomptr.com/blog/how-a-friend-joins" />
@@ -246,61 +302,5 @@
     <updated>2026-12-22T00:00:00Z</updated>
     <category term="note" />
     <summary>One project in January, five in December.</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35</id>
-    <title>PS4Upload v0.0.35</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.35" />
-    <updated>2026-12-21T23:31:44Z</updated>
-    <category term="ps4upload" />
-    <summary>A Play Together picture that freezes on an iPhone starts again by itself</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52</id>
-    <title>PS5Upload v13.1.52</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.52" />
-    <updated>2026-12-21T07:40:50Z</updated>
-    <category term="ps5upload" />
-    <summary>Play lowers the picture quality a little instead of getting choppy</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34</id>
-    <title>PS4Upload v0.0.34</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.34" />
-    <updated>2026-12-21T03:22:40Z</updated>
-    <category term="ps4upload" />
-    <summary>Split packages install</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51</id>
-    <title>PS5Upload v13.1.51</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.51" />
-    <updated>2026-12-21T02:01:07Z</updated>
-    <category term="ps5upload" />
-    <summary>Split packages install (#1295)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.50</id>
-    <title>PS5Upload v13.1.50</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.50" />
-    <updated>2026-12-21T00:53:06Z</updated>
-    <category term="ps5upload" />
-    <summary>Installs started on the PS5 itself now show in the app and the web UI (#1299)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.33</id>
-    <title>PS4Upload v0.0.33</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.33" />
-    <updated>2026-12-20T10:59:21Z</updated>
-    <category term="ps4upload" />
-    <summary>Swiping on the on-screen touchpad no longer presses it</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.49</id>
-    <title>PS5Upload v13.1.49</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.49" />
-    <updated>2026-12-20T10:21:30Z</updated>
-    <category term="ps5upload" />
-    <summary>Swiping on the on-screen touchpad works</summary>
   </entry>
 </feed>
