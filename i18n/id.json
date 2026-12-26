@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "NS2Bench menampilkan menu HOME konsol dengan Joy-Con di layar, panel kendali dan video, serta log.",
+  "alt.ns2bench": "NS2Bench: menu HOME konsol di antara dua belahan kontroler, pengaturan di sampingnya dan log di bawah.",
   "alt.ns2upload": "NS2Upload: daftar cadangan menurut waktu, dan apa yang bisa dikembalikan dari tiap cadangan.",
   "alt.play": "Main: gim PS5 di-stream ke PS5Upload di komputer, lengkap dengan bilah kontrolnya.",
   "alt.ps3upload": "Layar Beranda PS3Upload: PS3 yang tersambung beserta suhunya.",
   "alt.ps4home": "Beranda: PS4 terhubung, dengan suhu, ruang kosong, dan game yang baru dipasang.",
-  "alt.shell": "PS5Term di PS5: shell Linux menjalankan uname, free, curl lewat HTTPS, dan df.",
+  "alt.shell": "Panduan PS5Term di PS5: lihat file, pakai Linux, sambungkan dari komputer, atau pelajari kontrolnya.",
   "ava1.text": "Transfer file di dalam PS5Upload dan PS4Upload, sebagai pustaka untuk Rust dan C. Cepat, terenkripsi, dan saat koneksi putus ia lanjut dari tempat berhentinya.",
   "bio": "Hai, saya <strong>full stack software engineer</strong>. Saya membuat alat gratis dan open source untuk konsol game, kebanyakan dengan <strong>vibe coding</strong> bersama AI: ide, prototipe, rusak, perbaiki, rilis, ulangi.",
   "blog.heading": "Blog",

@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "NS2Bench a konzol HOME menüjével, képernyőn megjelenő Joy-Conokkal, a vezérlés és a videó paneljével és a naplóval.",
+  "alt.ns2bench": "NS2Bench: a konzol HOME menüje két rajzolt kontrollerfél között, mellette a beállítások, alatta a napló.",
   "alt.ns2upload": "NS2Upload: mentések idő szerint, és hogy melyikből mi tehető vissza.",
   "alt.play": "Játék: egy PS5-játék a számítógépen futó PS5Uploadba streamelve, a vezérlősávval.",
   "alt.ps3upload": "A PS3Upload kezdőképernyője: egy csatlakoztatott PS3 a hőmérsékleteivel.",
   "alt.ps4home": "Kezdőlap: a csatlakoztatott PS4 a hőmérsékletekkel, a szabad hellyel és a nemrég telepített játékokkal.",
-  "alt.shell": "PS5Term egy PS5-ön: egy Linux-shell, amely uname, free, HTTPS-es curl és df parancsokat futtat.",
+  "alt.shell": "A PS5Term útmutatója egy PS5-ön: fájlok megnézése, Linux használata, csatlakozás számítógépről vagy az irányítás megtanulása.",
   "ava1.text": "A PS5Upload és a PS4Upload fájlátvitele, Rust és C könyvtárként. Gyors, titkosított, és ha megszakad a kapcsolat, onnan folytatja, ahol abbahagyta.",
   "bio": "Szia, <strong>full stack szoftvermérnök</strong> vagyok. Ingyenes, nyílt forrású eszközöket készítek játékkonzolokhoz, főleg <strong>vibe codinggal</strong>, MI segítségével: ötlet, prototípus, elromlik, megjavítom, kiadom, újra.",
   "blog.heading": "Blog",

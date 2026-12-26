@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-26T10:09:52.305Z",
+  "generated": "2026-12-26T11:16:20.053Z",
   "totals": {
-    "stars": 2047,
-    "downloads": 1292621,
+    "stars": 2049,
+    "downloads": 1295245,
     "releases": 454
   },
   "repos": {
     "ps5upload": {
-      "stars": 1993,
+      "stars": 1995,
       "forks": 134,
-      "downloads": 1281386,
+      "downloads": 1283988,
       "releases": 334,
       "latest": "v14.0.8"
     },
     "ps4upload": {
       "stars": 39,
       "forks": 5,
-      "downloads": 7107,
+      "downloads": 7127,
       "releases": 42,
       "latest": "v14.0.7"
     },
@@ -30,7 +30,7 @@
     "ps5term": {
       "stars": 5,
       "forks": 2,
-      "downloads": 1520,
+      "downloads": 1522,
       "releases": 10,
       "latest": "00.001.009"
     },
@@ -47,17 +47,17 @@
     "crates": 20801
   },
   "platforms": {
-    "windows": 706799,
-    "mac": 134526,
-    "linux": 142406,
-    "android": 162443,
-    "ios": 18132,
-    "console": 128020,
+    "windows": 708310,
+    "mac": 134797,
+    "linux": 142636,
+    "android": 162685,
+    "ios": 18180,
+    "console": 128342,
     "other": 295
   },
-  "checks": 1282020,
+  "checks": 1283638,
   "status": {
-    "checked": "2026-12-26T10:09:52.305Z",
+    "checked": "2026-12-26T11:16:20.053Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -286,7 +286,7 @@
     ],
     [
       "2026-12-25",
-      47056
+      47528
     ]
   ],
   "calendar": {

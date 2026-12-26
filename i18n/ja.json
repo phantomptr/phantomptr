@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "本体の HOME メニュー、画面上の Joy-Con、操作パネルと映像パネル、ログを表示した NS2Bench",
+  "alt.ns2bench": "NS2Bench。左右に描かれたコントローラーの間に本体の HOME メニュー、横に設定、下にログ。",
   "alt.ns2upload": "NS2Upload。時刻順のバックアップと、それぞれから戻せるもの。",
   "alt.play": "プレイ：パソコンの PS5Upload にストリーミングされた PS5 のゲームと操作バー。",
   "alt.ps3upload": "PS3Upload のホーム画面。接続中の PS3 とその温度。",
   "alt.ps4home": "ホーム: 接続中の PS4 と、その温度、空き容量、最近インストールしたゲーム。",
-  "alt.shell": "PS5 で動く PS5Term：Linux シェルで uname、free、HTTPS 経由の curl、df を実行。",
+  "alt.shell": "PS5 上の PS5Term のガイド。ファイルを見る、Linux を使う、パソコンから接続する、操作を覚える。",
   "ava1.text": "PS5Upload と PS4Upload の中のファイル転送を、Rust と C のライブラリに。速く、暗号化され、接続が切れても止まったところから続きます。",
   "bio": "こんにちは、<strong>フルスタックのソフトウェアエンジニア</strong>です。ゲーム機向けの無料オープンソースツールを、主に AI との<strong>バイブコーディング</strong>で作っています。思いつく、試す、壊す、直す、出す、その繰り返し。",
   "blog.heading": "ブログ",

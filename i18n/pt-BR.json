@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "NS2Bench mostrando o menu HOME do console com os Joy-Con na tela, os painéis de Controle e Vídeo e os logs",
+  "alt.ns2bench": "NS2Bench: o menu HOME do console entre duas metades de controle desenhadas, com as configurações ao lado e o registro abaixo.",
   "alt.ns2upload": "NS2Upload: backups por horário, e o que cada um pode trazer de volta.",
   "alt.play": "Jogar: um jogo de PS5 transmitido para o PS5Upload em um computador, com a barra de controles.",
   "alt.ps3upload": "A tela inicial do PS3Upload: um PS3 conectado com suas temperaturas.",
   "alt.ps4home": "Início: o PS4 conectado, com as temperaturas, o espaço livre e os jogos instalados há pouco.",
-  "alt.shell": "PS5Term em um PS5: um shell Linux rodando uname, free, curl via HTTPS e df.",
+  "alt.shell": "O guia do PS5Term em um PS5: ver os arquivos, usar o Linux, conectar pelo computador ou aprender os controles.",
   "ava1.text": "A transferência de arquivos do PS5Upload e do PS4Upload, como biblioteca para Rust e C. Rápida, criptografada, e se a conexão cair ela continua de onde parou.",
   "bio": "Oi, sou <strong>engenheiro de software full stack</strong>. Faço ferramentas gratuitas e de código aberto para videogames, quase sempre com <strong>vibe coding</strong> e IA: ideia, protótipo, quebra, conserta, publica, repete.",
   "blog.heading": "Blog",

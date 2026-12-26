@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "NS2Bench: konsolun HOME menüsü, ekran Joy-Con'ları, sürüş ve video panelleri ve günlükler.",
+  "alt.ns2bench": "NS2Bench: çizilmiş iki kumanda yarısının arasında konsolun HOME menüsü, yanında ayarlar, altında günlük.",
   "alt.ns2upload": "NS2Upload: zamana göre yedekler ve her birinin geri koyabildikleri.",
   "alt.play": "Oyna: bilgisayarda PS5Upload içine aktarılan bir PS5 oyunu ve kontrol çubuğu.",
   "alt.ps3upload": "PS3Upload ana ekranı: bağlı bir PS3 ve sıcaklıkları.",
   "alt.ps4home": "Ana sayfa: bağlı PS4; sıcaklıkları, boş alanı ve yeni kurulan oyunlar.",
-  "alt.shell": "Bir PS5'te PS5Term: uname, free, HTTPS üzerinden curl ve df çalıştıran bir Linux kabuğu.",
+  "alt.shell": "Bir PS5'te PS5Term rehberi: dosyalara bak, Linux kullan, bilgisayardan bağlan veya kontrolleri öğren.",
   "ava1.text": "PS5Upload ve PS4Upload'ın içindeki dosya aktarımı, Rust ve C için bir kütüphane olarak. Hızlı, şifreli ve bağlantı koparsa kaldığı yerden devam eder.",
   "bio": "Merhaba, ben bir <strong>full stack yazılım mühendisiyim</strong>. Oyun konsolları için ücretsiz, açık kaynaklı araçlar yapıyorum, çoğunu yapay zekâyla <strong>vibe coding</strong> yaparak: fikir, prototip, boz, düzelt, yayınla, tekrarla.",
   "blog.heading": "Blog",

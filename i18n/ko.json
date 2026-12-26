@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "본체의 HOME 메뉴, 화면 속 Joy-Con, 조작 및 비디오 패널과 로그를 보여 주는 NS2Bench",
+  "alt.ns2bench": "NS2Bench: 그려진 컨트롤러 양쪽 사이의 콘솔 HOME 메뉴, 옆에는 설정, 아래에는 로그.",
   "alt.ns2upload": "NS2Upload: 시간순 백업 목록과 각 백업에서 되돌릴 수 있는 것.",
   "alt.play": "플레이: 컴퓨터의 PS5Upload로 스트리밍되는 PS5 게임과 컨트롤 바.",
   "alt.ps3upload": "PS3Upload 홈 화면: 연결된 PS3와 온도.",
   "alt.ps4home": "홈: 연결된 PS4와 온도, 남은 공간, 최근 설치한 게임.",
-  "alt.shell": "PS5의 PS5Term: Linux 셸에서 uname, free, HTTPS로 curl, df를 실행하는 모습.",
+  "alt.shell": "PS5에서 본 PS5Term 가이드: 파일 보기, Linux 사용, 컴퓨터에서 연결, 조작법 배우기.",
   "ava1.text": "PS5Upload와 PS4Upload 안의 파일 전송을 Rust와 C 라이브러리로. 빠르고 암호화되며, 연결이 끊겨도 멈춘 곳부터 이어가요.",
   "bio": "안녕하세요, <strong>풀스택 소프트웨어 엔지니어</strong>예요. 게임 콘솔용 무료 오픈소스 도구를 만들고, 대부분 AI와 <strong>바이브 코딩</strong>으로 해요. 아이디어, 시제품, 망가뜨리기, 고치기, 출시, 반복.",
   "blog.heading": "블로그",

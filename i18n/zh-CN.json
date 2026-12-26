@@ -1,10 +1,10 @@
 {
-  "alt.ns2bench": "NS2Bench 显示主机的 HOME 菜单，附带屏幕 Joy-Con、操控与视频面板以及日志",
+  "alt.ns2bench": "NS2Bench：主机的 HOME 菜单位于左右两半手柄图之间，旁边是设置，下方是日志。",
   "alt.ns2upload": "NS2Upload：按时间排列的备份，以及每份备份能恢复的内容。",
   "alt.play": "畅玩：PS5 游戏串流到电脑上的 PS5Upload，带控制栏。",
   "alt.ps3upload": "PS3Upload 的主页：已连接的 PS3 和它的温度。",
   "alt.ps4home": "主页：已连接的 PS4，显示温度、可用空间和最近安装的游戏。",
-  "alt.shell": "PS5 上的 PS5Term：Linux shell 正在运行 uname、free、走 HTTPS 的 curl 和 df。",
+  "alt.shell": "PS5 上的 PS5Term 指南：查看文件、使用 Linux、从电脑连接，或学习操作。",
   "ava1.text": "PS5Upload 和 PS4Upload 里的文件传输，做成了 Rust 和 C 的库。快、加密，断线后从停下的地方继续。",
   "bio": "你好，我是一名<strong>全栈软件工程师</strong>。我给游戏主机做免费的开源工具，大多是和 AI 一起 <strong>vibe coding</strong> 出来的：想法、原型、弄坏、修好、发布，再来一遍。",
   "blog.heading": "博客",
