@@ -2,7 +2,7 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-26: 1,295,245 downloads · 2,049 stars · 454 releases.
+As of 2026-12-26: 1,295,511 downloads · 2,050 stars · 454 releases.
 
 ## Projects
 
@@ -15,7 +15,7 @@ As of 2026-12-26: 1,295,245 downloads · 2,049 stars · 454 releases.
 ## Not released yet (source only, no downloads)
 
 - [PS3Upload](https://ps3upload.phantomptr.com/): Send games and files to a jailbroken PS3, and control it from your computer. Tried on one PS3 so far. Source: https://github.com/phantomptr/ps3upload
-- [NS2Upload](https://github.com/phantomptr/ns2upload): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far.
+- [NS2Upload](https://ns2upload.phantomptr.com/): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far. Source: https://github.com/phantomptr/ns2upload
 
 ## Shipped lately
 

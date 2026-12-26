@@ -15,7 +15,7 @@ const LINKS = {
   coffee: "https://ko-fi.com/B0B81S0WUA",
   undefinedlab: "https://discord.gg/fzK3xddtrM",
   ps3upload: "https://ps3upload.phantomptr.com/", // these two are not released yet
-  ns2upload: "https://github.com/phantomptr/ns2upload",
+  ns2upload: "https://ns2upload.phantomptr.com/",
 };
 const mail = ["phantomptr", "gmail.com"].join("@");
 const pageText = (selector, fallback) => document.querySelector(selector)?.textContent.replace(/\s+/g, " ").trim() || fallback;

@@ -30,7 +30,7 @@ Every row of windows up there is a release. [Walk through the city](https://phan
 Not released yet, but you can follow along:
 
 - **[PS3Upload](https://ps3upload.phantomptr.com/)** ([source](https://github.com/phantomptr/ps3upload)): send games and files to a jailbroken PS3, and control it from your computer.
-- **[NS2Upload](https://github.com/phantomptr/ns2upload)**: a time machine for your Switch 2. It backs up saves and homebrew, and puts back the version that worked.
+- **[NS2Upload](https://ns2upload.phantomptr.com/)** ([source](https://github.com/phantomptr/ns2upload)): a time machine for your Switch 2. It backs up saves and homebrew, and puts back the version that worked.
 
 ### Good stories
 
