@@ -46,12 +46,22 @@ export function startTools({ words: w, lang, projects, ago, earn }) {
   const [drop, pick, out] = [$("file-drop"), $("file-pick"), $("file-answer")];
   const tell = (kind, text, link) => {
     out.className = `file-answer ${kind}`;
-    out.textContent = text;
+    const say = document.createElement("span");
+    say.textContent = text;
+    out.replaceChildren(say);
+    // The ghost has seen the file too, and it shows.
+    const face = { yes: "ok", no: "bug" }[kind];
+    if (face) {
+      const ghost = new Image(34, 45);
+      ghost.src = `/assets/ghost-${face}.svg`;
+      ghost.alt = "";
+      out.prepend(ghost);
+    }
     if (!link) return;
     const a = document.createElement("a");
     a.href = link;
     a.textContent = w.release;
-    out.append(" ", a);
+    say.append(" ", a);
   };
   const api = async (path) => {
     const res = await fetch(`https://api.github.com/repos/phantomptr/${path}`, { headers: { Accept: "application/vnd.github+json" } });

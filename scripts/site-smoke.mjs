@@ -10,6 +10,7 @@
 //   npx playwright install chromium
 //   node scripts/site-smoke.mjs            CHROME=/path/to/chrome uses that browser instead,
 //                                          BROWSER=firefox or BROWSER=webkit another engine
+import { createHash } from "node:crypto";
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, normalize } from "node:path";
@@ -207,6 +208,21 @@ async function useArcade() {
   }
 }
 
+/** The file check: a file GitHub knows is the real one, any other is not. GitHub is answered here. */
+async function useFileCheck() {
+  const page = await open("/tools", { lang: "de", width: 390 });
+  const body = Buffer.from("a real download");
+  const digest = `sha256:${createHash("sha256").update(body).digest("hex")}`;
+  const release = { tag_name: "v1.2.3", published_at: "2026-12-01T00:00:00Z", html_url: "https://github.com/phantomptr/ps5upload/releases/tag/v1.2.3", assets: [{ name: "PS5Upload-1.2.3.zip", digest }] };
+  await page.context().route("https://api.github.com/**", (route) => route.fulfill({ json: route.request().url().includes("/tags/") ? release : [release], headers: { "Access-Control-Allow-Origin": "*" } }));
+  for (const [buffer, kind, face] of [[body, "yes", "ok"], [Buffer.from("something else"), "no", "bug"]]) {
+    await page.locator("#file-pick").setInputFiles({ name: "PS5Upload-1.2.3.zip", mimeType: "application/zip", buffer });
+    await page.locator(`#file-answer.${kind} img[src$="ghost-${face}.svg"]`).waitFor({ timeout: 5000 }).catch(() => problems.push(`the file check: does not say ${kind}`));
+  }
+  if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) problems.push("the file check: its answer is too wide");
+  await page.context().close();
+}
+
 /** The city stands: its tallest day is drawn, and a press on the moon turns night into day. */
 async function useCity() {
   const page = await open("/", { scheme: "dark" });
@@ -226,7 +242,7 @@ async function useCity() {
   await page.context().close();
 }
 
-const jobs = [useTerminal, useFinder, useSearch, useArcade, useCity];
+const jobs = [useTerminal, useFinder, useSearch, useArcade, useFileCheck, useCity];
 const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^index\.html$/, "").replace(/\.html$/, "")}`);
 for (const path of ["/", "/play", "/tools", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));

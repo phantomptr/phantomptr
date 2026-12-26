@@ -1,0 +1,7 @@
+contact_links:
+  - name: Security problem (private)
+    url: https://github.com/phantomptr/phantomptr/security/advisories/new
+    about: Only you and I can see it. Please don't open a public issue for it.
+  - name: Question or bug in one of the apps
+    url: https://discord.gg/fzK3xddtrM
+    about: Ask on the UndefinedLab Discord, or open an issue in that app's own repository.

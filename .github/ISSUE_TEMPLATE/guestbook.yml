@@ -5,6 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        Found a security problem? Not here, please: [report it privately](https://github.com/phantomptr/phantomptr/security/advisories/new).
+
         A line or two, plain text: say hi, or say what you did with PS5Upload, PS4Upload, NS2Bench, PS5Term or AVA1.
         It is shown on https://phantomptr.com with your GitHub name. Links are left out. For a bug or a question,
         the project's own issues or the Discord are the place.
