@@ -13,7 +13,7 @@ const hash = (n) => {
   return x - Math.floor(x);
 };
 
-export function startCity({ data, box, canvas, tip, names, say, still, winter, onOpen }) {
+export function startCity({ data, box, canvas, tip, names, say, still, winter, fireworks, onOpen }) {
   // Two pictures: the houses, drawn again only when something about them changes, and over them
   // what moves (stars, snow, the light on the newest roof), which is cheap.
   const g = canvas.getContext("2d");
@@ -153,6 +153,36 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
   }
 
   const flakes = winter ? Array.from({ length: 70 }, (_, i) => [hash(i), hash(i + 200), 0.6 + hash(i + 400) * 1.6, 0.4 + hash(i + 600)]) : [];
+  /** One rocket after another: it climbs for a third of its time, then opens and falls. */
+  function rocket(at, k) {
+    const n = Math.floor(at) * 3 + k;
+    const p = at % 1;
+    const colors = Object.values(palette());
+    const x = (W < 760 ? 0.1 + hash(n + 70) * 0.8 : 0.5 + hash(n + 70) * 0.45) * W; // not behind the words
+    const y = ground * (0.16 + hash(n + 90) * 0.34);
+    s.fillStyle = s.strokeStyle = colors[Math.floor(hash(n + 30) * colors.length)];
+    if (p < 0.3) {
+      s.globalAlpha = 0.9;
+      s.fillRect(x - 1, ground - (ground - y) * Math.sin((p / 0.3) * (Math.PI / 2)), 2, 9);
+      return;
+    }
+    const q = (p - 0.3) / 0.7;
+    const wide = Math.min(1, 0.45 + W / 2200) * (90 + hash(n + 50) * 70);
+    const reach = (to) => wide * (1 - (1 - Math.max(0, to)) ** 3);
+    s.lineWidth = 2.6;
+    s.lineCap = "round";
+    s.globalAlpha = Math.min(1, (1 - q) * 1.7);
+    s.beginPath();
+    for (let i = 0; i < 48; i++) {
+      const a = (i / 24) * Math.PI * 2 + (i < 24 ? 0 : 0.13);
+      const ring = i < 24 ? 1 : 0.55;
+      const fall = 60 * q * q;
+      s.moveTo(x + Math.cos(a) * reach(q - 0.16) * ring, y + Math.sin(a) * reach(q - 0.16) * ring + fall * 0.7);
+      s.lineTo(x + Math.cos(a) * reach(q) * ring, y + Math.sin(a) * reach(q) * ring + fall);
+    }
+    s.stroke();
+  }
+
   function frame(t) {
     s.clearRect(0, 0, W, H);
     s.fillStyle = "#fff";
@@ -167,6 +197,7 @@ export function startCity({ data, box, canvas, tip, names, say, still, winter, o
       s.arc(((x + Math.sin(t / 3000 + y * 9) * 0.01 + 1) % 1) * W, yy, r, 0, 7);
       s.fill();
     }
+    if (fireworks) for (const k of [0, 1, 2]) rocket(t / 2700 + k / 3 + 0.2, k);
     // The newest release has a light on the roof.
     const d = days.findLastIndex((list) => list.length);
     s.fillStyle = "#ff6b68";

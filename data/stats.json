@@ -1,63 +1,63 @@
 {
-  "generated": "2026-12-25T12:17:59.735Z",
+  "generated": "2026-12-26T08:48:21.179Z",
   "totals": {
-    "stars": 1978,
-    "downloads": 1249752,
-    "releases": 444
+    "stars": 2045,
+    "downloads": 1290275,
+    "releases": 453
   },
   "repos": {
     "ps5upload": {
-      "stars": 1924,
-      "forks": 131,
-      "downloads": 1239199,
-      "releases": 329,
-      "latest": "v14.0.3"
+      "stars": 1991,
+      "forks": 134,
+      "downloads": 1279065,
+      "releases": 333,
+      "latest": "v14.0.7"
     },
     "ps4upload": {
       "stars": 39,
       "forks": 5,
-      "downloads": 6531,
-      "releases": 37,
-      "latest": "v14.0.2"
+      "downloads": 7089,
+      "releases": 42,
+      "latest": "v14.0.7"
     },
     "ns2bench": {
       "stars": 8,
       "forks": 0,
-      "downloads": 2548,
+      "downloads": 2561,
       "releases": 44,
       "latest": "v0.0.46"
     },
     "ps5term": {
       "stars": 5,
       "forks": 2,
-      "downloads": 1428,
+      "downloads": 1513,
       "releases": 10,
       "latest": "00.001.009"
     },
     "ava1": {
       "stars": 2,
       "forks": 0,
-      "downloads": 46,
+      "downloads": 47,
       "releases": 24,
       "latest": "v1.0.28"
     }
   },
   "community": {
-    "discord": 1659,
-    "crates": 20205
+    "discord": 1749,
+    "crates": 20801
   },
   "platforms": {
-    "windows": 682847,
-    "mac": 130820,
-    "linux": 139196,
-    "android": 157841,
-    "ios": 17221,
-    "console": 121533,
-    "other": 294
+    "windows": 705325,
+    "mac": 134339,
+    "linux": 142267,
+    "android": 162249,
+    "ios": 18100,
+    "console": 127700,
+    "other": 295
   },
-  "checks": 1250994,
+  "checks": 1280261,
   "status": {
-    "checked": "2026-12-25T12:17:59.735Z",
+    "checked": "2026-12-26T08:48:21.179Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -68,11 +68,18 @@
   },
   "log": [
     {
+      "repo": "ps4upload",
+      "tag": "v14.0.7",
+      "at": "2026-12-26T06:48:20Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7",
+      "note": "FTP servers that allow only a few connections"
+    },
+    {
       "repo": "ps5upload",
-      "tag": "v14.0.3",
-      "at": "2026-12-25T10:24:10Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.3",
-      "note": "A large upload no longer starts over at 100 % because of one damaged block"
+      "tag": "v14.0.7",
+      "at": "2026-12-26T06:00:36Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.7",
+      "note": "An unfinished package is no longer sent to the PS5's installer"
     },
     {
       "repo": "ns2bench",
@@ -80,13 +87,6 @@
       "at": "2026-12-25T03:08:21Z",
       "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46",
       "note": "Routes start sooner on a real console"
-    },
-    {
-      "repo": "ps4upload",
-      "tag": "v14.0.2",
-      "at": "2026-12-24T22:05:56Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.2",
-      "note": "Say what you want"
     },
     {
       "repo": "ps5term",
@@ -97,6 +97,15 @@
     }
   ],
   "recent": [
+    1798267700,
+    1798264836,
+    1798258272,
+    1798249239,
+    1798244392,
+    1798238558,
+    1798233284,
+    1798225887,
+    1798202949,
     1798194250,
     1798168101,
     1798163221,
@@ -262,9 +271,7 @@
     1795734863,
     1795724397,
     1795711985,
-    1795701323,
-    1795667825,
-    1795618261
+    1795701323
   ],
   "trend": [
     [
@@ -277,11 +284,12 @@
     ],
     [
       "2026-12-25",
-      31554
+      47427
     ]
   ],
   "calendar": {
-    "2026-12-25": 4,
+    "2026-12-26": 5,
+    "2026-12-25": 8,
     "2026-12-24": 11,
     "2026-12-23": 8,
     "2026-12-22": 9,

@@ -8,12 +8,13 @@
 //
 //   npm install --no-save playwright@1.66.1 @axe-core/playwright@4.14.1
 //   npx playwright install chromium
-//   node scripts/site-smoke.mjs            CHROME=/path/to/chrome uses that browser instead
+//   node scripts/site-smoke.mjs            CHROME=/path/to/chrome uses that browser instead,
+//                                          BROWSER=firefox or BROWSER=webkit another engine
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, normalize } from "node:path";
 import { AxeBuilder } from "@axe-core/playwright";
-import { chromium } from "playwright";
+import * as playwright from "playwright";
 
 const root = new URL("../", import.meta.url).pathname;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".xml": "application/xml", ".woff2": "font/woff2", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
@@ -35,7 +36,7 @@ const server = createServer(async (req, res) => {
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+const browser = await playwright[process.env.BROWSER || "chromium"].launch({ executablePath: process.env.CHROME || undefined });
 const problems = [];
 
 /** A page that reports everything that goes wrong on it. */
@@ -62,6 +63,8 @@ async function open(path, { lang = "en", width = 1280, scheme = "light" } = {}) 
 async function look(path, lang, width, scheme) {
   const fail = (msg) => problems.push(`${path} ${lang} ${width}px ${scheme}: ${msg}`);
   const page = await open(path, { lang, width, scheme });
+  // On a busy machine a browser can call the network quiet before the page has its words: give it a moment.
+  await page.waitForFunction((l) => document.documentElement.lang === l && !document.documentElement.classList.contains("i18n-wait") && document.querySelector("h1, .tagline"), lang, { timeout: 5000 }).catch(() => {});
   const state = await page.evaluate(() => ({
     lang: document.documentElement.lang,
     dir: document.documentElement.dir,
@@ -228,9 +231,12 @@ const posts = (await readdir(`${root}blog`)).map((f) => `/blog/${f.replace(/^ind
 for (const path of ["/", "/play", "/tools", "/nowhere", ...posts]) {
   for (const view of [["en", 1280, "light"], ["en", 390, "dark"], ["de", 390, "light"], ["tr", 320, "light"], ["ar", 1280, "dark"]]) jobs.push(() => look(path, ...view));
 }
+// PART=1/3 does the first third of the work: three of them can run side by side.
+const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
+jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % parts === part - 1));
 try {
   // Four at a time: a small runner has that many cores.
-  await Promise.all(Array.from({ length: 4 }, async () => {
+  await Promise.all(Array.from({ length: Number(process.env.AT_ONCE ?? 4) }, async () => {
     for (let job; (job = jobs.shift()); ) await job();
   }));
 } catch (e) {

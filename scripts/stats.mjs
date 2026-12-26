@@ -10,6 +10,7 @@
 //   llms.txt           the site for AI agents (llmstxt.org)
 //   feed.xml           every project's releases, and the posts of blog/, in one Atom feed
 //   index.html         the three figures in its HTML, for readers without JavaScript
+//   data/city-*.svg    the last 90 days of releases as a city, for the top of README.md
 //   README.md          the lines between <!-- stats:start --> and <!-- stats:end -->
 //
 //   node scripts/stats.mjs      rewrite them (GITHUB_TOKEN or GH_TOKEN raises the limit)
@@ -115,6 +116,44 @@ shipped.sort((a, b) => b.at.localeCompare(a.at));
   const names = Object.keys(PROJECTS);
   const list = shipped.map((r) => [Math.floor(Date.parse(r.at) / 60e3), names.indexOf(r.repo), r.tag]).reverse();
   write("data/releases.json", `${JSON.stringify({ projects: names, releases: list })}\n`);
+}
+
+// data/city-dark.svg and city-light.svg: the homepage's city as a picture, for the GitHub profile.
+{
+  const [W, H, GROUND, DAYS] = [1200, 340, 316, 90];
+  const COLORS = {
+    dark: { sky: ["#0a0b2a", "#1a1850", "#6b3f74"], far: "#171640", house: "#0c0d2b", edge: "#3a3b82", ground: "#0a0b22", orb: "#eef0ff", windows: ["#5eb0ff", "#a99bff", "#ff7d86", "#5eead4", "#ffc65c"] },
+    light: { sky: ["#a9cdfb", "#d5e4fb", "#fbe3d3"], far: "#b7cbf0", house: "#f7faff", edge: "#8ea9dc", ground: "#dfe8f8", orb: "#ffd76a", windows: ["#1a7fe8", "#6a5be0", "#e5404e", "#0d9c8a", "#e0930a"] },
+  };
+  const hash = (n) => {
+    const x = Math.sin(n * 127.1 + 11.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const r = (n) => Math.round(n * 10) / 10;
+  const names = Object.keys(PROJECTS);
+  const last = Math.floor(now / DAY);
+  const days = Array.from({ length: DAYS }, () => []);
+  for (const rel of [...shipped].reverse()) days[Math.floor(Date.parse(rel.at) / DAY) - last + DAYS - 1]?.push(names.indexOf(rel.repo));
+  const col = (W - 40) / DAYS;
+  const floor = Math.min(17, (H - 110) / Math.max(...days.map((d) => d.length)));
+  for (const [name, c] of Object.entries(COLORS)) {
+    const dark = name === "dark";
+    const windows = c.windows.map(() => ["", ""]); // for each project: the steady ones, and those that flicker
+    let houses = "";
+    days.forEach((list, d) => {
+      if (!list.length) return;
+      const x = 20 + d * col;
+      const top = GROUND - list.length * floor - 3;
+      houses += `M${r(x)} ${GROUND}V${r(top)}h${r(col - 2)}V${GROUND}z`;
+      list.forEach((p, f) => {
+        const w = (col - 7) / 2;
+        for (const k of [0, 1]) windows[p][hash(d * 31 + f * 7 + k) > 0.86 ? 1 : 0] += `M${r(x + 1.7 + k * (w + 1.6))} ${r(GROUND - (f + 1) * floor + 1.5)}h${r(w)}v${r(floor - 4)}h-${r(w)}z`;
+      });
+    });
+    const stars = dark ? Array.from({ length: 70 }, (_, i) => `<circle cx="${r(hash(i) * W)}" cy="${r(hash(i + 999) * 190)}" r="${r(0.5 + hash(i + 50))}" opacity="${r(0.3 + hash(i + 7) * 0.6)}"/>`).join("") : "";
+    const hills = Array.from({ length: 31 }, (_, i) => `M${i * 40 - 6} ${GROUND}v${-r(24 + hash(i * 3) * 80)}h36V${GROUND}z`).join("");
+    write(`data/city-${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img"><title>A city: one tower a day, one row of windows for every release of the last ${DAYS} days</title><defs><linearGradient id="s" x2="0" y2="1">${c.sky.map((color, i) => `<stop offset="${i / 2}" stop-color="${color}"/>`).join("")}</linearGradient><linearGradient id="g" x2="1" y2="1"><stop stop-color="#5eb0ff"/><stop offset=".55" stop-color="#8a7dff"/><stop offset="1" stop-color="#ff6b68"/></linearGradient><clipPath id="c"><rect width="${W}" height="${H}" rx="18"/></clipPath></defs><style>@media (prefers-reduced-motion:no-preference){.f{animation:f 5s ease-in-out infinite}.f1{animation-delay:-1.7s}.f2{animation-delay:-3.1s}.b{animation:b 4s ease-in-out infinite}}@keyframes f{50%{opacity:.25}}@keyframes b{50%{transform:translateY(-9px)}}</style><g clip-path="url(#c)"><path fill="url(#s)" d="M0 0h${W}v${H}H0z"/><g fill="#fff">${stars}</g><circle cx="1076" cy="66" r="30" fill="${c.orb}"/>${dark ? '<g fill="#c9cdf0"><circle cx="1066" cy="58" r="6"/><circle cx="1084" cy="76" r="8"/></g>' : ""}<path fill="${c.far}" d="${hills}"/><path fill="${c.house}" stroke="${c.edge}" stroke-width=".8" d="${houses}"/>${windows.map(([steady, some], p) => `<path fill="${c.windows[p]}" d="${steady}"/><path class="f f${p % 3}" fill="${c.windows[p]}" d="${some}"/>`).join("")}<path fill="${c.ground}" d="M0 ${GROUND}h${W}v${H - GROUND}H0z"/><g class="b"><g transform="translate(150 34) scale(.2) translate(-120 -90)"><path d="M136 250C136 160 190 104 256 104S376 160 376 250L376 410Q356 440 336 410Q316 380 296 410Q276 440 256 410Q236 380 216 410Q196 440 176 410Q156 380 136 410Z" fill="url(#g)"/><path fill="none" stroke="#0b1120" stroke-width="13" stroke-linecap="round" d="M212 228V276M191 240L233 264M191 264L233 240M300 228V276M279 240L321 264M279 264L321 240"/></g></g></g></svg>\n`);
+  }
 }
 
 // The newest of each project, so one that ships daily does not fill the list.

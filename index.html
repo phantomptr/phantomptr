@@ -217,8 +217,8 @@
     <div class="card facts">
         <dl class="stats" id="stats">
           <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">1.2M</dd></div>
-          <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">1.9K</dd></div>
-          <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">444</dd></div>
+          <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">2K</dd></div>
+          <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">453</dd></div>
         </dl>
         <nav class="links" data-i18n-attr="aria-label:nav.label" aria-label="Elsewhere">
           <a href="https://github.com/phantomptr" rel="me">
@@ -307,7 +307,7 @@
             <img src="assets/shots/ps4upload-light.webp" srcset="assets/shots/ps4upload-light-640.webp 640w, assets/shots/ps4upload-light-1280.webp 1280w, assets/shots/ps4upload-light.webp 1600w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" data-i18n-attr="alt:alt.ps4home" alt="Home: the PS4 is connected, with its temperatures, free space and the games installed lately." width="1600" height="1000" loading="lazy" decoding="async" />
           </picture>
         </a>
-        <p data-i18n="ps4upload.text">The PS4 sibling of PS5Upload: send games and files, install them, and manage the console from your computer, phone or browser. Still young, tested on one PS4 Pro so far. Needs a jailbroken PS4.</p>
+        <p data-i18n="ps4upload.text">Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4.</p>
         <div class="actions">
           <a class="btn primary" href="https://ps4upload.phantomptr.com/" data-i18n="ps5upload.site">Website and downloads</a>
           <a class="btn" href="https://github.com/phantomptr/ps4upload" data-i18n="projects.source">Source on GitHub</a>
@@ -398,9 +398,31 @@
       </div>
     </section>
 
+    <section aria-labelledby="blog-title">
+      <h2 id="blog-title"><a href="/blog/" data-i18n="blog.heading">Blog</a></h2>
+      <p class="under" data-i18n="blog.tagline">What I built, what broke, and what I measured.</p>
+      <div class="tiles">
+        <a class="tile post" href="/blog/usb-adapter" lang="en">
+          <img src="/assets/covers/usb-adapter.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+          <h3 dir="auto">A 10G adapter, stuck at 220 MB/s</h3>
+          <p dir="auto">Somebody plugged a 10 gigabit network adapter into their PS5 and got 220 MB/s. My first three fixes did nothing. This is how it got to 350.</p>
+        </a>
+        <a class="tile post" href="/blog/how-a-friend-joins" lang="en">
+          <img src="/assets/covers/how-a-friend-joins.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+          <h3 dir="auto">How a friend ends up on your PS5</h3>
+          <p dir="auto">You send a link, and your friend is Player 2 on your console. This is what happens in between.</p>
+        </a>
+        <a class="tile post" href="/blog/linux-on-a-ps5" lang="en">
+          <img src="/assets/covers/linux-on-a-ps5.svg" alt="" width="640" height="360" loading="lazy" decoding="async" />
+          <h3 dir="auto">Two ways to run Linux programs on a PS5</h3>
+          <p dir="auto">PS5Term runs Linux twice: once inside an emulator, and once straight on the PS5's CPU. One is slow and behaves. The other was about 45 times faster in my test, and has holes.</p>
+        </a>
+      </div>
+    </section>
+
     <section aria-labelledby="more-title">
       <h2 id="more-title" data-i18n="more.title">More to explore</h2>
-      <div class="tiles">
+      <div class="tiles two">
         <a class="tile tile-play" href="/play">
           <svg viewBox="0 0 320 170" aria-hidden="true"><g fill="#2b2c70"><path d="M150 0h40v52h-40zM150 122h40v48h-40zM250 0h40v84h-40zM250 148h40v22h-40z"/></g><g fill="#5eb0ff"><path d="M158 10h7v7h-7zm16 0h7v7h-7zm-16 16h7v7h-7zm16 0h7v7h-7zm-16 108h7v7h-7zm16 0h7v7h-7z"/></g><g fill="#ffc65c"><path d="M258 12h7v7h-7zm16 0h7v7h-7zm-16 18h7v7h-7zm16 0h7v7h-7zm-16 18h7v7h-7zm16 0h7v7h-7z"/></g><image class="a-float" href="/assets/ghost.svg" x="52" y="52" width="54" height="68"/></svg>
           <h3 data-i18n="nav.play">Play</h3>
@@ -410,11 +432,6 @@
           <svg viewBox="0 0 320 170" aria-hidden="true"><path d="M70 130a90 90 0 0 1 180 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="16" stroke-linecap="round"/><path d="M70 130a90 90 0 0 1 135-78" fill="none" stroke="#5eead4" stroke-width="16" stroke-linecap="round"/><path class="a-needle" d="M160 130 196 70" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="130" r="10" fill="#fff"/></svg>
           <h3 data-i18n="nav.tools">Tools</h3>
           <p data-i18n="more.tools">How long will it take? Is this file real? Is the site up?</p>
-        </a>
-        <a class="tile tile-blog" href="/blog/">
-          <svg viewBox="0 0 320 170" aria-hidden="true"><g fill="#fff" fill-opacity=".9"><rect x="60" y="112" width="26" height="28" rx="4"/><rect x="98" y="104" width="26" height="36" rx="4"/><rect x="136" y="108" width="26" height="32" rx="4"/><rect x="174" y="88" width="26" height="52" rx="4"/></g><rect x="212" y="36" width="26" height="104" rx="4" fill="#ffd76a"/><path d="M48 150h204" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg>
-          <h3 data-i18n="blog.heading">Blog</h3>
-          <p data-i18n="blog.tagline">What I built, what broke, and what I measured.</p>
         </a>
       </div>
     </section>

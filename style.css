@@ -2140,8 +2140,48 @@ html {
 .tile-tools svg {
   background: linear-gradient(#06262b, #0b4a4c 55%, #17776c);
 }
-.tile-blog svg {
-  background: linear-gradient(#0b2f66, #1560b8 55%, #58a6ff);
+.tile img,
+.note .cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.post h3 {
+  font-size: 17px;
+  line-height: 1.35;
+}
+h2 > a {
+  color: inherit;
+}
+.under {
+  margin: -8px 0 18px;
+  color: var(--muted);
+}
+.note .cover {
+  border-radius: 14px;
+}
+@media (min-width: 760px) {
+  .tiles.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .two .tile svg {
+    height: 230px;
+  }
+  /* A post in the list: its cover, and the words beside it. */
+  .note:has(> .cover) {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+  }
+  .note > .cover {
+    grid-row: 1 / -1;
+  }
+}
+@media (max-width: 759px) {
+  .note > .cover {
+    margin-bottom: 14px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(.cab, .tile):hover .a-float {
@@ -2702,6 +2742,10 @@ html {
   .tile svg {
     grid-row: span 2;
     height: 100%;
+  }
+  .tile.post {
+    display: block;
+    padding-bottom: 4px;
   }
   .tile h3 {
     align-self: end;

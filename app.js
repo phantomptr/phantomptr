@@ -107,6 +107,8 @@ const season = (() => {
   if ((month === 10 && day >= 25) || (month === 11 && day === 1)) return "halloween";
   return "";
 })();
+/** New Year's Eve and New Year's Day: fireworks over the city. ?season=newyear shows them. */
+const newYear = season === "newyear" || (season === "winter" && [new Date().getMonth(), new Date().getDate()].join() in { "11,31": 1, "0,1": 1 });
 
 // Sound: silent until the terminal's "sound on", and kept that way in this browser. A few
 // square-wave notes, made here: nothing is downloaded.
@@ -460,7 +462,8 @@ if ($("city")) {
         names: REPOS,
         say: (app, tag, when) => `${app} ${tag}, ${date.format(when)}`,
         still: reduceMotion,
-        winter: season === "winter",
+        winter: season === "winter" || newYear,
+        fireworks: newYear,
         onOpen: () => {},
       });
     })
@@ -811,7 +814,7 @@ function confetti() {
     const eyes = ghost.querySelector(".ghost-eyes");
     const speak = (text) => say(text, true);
     // A hat for the last weeks of the year; around Halloween a pointed one, and pumpkin colors.
-    if (season === "winter") {
+    if (season === "winter" || newYear) {
       ghost.firstChild.insertAdjacentHTML("beforeend", `<path d="M150 186C176 92 262 44 336 86c38 22 58 62 60 110-22-44-52-62-86-56Z" fill="#e5484d"/><circle cx="398" cy="204" r="22" fill="#fff"/><path d="M146 196q110-70 196-56" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>`);
     } else if (season === "halloween") {
       ghost.querySelectorAll("stop").forEach((stop, i) => stop.setAttribute("stop-color", ["#ffb347", "#ff7a1a", "#8a3ffc"][i]));

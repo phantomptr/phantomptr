@@ -116,7 +116,7 @@
   "projects.source": "Source on GitHub",
   "projects.story": "The story behind it",
   "projects.title": "Projects",
-  "ps4upload.text": "The PS4 sibling of PS5Upload: send games and files, install them, and manage the console from your computer, phone or browser. Still young, tested on one PS4 Pro so far. Needs a jailbroken PS4.",
+  "ps4upload.text": "Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4.",
   "ps5term.meta": "PS5 homebrew app",
   "ps5term.text": "A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5.",
   "ps5upload.meta": "Desktop · Mobile · Browser",
