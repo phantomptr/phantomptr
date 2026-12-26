@@ -39,6 +39,7 @@
   <link rel="alternate" type="application/atom+xml" title="PS5Upload releases" href="https://github.com/phantomptr/ps5upload/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="PS4Upload releases" href="https://github.com/phantomptr/ps4upload/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="NS2Bench releases" href="https://github.com/phantomptr/ns2bench/releases.atom" />
+  <link rel="alternate" type="application/atom+xml" title="NS2Upload releases" href="https://github.com/phantomptr/ns2upload/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="PS5Term releases" href="https://github.com/phantomptr/ps5term/releases.atom" />
   <link rel="alternate" type="application/atom+xml" title="AVA1 releases" href="https://github.com/phantomptr/ava1/releases.atom" />
   <link rel="icon" href="assets/favicon.png" />
@@ -154,6 +155,16 @@
       },
       {
         "@type": "SoftwareApplication",
+        "name": "NS2Upload",
+        "url": "https://ns2upload.phantomptr.com/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "description": "Backs up the saves and homebrew of a Nintendo Switch 2 with kaiHEN to your computer, keeps older versions, and puts them back.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://phantomptr.com/#me" }
+      },
+      {
+        "@type": "SoftwareApplication",
         "name": "PS5Term",
         "url": "https://ps5term.phantomptr.com/",
         "applicationCategory": "UtilitiesApplication",
@@ -216,9 +227,9 @@
 
     <div class="card facts">
         <dl class="stats" id="stats">
-          <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">1.2M</dd></div>
+          <div><dt data-i18n="stats.downloads">downloads</dt><dd id="stat-downloads">1.3M</dd></div>
           <div><dt data-i18n="stats.stars">GitHub stars</dt><dd id="stat-stars">2K</dd></div>
-          <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">454</dd></div>
+          <div><dt data-i18n="stats.releases">releases shipped</dt><dd id="stat-releases">458</dd></div>
         </dl>
         <nav class="links" data-i18n-attr="aria-label:nav.label" aria-label="Elsewhere">
           <a href="https://github.com/phantomptr" rel="me">
@@ -340,6 +351,30 @@
         </div>
       </article>
 
+      <article class="card" id="ns2upload">
+        <div class="card-head">
+          <img src="assets/ns2upload.svg" alt="" width="56" height="56" />
+          <div>
+            <h3><a href="https://ns2upload.phantomptr.com/">NS2Upload</a></h3>
+            <p class="meta">
+              <span id="ns2upload-version">Windows · macOS · Linux</span>
+              <span class="stars" id="stars-ns2upload"></span>
+            </p>
+          </div>
+        </div>
+        <a class="shot" href="https://ns2upload.phantomptr.com/" tabindex="-1">
+          <picture>
+            <img src="assets/shots/ns2upload-1280.webp" srcset="assets/shots/ns2upload-640.webp 640w, assets/shots/ns2upload-1280.webp 1262w" sizes="(min-width: 1100px) min(30vw, 380px), (min-width: 760px) 46vw, 92vw" data-i18n-attr="alt:alt.ns2upload" alt="NS2Upload: a list of backups by time, and what each one can put back." width="1262" height="789" loading="lazy" decoding="async" />
+          </picture>
+        </a>
+        <p data-i18n="ns2upload.text">A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/phantomptr/ns2upload/releases/latest" data-i18n="ns2upload.get">Get NS2Upload</a>
+          <a class="btn" href="https://ns2upload.phantomptr.com/" data-i18n="soon.site">Website</a>
+          <a class="btn" href="https://github.com/phantomptr/ns2upload" data-i18n="projects.source">Source on GitHub</a>
+        </div>
+      </article>
+
       <article class="card" id="ps5term">
         <div class="card-head">
           <img src="assets/ps5term.svg" alt="" width="56" height="56" />
@@ -398,7 +433,7 @@
       </div>
     </section>
 
-    <!-- In the open on GitHub, but not released: no downloads here until they are. -->
+    <!-- In the open on GitHub, but not released: no downloads here until it is. -->
     <section aria-labelledby="soon-title">
       <h2 id="soon-title" data-i18n="soon.title">Coming next</h2>
       <div class="projects">
@@ -420,26 +455,6 @@
         <div class="actions">
           <a class="btn primary" href="https://ps3upload.phantomptr.com/" data-i18n="soon.site">Website</a>
           <a class="btn" href="https://github.com/phantomptr/ps3upload" data-i18n="projects.source">Source on GitHub</a>
-        </div>
-      </article>
-
-      <article class="card" id="ns2upload">
-        <div class="card-head">
-          <img src="assets/ns2upload.svg" alt="" width="56" height="56" />
-          <div>
-            <h3><a href="https://ns2upload.phantomptr.com/">NS2Upload</a></h3>
-            <p class="meta"><span class="soon" data-i18n="soon.badge">Not released yet</span></p>
-          </div>
-        </div>
-        <a class="shot" href="https://ns2upload.phantomptr.com/" tabindex="-1">
-          <picture>
-            <img src="assets/shots/ns2upload-1280.webp" srcset="assets/shots/ns2upload-640.webp 640w, assets/shots/ns2upload-1280.webp 1262w" sizes="(min-width: 760px) min(46vw, 590px), 92vw" data-i18n-attr="alt:alt.ns2upload" alt="NS2Upload: a list of backups by time, and what each one can put back." width="1262" height="789" loading="lazy" decoding="async" />
-          </picture>
-        </a>
-        <p data-i18n="ns2upload.text">A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://ns2upload.phantomptr.com/" data-i18n="soon.site">Website</a>
-          <a class="btn" href="https://github.com/phantomptr/ns2upload" data-i18n="projects.source">Source on GitHub</a>
         </div>
       </article>
       </div>
@@ -544,6 +559,7 @@
     <a href="#ps5upload" title="PS5Upload" aria-label="PS5Upload"><img src="assets/ps5upload.png" alt="" width="40" height="40" /></a>
     <a href="#ps4upload" title="PS4Upload" aria-label="PS4Upload"><img src="assets/ps4upload.svg" alt="" width="40" height="40" /></a>
     <a href="#ns2bench" title="NS2Bench" aria-label="NS2Bench"><img src="assets/ns2bench.svg" alt="" width="40" height="40" /></a>
+    <a href="#ns2upload" title="NS2Upload" aria-label="NS2Upload"><img src="assets/ns2upload.svg" alt="" width="40" height="40" /></a>
     <a href="#ps5term" title="PS5Term" aria-label="PS5Term"><img src="assets/ps5term.svg" alt="" width="40" height="40" /></a>
     <a href="#ava1" title="AVA1" aria-label="AVA1"><img src="assets/ava1.svg" alt="" width="40" height="40" /></a>
   </nav>

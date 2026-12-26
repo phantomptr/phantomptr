@@ -4,8 +4,8 @@
 // Loaded by app.js. The data is data/releases.json (scripts/stats.mjs writes it once a day).
 const DAY = 1440; // minutes
 const COLORS = {
-  night: { ps5upload: "#5eb0ff", ps4upload: "#a99bff", ns2bench: "#ff7d86", ps5term: "#5eead4", ava1: "#ffc65c" },
-  day: { ps5upload: "#1a7fe8", ps4upload: "#6a5be0", ns2bench: "#e5404e", ps5term: "#0d9c8a", ava1: "#e0930a" },
+  night: { ps5upload: "#5eb0ff", ps4upload: "#a99bff", ns2bench: "#ff7d86", ns2upload: "#b6e35a", ps5term: "#5eead4", ava1: "#ffc65c" },
+  day: { ps5upload: "#1a7fe8", ps4upload: "#6a5be0", ns2bench: "#e5404e", ns2upload: "#5a8f00", ps5term: "#0d9c8a", ava1: "#e0930a" },
 };
 /** The same "random" number for the same seed, so the city is the same at every visit. */
 const hash = (n) => {

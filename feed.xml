@@ -2,11 +2,43 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://phantomptr.com/feed.xml</id>
   <title>PhantomPtr: releases and posts</title>
-  <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
+  <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-26T09:37:06Z</updated>
+  <updated>2026-12-26T17:03:49Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1</id>
+    <title>NS2Upload v0.0.1</title>
+    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1" />
+    <updated>2026-12-26T17:03:49Z</updated>
+    <category term="ns2upload" />
+    <summary>Copies all saves and your whole homebrew setup to your computer and keeps older versions</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10</id>
+    <title>PS5Upload v14.0.10</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10" />
+    <updated>2026-12-26T16:30:47Z</updated>
+    <category term="ps5upload" />
+    <summary>&quot;Skip these saves&quot; skips them</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.9</id>
+    <title>PS5Upload v14.0.9</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.9" />
+    <updated>2026-12-26T13:35:47Z</updated>
+    <category term="ps5upload" />
+    <summary>Backup &amp; Restore brings your saves back again</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.8</id>
+    <title>PS4Upload v14.0.8</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.8" />
+    <updated>2026-12-26T11:45:02Z</updated>
+    <category term="ps4upload" />
+    <summary>Your devices no longer share settings and the console list through a PS4 by themselves</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8</id>
     <title>PS5Upload v14.0.8</title>
@@ -214,38 +246,6 @@
     <updated>2026-12-23T19:25:46Z</updated>
     <category term="ps5upload" />
     <summary>PS5Upload no longer starts things on your PS5 through Payload Manager by itself (#903)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.007</id>
-    <title>PS5Term 00.001.007</title>
-    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.007" />
-    <updated>2026-12-23T19:01:25Z</updated>
-    <category term="ps5term" />
-    <summary>Your own keys and buttons</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.006</id>
-    <title>PS5Term 00.001.006</title>
-    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.006" />
-    <updated>2026-12-23T18:30:11Z</updated>
-    <category term="ps5term" />
-    <summary>Linux at full speed (experimental)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v0.0.37</id>
-    <title>PS4Upload v0.0.37</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v0.0.37" />
-    <updated>2026-12-23T04:49:08Z</updated>
-    <category term="ps4upload" />
-    <summary>GoldHEN works on firmware 13.52 to 14.04 (#188, #190)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.23</id>
-    <title>AVA1 v1.0.23</title>
-    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.23" />
-    <updated>2026-12-23T03:14:23Z</updated>
-    <category term="ava1" />
-    <summary>Shortening the job's journal left out the files that only the log was sure to hold</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>

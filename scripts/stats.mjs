@@ -22,6 +22,7 @@ const PROJECTS = {
   ps5upload: { name: "PS5Upload", url: "https://ps5upload.phantomptr.com/", text: "ps5upload.text" },
   ps4upload: { name: "PS4Upload", url: "https://ps4upload.phantomptr.com/", text: "ps4upload.text" },
   ns2bench: { name: "NS2Bench", url: "https://ns2bench.phantomptr.com/", text: "ns2bench.text" },
+  ns2upload: { name: "NS2Upload", url: "https://ns2upload.phantomptr.com/", text: "ns2upload.text" },
   ps5term: { name: "PS5Term", url: "https://ps5term.phantomptr.com/", text: "ps5term.text" },
   ava1: { name: "AVA1", url: "https://github.com/phantomptr/ava1", text: "ava1.text" },
 };
@@ -60,13 +61,13 @@ const today = now.toISOString().slice(0, 10);
  *  the apps read, checksums, licenses). The operating systems are asked first: every file of
  *  PS5Upload has "ps5" in its name. */
 function platform(name) {
-  if (/(^|[-.])(latest|altstore)\.json$|^LICENSE|^NOTICE|LICENSES|SHA256SUMS|\.sha256$|\.sig$/i.test(name)) return null;
+  if (/(^|[-.])(latest|altstore)\.json$|^LICENSE|^NOTICE|LICENSES|NOTICES|SHA256SUMS|\.sha256$|\.sig$/i.test(name)) return null;
   if (/android|\.apk$/i.test(name)) return "android";
   if (/[-_.]ios[-_.]|\.ipa$/i.test(name)) return "ios";
   if (/[-_.]win(dows)?[-_.]|\.exe$|\.msi$/i.test(name)) return "windows";
   if (/[-_.]mac(os)?[-_.]|\.dmg$/i.test(name)) return "mac";
   if (/linux|\.AppImage$|\.deb$|\.rpm$/i.test(name)) return "linux";
-  if (/\.pkg$|\.elf$|^PS5Term-|-Play-/i.test(name)) return "console";
+  if (/\.pkg$|\.elf$|\.nro$|^PS5Term-|-Play-/i.test(name)) return "console";
   return "other"; // source archives, board firmware
 }
 
@@ -122,8 +123,8 @@ shipped.sort((a, b) => b.at.localeCompare(a.at));
 {
   const [W, H, GROUND, DAYS] = [1200, 340, 316, 90];
   const COLORS = {
-    dark: { sky: ["#0a0b2a", "#1a1850", "#6b3f74"], far: "#171640", house: "#0c0d2b", edge: "#3a3b82", ground: "#0a0b22", orb: "#eef0ff", windows: ["#5eb0ff", "#a99bff", "#ff7d86", "#5eead4", "#ffc65c"] },
-    light: { sky: ["#a9cdfb", "#d5e4fb", "#fbe3d3"], far: "#b7cbf0", house: "#f7faff", edge: "#8ea9dc", ground: "#dfe8f8", orb: "#ffd76a", windows: ["#1a7fe8", "#6a5be0", "#e5404e", "#0d9c8a", "#e0930a"] },
+    dark: { sky: ["#0a0b2a", "#1a1850", "#6b3f74"], far: "#171640", house: "#0c0d2b", edge: "#3a3b82", ground: "#0a0b22", orb: "#eef0ff", windows: ["#5eb0ff", "#a99bff", "#ff7d86", "#b6e35a", "#5eead4", "#ffc65c"] },
+    light: { sky: ["#a9cdfb", "#d5e4fb", "#fbe3d3"], far: "#b7cbf0", house: "#f7faff", edge: "#8ea9dc", ground: "#dfe8f8", orb: "#ffd76a", windows: ["#1a7fe8", "#6a5be0", "#e5404e", "#5a8f00", "#0d9c8a", "#e0930a"] },
   };
   const hash = (n) => {
     const x = Math.sin(n * 127.1 + 11.7) * 43758.5453;
@@ -291,7 +292,6 @@ ${Object.entries(PROJECTS)
 ## Not released yet (source only, no downloads)
 
 - [PS3Upload](https://ps3upload.phantomptr.com/): ${plain("ps3upload.text")} Source: https://github.com/${OWNER}/ps3upload
-- [NS2Upload](https://ns2upload.phantomptr.com/): ${plain("ns2upload.text")} Source: https://github.com/${OWNER}/ns2upload
 
 ## Shipped lately
 

@@ -42,10 +42,10 @@ function build() {
   add(w.pages, w.guestbook, "/#guest-title", "guestbook sign");
   for (const [id, name] of Object.entries(ctx.projects)) {
     const site = id === "ava1" ? "https://github.com/phantomptr/ava1" : `https://${id}.phantomptr.com/?lang=${ctx.lang}`;
-    add(w.projects, name, site, `${id} ${document.querySelector(`#${id} > p`)?.textContent ?? ""} download ps5 ps4 switch console`, true);
+    add(w.projects, name, site, `${id} ${document.querySelector(`#${id} > p`)?.textContent ?? ""} download ps5 ps4 switch console backup`, true);
     add(w.projects, `${name}: GitHub`, `https://github.com/phantomptr/${id}`, `${id} source code github issues releases`);
   }
-  for (const [id, name] of [["ps3upload", "PS3Upload"], ["ns2upload", "NS2Upload"]]) add(w.projects, name, `/#${id}`, `${id} ${document.querySelector(`#${id} > p`)?.textContent ?? ""} ps3 switch 2 backup not released yet`);
+  add(w.projects, "PS3Upload", "/#ps3upload", `ps3upload ${document.querySelector("#ps3upload > p")?.textContent ?? ""} ps3 not released yet`);
   for (const [name, hash] of [["Call Stack", "stack"], ["Phantom Flight", "flight"], ["Free Memory", "memory"], ["Heap Crawl", "heap"], [w.daily, "daily"]]) add(w.play, name, `/play#${hash}`, "game arcade play");
   add(w.tools, w.time, "/tools#time", "transfer time speed calculator upload how long gb mb/s");
   add(w.tools, w.file, "/tools#file", "sha256 checksum genuine real malware virus verify download file");

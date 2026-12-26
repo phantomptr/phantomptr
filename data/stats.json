@@ -1,36 +1,43 @@
 {
-  "generated": "2026-12-26T11:43:57.662Z",
+  "generated": "2026-12-26T17:05:39.845Z",
   "totals": {
-    "stars": 2050,
-    "downloads": 1296204,
-    "releases": 454
+    "stars": 2068,
+    "downloads": 1315160,
+    "releases": 458
   },
   "repos": {
     "ps5upload": {
-      "stars": 1996,
-      "forks": 134,
-      "downloads": 1284938,
-      "releases": 334,
-      "latest": "v14.0.8"
+      "stars": 2011,
+      "forks": 135,
+      "downloads": 1302247,
+      "releases": 336,
+      "latest": "v14.0.10"
     },
     "ps4upload": {
       "stars": 39,
       "forks": 5,
-      "downloads": 7135,
-      "releases": 42,
-      "latest": "v14.0.7"
+      "downloads": 8765,
+      "releases": 43,
+      "latest": "v14.0.8"
     },
     "ns2bench": {
-      "stars": 8,
+      "stars": 9,
       "forks": 0,
       "downloads": 2561,
       "releases": 44,
       "latest": "v0.0.46"
     },
+    "ns2upload": {
+      "stars": 2,
+      "forks": 0,
+      "downloads": 0,
+      "releases": 1,
+      "latest": "v0.0.1"
+    },
     "ps5term": {
       "stars": 5,
       "forks": 2,
-      "downloads": 1523,
+      "downloads": 1540,
       "releases": 10,
       "latest": "00.001.009"
     },
@@ -43,21 +50,21 @@
     }
   },
   "community": {
-    "discord": 1752,
-    "crates": 20801
+    "discord": 1759,
+    "crates": 20888
   },
   "platforms": {
-    "windows": 708873,
-    "mac": 134878,
-    "linux": 142712,
-    "android": 162785,
-    "ios": 18204,
-    "console": 128457,
+    "windows": 717842,
+    "mac": 137175,
+    "linux": 145842,
+    "android": 164562,
+    "ios": 18687,
+    "console": 130757,
     "other": 295
   },
-  "checks": 1284397,
+  "checks": 1293795,
   "status": {
-    "checked": "2026-12-26T11:43:57.662Z",
+    "checked": "2026-12-26T17:05:39.845Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -70,18 +77,25 @@
   },
   "log": [
     {
+      "repo": "ns2upload",
+      "tag": "v0.0.1",
+      "at": "2026-12-26T17:03:49Z",
+      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1",
+      "note": "Copies all saves and your whole homebrew setup to your computer and keeps older versions"
+    },
+    {
       "repo": "ps5upload",
-      "tag": "v14.0.8",
-      "at": "2026-12-26T09:37:06Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8",
-      "note": "Your set-up stays with you. Please update all your devices"
+      "tag": "v14.0.10",
+      "at": "2026-12-26T16:30:47Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10",
+      "note": "\"Skip these saves\" skips them"
     },
     {
       "repo": "ps4upload",
-      "tag": "v14.0.7",
-      "at": "2026-12-26T06:48:20Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7",
-      "note": "FTP servers that allow only a few connections"
+      "tag": "v14.0.8",
+      "at": "2026-12-26T11:45:02Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.8",
+      "note": "Your devices no longer share settings and the console list through a PS4 by themselves"
     },
     {
       "repo": "ns2bench",
@@ -89,16 +103,13 @@
       "at": "2026-12-25T03:08:21Z",
       "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46",
       "note": "Routes start sooner on a real console"
-    },
-    {
-      "repo": "ps5term",
-      "tag": "00.001.009",
-      "at": "2026-12-24T17:28:53Z",
-      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.009",
-      "note": "SSH works again after rest mode"
     }
   ],
   "recent": [
+    1798304629,
+    1798302647,
+    1798292147,
+    1798285502,
     1798277826,
     1798267700,
     1798264836,
@@ -272,9 +283,7 @@
     1795741852,
     1795739032,
     1795734863,
-    1795724397,
-    1795711985,
-    1795701323
+    1795724397
   ],
   "trend": [
     [
@@ -291,11 +300,11 @@
     ],
     [
       "2026-12-26",
-      47576
+      54517
     ]
   ],
   "calendar": {
-    "2026-12-26": 6,
+    "2026-12-26": 10,
     "2026-12-25": 8,
     "2026-12-24": 11,
     "2026-12-23": 8,

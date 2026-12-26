@@ -482,7 +482,7 @@ const api = (path) =>
 /** 1066285 → "1.1M", in the visitor's language. */
 const compact = (n) => new Intl.NumberFormat(lang, { notation: "compact", maximumFractionDigits: 1, roundingMode: "floor" }).format(n); // floor: 1.99M is not 2M yet
 const stars = (n) => `★ ${compact(n)}`;
-const REPOS = { ps5upload: "PS5Upload", ps4upload: "PS4Upload", ns2bench: "NS2Bench", ps5term: "PS5Term", ava1: "AVA1" };
+const REPOS = { ps5upload: "PS5Upload", ps4upload: "PS4Upload", ns2bench: "NS2Bench", ns2upload: "NS2Upload", ps5term: "PS5Term", ava1: "AVA1" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Counts a figure up to its value once, the first time it is on screen. */
@@ -506,7 +506,7 @@ function countUp(el, value) {
 function showPlatforms(platforms) {
   const box = $("platforms");
   if (!box || !platforms) return;
-  const NAMES = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android", ios: "iPhone", console: "PS5 · PS4" };
+  const NAMES = { windows: "Windows", mac: "macOS", linux: "Linux", android: "Android", ios: "iPhone", console: "PS5 · PS4 · Switch 2" };
   const parts = Object.keys(NAMES).map((key) => [key, platforms[key] ?? 0]).filter(([, n]) => n > 0);
   const total = parts.reduce((n, [, v]) => n + v, 0);
   if (!total) return;
@@ -886,7 +886,7 @@ if ($("find")) {
     return {
       ps5: [[play, "PS5Upload"], [friends, "PS5Upload"], [files, "PS5Upload"], [t("find.terminal", "Use a terminal on it"), "PS5Term"]],
       ps4: [[play, "PS4Upload"], [friends, "PS4Upload"], [files, "PS4Upload"]],
-      switch2: [[t("find.control", "Control it from my computer"), "NS2Bench"], [t("find.agent", "Let an AI agent play or test"), "NS2Bench"]],
+      switch2: [[t("find.control", "Control it from my computer"), "NS2Bench"], [t("find.agent", "Let an AI agent play or test"), "NS2Bench"], [t("find.backup", "Back up my saves and homebrew"), "NS2Upload"]],
     };
   };
   const [box, task, answer] = [$("find-console"), $("find-task"), $("find-answer")];
@@ -906,6 +906,11 @@ if ($("find")) {
     if (app === "AVA1") {
       strong.textContent = t("find.ava1", "AVA1 sends big files safely from one device to another. It is a library for Rust and C.");
       links.append(link(t("projects.source", "Source on GitHub"), "https://github.com/phantomptr/ava1", "btn primary"), link("docs.rs", "https://docs.rs/ava1", "btn"));
+    } else if (app === "NS2Upload") {
+      const repo = "https://github.com/phantomptr/ns2upload";
+      strong.textContent = t("find.answer", "{app} does that.", { app });
+      p.append(strong, " ", t("find.need3", "You need a Switch 2 with kaiHEN."));
+      links.append(link(t("find.get", "Get {app}", { app }), `${repo}/releases/latest`, "btn primary"), link(t("find.how", "How to set it up"), `${repo}/blob/main/docs/GUIDE.md`, "btn"));
     } else {
       const at = (hash) => `https://${SITES[app]}.phantomptr.com/?lang=${lang}#${hash}`;
       const need = has === "switch2" ? t("find.need2", "No jailbreak needed. You need an HDMI capture card and a small USB board.") : t("find.need", "You need a jailbroken {console}.", { console: has.toUpperCase() });

@@ -145,11 +145,11 @@ async function useFinder() {
     for (let i = 0; i < (await tasks.count()); i++, ways++) {
       await tasks.nth(i).click();
       const href = await answer.locator("a.primary").getAttribute("href");
-      if (!/^https:\/\/(ps5upload|ps4upload|ps5term|ns2bench)\.phantomptr\.com\/\?lang=de#(download|guide)$/.test(href)) problems.push(`the finder: ${has} ${i} leads to ${href}`);
+      if (!/^https:\/\/((ps5upload|ps4upload|ps5term|ns2bench)\.phantomptr\.com\/\?lang=de#(download|guide)|github\.com\/phantomptr\/ns2upload\/releases\/latest)$/.test(href)) problems.push(`the finder: ${has} ${i} leads to ${href}`);
       if (!(await answer.locator("p").isVisible())) problems.push(`the finder: ${has} ${i} says nothing`);
     }
   }
-  if (ways !== 9) problems.push(`the finder: ${ways} ways instead of 9`);
+  if (ways !== 10) problems.push(`the finder: ${ways} ways instead of 10`);
   await page.locator('[data-has="code"]').click();
   if (!/AVA1/.test(await answer.textContent()) || (await page.locator("#find-task").isVisible())) problems.push("the finder: no AVA1 for who writes software");
   await page.context().close();

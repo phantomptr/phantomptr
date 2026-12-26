@@ -5,6 +5,7 @@ const PROJECTS = {
   ps5upload: { name: "PS5Upload", url: "https://ps5upload.phantomptr.com/", text: "ps5upload.text" },
   ps4upload: { name: "PS4Upload", url: "https://ps4upload.phantomptr.com/", text: "ps4upload.text" },
   ns2bench: { name: "NS2Bench", url: "https://ns2bench.phantomptr.com/", text: "ns2bench.text" },
+  ns2upload: { name: "NS2Upload", url: "https://ns2upload.phantomptr.com/", text: "ns2upload.text" },
   ps5term: { name: "PS5Term", url: "https://ps5term.phantomptr.com/", text: "ps5term.text" },
   ava1: { name: "AVA1", url: "https://github.com/phantomptr/ava1", text: "ava1.text" },
 };
@@ -14,8 +15,7 @@ const LINKS = {
   discord: "https://discord.gg/fzK3xddtrM",
   coffee: "https://ko-fi.com/B0B81S0WUA",
   undefinedlab: "https://discord.gg/fzK3xddtrM",
-  ps3upload: "https://ps3upload.phantomptr.com/", // these two are not released yet
-  ns2upload: "https://ns2upload.phantomptr.com/",
+  ps3upload: "https://ps3upload.phantomptr.com/", // not released yet
 };
 const mail = ["phantomptr", "gmail.com"].join("@");
 const pageText = (selector, fallback) => document.querySelector(selector)?.textContent.replace(/\s+/g, " ").trim() || fallback;
