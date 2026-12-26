@@ -288,6 +288,11 @@ ${Object.entries(PROJECTS)
   .map(([id, p]) => `- [${p.name}](${p.url}): ${plain(p.text)} Latest release: ${repos[id].latest ?? "none yet"}. Source: https://github.com/${OWNER}/${id}`)
   .join("\n")}
 
+## Not released yet (source only, no downloads)
+
+- [PS3Upload](https://github.com/${OWNER}/ps3upload): ${plain("ps3upload.text")}
+- [NS2Upload](https://github.com/${OWNER}/ns2upload): ${plain("ns2upload.text")}
+
 ## Shipped lately
 
 ${log.map((r) => `- ${r.at.slice(0, 10)}: [${PROJECTS[r.repo].name} ${r.tag}](${r.url})`).join("\n")}

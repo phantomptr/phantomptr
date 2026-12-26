@@ -2,7 +2,7 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-26: 1,290,275 downloads · 2,045 stars · 453 releases.
+As of 2026-12-26: 1,290,723 downloads · 2,046 stars · 453 releases.
 
 ## Projects
 
@@ -11,6 +11,11 @@ As of 2026-12-26: 1,290,275 downloads · 2,045 stars · 453 releases.
 - [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller. Latest release: v0.0.46. Source: https://github.com/phantomptr/ns2bench
 - [PS5Term](https://ps5term.phantomptr.com/): A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5. Latest release: 00.001.009. Source: https://github.com/phantomptr/ps5term
 - [AVA1](https://github.com/phantomptr/ava1): The file transfer inside PS5Upload and PS4Upload, as a library for Rust and C. Fast, encrypted, and when the connection drops it goes on where it stopped. Latest release: v1.0.28. Source: https://github.com/phantomptr/ava1
+
+## Not released yet (source only, no downloads)
+
+- [PS3Upload](https://github.com/phantomptr/ps3upload): Send games and files to a jailbroken PS3, and control it from your computer. Tried on one PS3 so far.
+- [NS2Upload](https://github.com/phantomptr/ns2upload): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far.
 
 ## Shipped lately
 

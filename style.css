@@ -745,6 +745,8 @@ kbd {
 #ps5upload { --glow: #0a84ff; }
 #ps4upload { --glow: #5e5ce6; }
 #ns2bench { --glow: #ff4554; }
+#ps3upload { --glow: #5eb0ff; }
+#ns2upload { --glow: #35aee8; }
 #ps5term { --glow: #14b8a6; }
 #ava1 { --glow: #f5a524; }
 article.card {
@@ -2152,6 +2154,12 @@ html {
 }
 h2 > a {
   color: inherit;
+}
+.soon {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px dashed currentcolor;
+  border-radius: 999px;
 }
 .under {
   margin: -8px 0 18px;

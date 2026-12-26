@@ -25,6 +25,13 @@ Every row of windows up there is a release. [Walk through the city](https://phan
 | <img src="assets/ns2bench.svg" width="40" alt=""> | **[NS2Bench](https://ns2bench.phantomptr.com/)**<br>[source](https://github.com/phantomptr/ns2bench) | See, hear and drive a Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed. |
 | <img src="assets/ava1.svg" width="40" alt=""> | **[AVA1](https://github.com/phantomptr/ava1)**<br>[crate](https://crates.io/crates/ava1) · [docs](https://docs.rs/ava1) | The file transfer inside PS5Upload and PS4Upload, as a library for Rust and C. Encrypted, and it goes on where it stopped. |
 
+### Coming next
+
+Not released yet, but you can follow along:
+
+- **[PS3Upload](https://github.com/phantomptr/ps3upload)**: send games and files to a jailbroken PS3, and control it from your computer.
+- **[NS2Upload](https://github.com/phantomptr/ns2upload)**: a time machine for your Switch 2. It backs up saves and homebrew, and puts back the version that worked.
+
 ### Good stories
 
 - [A 10G adapter, stuck at 220 MB/s](https://phantomptr.com/blog/usb-adapter): my first three fixes did nothing.
