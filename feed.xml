@@ -5,8 +5,16 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-26T06:48:20Z</updated>
+  <updated>2026-12-26T09:37:06Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8</id>
+    <title>PS5Upload v14.0.8</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8" />
+    <updated>2026-12-26T09:37:06Z</updated>
+    <category term="ps5upload" />
+    <summary>Your set-up stays with you. Please update all your devices</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7</id>
     <title>PS4Upload v14.0.7</title>
@@ -238,14 +246,6 @@
     <updated>2026-12-23T03:14:23Z</updated>
     <category term="ava1" />
     <summary>Shortening the job's journal left out the files that only the log was sure to hold</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.56</id>
-    <title>PS5Upload v13.1.56</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.56" />
-    <updated>2026-12-23T02:21:45Z</updated>
-    <category term="ps5upload" />
-    <summary>Linux: the AppImage and the zip work again</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>

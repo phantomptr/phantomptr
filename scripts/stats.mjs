@@ -193,7 +193,7 @@ const community = {
 };
 
 // Do the sites answer? Asked once a day, so it says "when last checked", not "now".
-const SITES = ["phantomptr.com", "ps5upload.phantomptr.com", "ps4upload.phantomptr.com", "ns2bench.phantomptr.com", "ps5term.phantomptr.com"];
+const SITES = ["phantomptr.com", "ps5upload.phantomptr.com", "ps4upload.phantomptr.com", "ps3upload.phantomptr.com", "ns2bench.phantomptr.com", "ps5term.phantomptr.com"];
 const status = { checked: now.toISOString(), sites: {} };
 for (const host of SITES) {
   try {
@@ -290,7 +290,7 @@ ${Object.entries(PROJECTS)
 
 ## Not released yet (source only, no downloads)
 
-- [PS3Upload](https://github.com/${OWNER}/ps3upload): ${plain("ps3upload.text")}
+- [PS3Upload](https://ps3upload.phantomptr.com/): ${plain("ps3upload.text")} Source: https://github.com/${OWNER}/ps3upload
 - [NS2Upload](https://github.com/${OWNER}/ns2upload): ${plain("ns2upload.text")}
 
 ## Shipped lately

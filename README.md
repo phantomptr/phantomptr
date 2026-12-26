@@ -12,7 +12,7 @@ I'm a full stack software engineer. I make free, open-source tools for game cons
 Every row of windows up there is a release. [Walk through the city](https://phantomptr.com/), or [play a game](https://phantomptr.com/play) while you are there.
 
 <!-- stats:start -->
-**1.2M downloads · 2K stars · 453 releases.** Shipped lately: [PS4Upload v14.0.7](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7) · [PS5Upload v14.0.7](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.7) · [NS2Bench v0.0.46](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46) · [PS5Term 00.001.009](https://github.com/phantomptr/ps5term/releases/tag/00.001.009)
+**1.2M downloads · 2K stars · 454 releases.** Shipped lately: [PS5Upload v14.0.8](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8) · [PS4Upload v14.0.7](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7) · [NS2Bench v0.0.46](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46) · [PS5Term 00.001.009](https://github.com/phantomptr/ps5term/releases/tag/00.001.009)
 <!-- stats:end -->
 
 ### What I make
@@ -29,7 +29,7 @@ Every row of windows up there is a release. [Walk through the city](https://phan
 
 Not released yet, but you can follow along:
 
-- **[PS3Upload](https://github.com/phantomptr/ps3upload)**: send games and files to a jailbroken PS3, and control it from your computer.
+- **[PS3Upload](https://ps3upload.phantomptr.com/)** ([source](https://github.com/phantomptr/ps3upload)): send games and files to a jailbroken PS3, and control it from your computer.
 - **[NS2Upload](https://github.com/phantomptr/ns2upload)**: a time machine for your Switch 2. It backs up saves and homebrew, and puts back the version that worked.
 
 ### Good stories

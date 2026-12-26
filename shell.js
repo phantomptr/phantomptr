@@ -14,7 +14,7 @@ const LINKS = {
   discord: "https://discord.gg/fzK3xddtrM",
   coffee: "https://ko-fi.com/B0B81S0WUA",
   undefinedlab: "https://discord.gg/fzK3xddtrM",
-  ps3upload: "https://github.com/phantomptr/ps3upload", // these two are not released yet
+  ps3upload: "https://ps3upload.phantomptr.com/", // these two are not released yet
   ns2upload: "https://github.com/phantomptr/ns2upload",
 };
 const mail = ["phantomptr", "gmail.com"].join("@");

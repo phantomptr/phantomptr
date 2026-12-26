@@ -2,11 +2,11 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-26: 1,290,723 downloads · 2,046 stars · 453 releases.
+As of 2026-12-26: 1,292,621 downloads · 2,047 stars · 454 releases.
 
 ## Projects
 
-- [PS5Upload](https://ps5upload.phantomptr.com/): Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5. Latest release: v14.0.7. Source: https://github.com/phantomptr/ps5upload
+- [PS5Upload](https://ps5upload.phantomptr.com/): Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5. Latest release: v14.0.8. Source: https://github.com/phantomptr/ps5upload
 - [PS4Upload](https://ps4upload.phantomptr.com/): Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4. Latest release: v14.0.7. Source: https://github.com/phantomptr/ps4upload
 - [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller. Latest release: v0.0.46. Source: https://github.com/phantomptr/ns2bench
 - [PS5Term](https://ps5term.phantomptr.com/): A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5. Latest release: 00.001.009. Source: https://github.com/phantomptr/ps5term
@@ -14,13 +14,13 @@ As of 2026-12-26: 1,290,723 downloads · 2,046 stars · 453 releases.
 
 ## Not released yet (source only, no downloads)
 
-- [PS3Upload](https://github.com/phantomptr/ps3upload): Send games and files to a jailbroken PS3, and control it from your computer. Tried on one PS3 so far.
+- [PS3Upload](https://ps3upload.phantomptr.com/): Send games and files to a jailbroken PS3, and control it from your computer. Tried on one PS3 so far. Source: https://github.com/phantomptr/ps3upload
 - [NS2Upload](https://github.com/phantomptr/ns2upload): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far.
 
 ## Shipped lately
 
+- 2026-12-26: [PS5Upload v14.0.8](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8)
 - 2026-12-26: [PS4Upload v14.0.7](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7)
-- 2026-12-26: [PS5Upload v14.0.7](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.7)
 - 2026-12-25: [NS2Bench v0.0.46](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46)
 - 2026-12-24: [PS5Term 00.001.009](https://github.com/phantomptr/ps5term/releases/tag/00.001.009)
 

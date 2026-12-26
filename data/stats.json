@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-26T09:01:27.954Z",
+  "generated": "2026-12-26T10:09:52.305Z",
   "totals": {
-    "stars": 2046,
-    "downloads": 1290723,
-    "releases": 453
+    "stars": 2047,
+    "downloads": 1292621,
+    "releases": 454
   },
   "repos": {
     "ps5upload": {
-      "stars": 1992,
+      "stars": 1993,
       "forks": 134,
-      "downloads": 1279511,
-      "releases": 333,
-      "latest": "v14.0.7"
+      "downloads": 1281386,
+      "releases": 334,
+      "latest": "v14.0.8"
     },
     "ps4upload": {
       "stars": 39,
       "forks": 5,
-      "downloads": 7090,
+      "downloads": 7107,
       "releases": 42,
       "latest": "v14.0.7"
     },
@@ -30,7 +30,7 @@
     "ps5term": {
       "stars": 5,
       "forks": 2,
-      "downloads": 1514,
+      "downloads": 1520,
       "releases": 10,
       "latest": "00.001.009"
     },
@@ -43,43 +43,44 @@
     }
   },
   "community": {
-    "discord": 1750,
+    "discord": 1752,
     "crates": 20801
   },
   "platforms": {
-    "windows": 705633,
-    "mac": 134371,
-    "linux": 142284,
-    "android": 162279,
-    "ios": 18106,
-    "console": 127755,
+    "windows": 706799,
+    "mac": 134526,
+    "linux": 142406,
+    "android": 162443,
+    "ios": 18132,
+    "console": 128020,
     "other": 295
   },
-  "checks": 1280662,
+  "checks": 1282020,
   "status": {
-    "checked": "2026-12-26T09:01:27.954Z",
+    "checked": "2026-12-26T10:09:52.305Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
       "ps4upload.phantomptr.com": true,
+      "ps3upload.phantomptr.com": true,
       "ns2bench.phantomptr.com": true,
       "ps5term.phantomptr.com": true
     }
   },
   "log": [
     {
+      "repo": "ps5upload",
+      "tag": "v14.0.8",
+      "at": "2026-12-26T09:37:06Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8",
+      "note": "Your set-up stays with you. Please update all your devices"
+    },
+    {
       "repo": "ps4upload",
       "tag": "v14.0.7",
       "at": "2026-12-26T06:48:20Z",
       "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7",
       "note": "FTP servers that allow only a few connections"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v14.0.7",
-      "at": "2026-12-26T06:00:36Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.7",
-      "note": "An unfinished package is no longer sent to the PS5's installer"
     },
     {
       "repo": "ns2bench",
@@ -97,6 +98,7 @@
     }
   ],
   "recent": [
+    1798277826,
     1798267700,
     1798264836,
     1798258272,
@@ -284,11 +286,11 @@
     ],
     [
       "2026-12-25",
-      47447
+      47056
     ]
   ],
   "calendar": {
-    "2026-12-26": 5,
+    "2026-12-26": 6,
     "2026-12-25": 8,
     "2026-12-24": 11,
     "2026-12-23": 8,
