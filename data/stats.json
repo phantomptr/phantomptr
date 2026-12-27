@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-26T17:05:39.845Z",
+  "generated": "2026-12-27T11:50:51.029Z",
   "totals": {
-    "stars": 2068,
-    "downloads": 1315160,
-    "releases": 458
+    "stars": 2128,
+    "downloads": 1360254,
+    "releases": 460
   },
   "repos": {
     "ps5upload": {
-      "stars": 2011,
-      "forks": 135,
-      "downloads": 1302247,
+      "stars": 2071,
+      "forks": 137,
+      "downloads": 1346796,
       "releases": 336,
       "latest": "v14.0.10"
     },
     "ps4upload": {
       "stars": 39,
       "forks": 5,
-      "downloads": 8765,
-      "releases": 43,
-      "latest": "v14.0.8"
+      "downloads": 9220,
+      "releases": 44,
+      "latest": "v14.0.10"
     },
     "ns2bench": {
       "stars": 9,
       "forks": 0,
-      "downloads": 2561,
+      "downloads": 2578,
       "releases": 44,
       "latest": "v0.0.46"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 0,
+      "downloads": 26,
       "releases": 1,
       "latest": "v0.0.1"
     },
     "ps5term": {
       "stars": 5,
       "forks": 2,
-      "downloads": 1540,
+      "downloads": 1583,
       "releases": 10,
       "latest": "00.001.009"
     },
     "ava1": {
       "stars": 2,
       "forks": 0,
-      "downloads": 47,
-      "releases": 24,
-      "latest": "v1.0.28"
+      "downloads": 51,
+      "releases": 25,
+      "latest": "v1.0.29"
     }
   },
   "community": {
-    "discord": 1759,
-    "crates": 20888
+    "discord": 1767,
+    "crates": 21100
   },
   "platforms": {
-    "windows": 717842,
-    "mac": 137175,
-    "linux": 145842,
-    "android": 164562,
-    "ios": 18687,
-    "console": 130757,
-    "other": 295
+    "windows": 739942,
+    "mac": 141892,
+    "linux": 151868,
+    "android": 169288,
+    "ios": 20015,
+    "console": 136947,
+    "other": 302
   },
-  "checks": 1293795,
+  "checks": 1324080,
   "status": {
-    "checked": "2026-12-26T17:05:39.845Z",
+    "checked": "2026-12-27T11:50:51.029Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -76,6 +76,13 @@
     }
   },
   "log": [
+    {
+      "repo": "ps4upload",
+      "tag": "v14.0.10",
+      "at": "2026-12-26T18:56:15Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10",
+      "note": "Restoring from your computer finds the saves of a PS4 backup"
+    },
     {
       "repo": "ns2upload",
       "tag": "v0.0.1",
@@ -91,13 +98,6 @@
       "note": "\"Skip these saves\" skips them"
     },
     {
-      "repo": "ps4upload",
-      "tag": "v14.0.8",
-      "at": "2026-12-26T11:45:02Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.8",
-      "note": "Your devices no longer share settings and the console list through a PS4 by themselves"
-    },
-    {
       "repo": "ns2bench",
       "tag": "v0.0.46",
       "at": "2026-12-25T03:08:21Z",
@@ -106,6 +106,8 @@
     }
   ],
   "recent": [
+    1798319003,
+    1798311375,
     1798304629,
     1798302647,
     1798292147,
@@ -275,15 +277,7 @@
     1795827564,
     1795812588,
     1795788289,
-    1795783228,
-    1795779847,
-    1795776226,
-    1795756202,
-    1795747020,
-    1795741852,
-    1795739032,
-    1795734863,
-    1795724397
+    1795783228
   ],
   "trend": [
     [
@@ -301,10 +295,14 @@
     [
       "2026-12-26",
       54517
+    ],
+    [
+      "2026-12-27",
+      57710
     ]
   ],
   "calendar": {
-    "2026-12-26": 10,
+    "2026-12-26": 12,
     "2026-12-25": 8,
     "2026-12-24": 11,
     "2026-12-23": 8,

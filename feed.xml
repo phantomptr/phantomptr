@@ -5,8 +5,24 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-26T17:03:49Z</updated>
+  <updated>2026-12-26T21:03:23Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.29</id>
+    <title>AVA1 v1.0.29</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.29" />
+    <updated>2026-12-26T21:03:23Z</updated>
+    <category term="ava1" />
+    <summary>It took an application that keeps one LocalSink for all attempts of a job, and a connection that dropped</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10</id>
+    <title>PS4Upload v14.0.10</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10" />
+    <updated>2026-12-26T18:56:15Z</updated>
+    <category term="ps4upload" />
+    <summary>Restoring from your computer finds the saves of a PS4 backup</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1</id>
     <title>NS2Upload v0.0.1</title>
@@ -230,22 +246,6 @@
     <updated>2026-12-24T03:04:36Z</updated>
     <category term="ava1" />
     <summary>A finished folder that was sent again with changes could get stuck: if the receiver could not save its records at that moment (a full drive…</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.008</id>
-    <title>PS5Term 00.001.008</title>
-    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.008" />
-    <updated>2026-12-24T00:13:15Z</updated>
-    <category term="ps5term" />
-    <summary>A Guide for new users</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v13.1.57</id>
-    <title>PS5Upload v13.1.57</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v13.1.57" />
-    <updated>2026-12-23T19:25:46Z</updated>
-    <category term="ps5upload" />
-    <summary>PS5Upload no longer starts things on your PS5 through Payload Manager by itself (#903)</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>
