@@ -166,12 +166,16 @@ const log = shipped
   .map(({ repo, tag, at, url, notes }) => ({ repo, tag, at, url, note: gist(notes) }));
 
 /** What a release was about, in its own words: the first bold line of its notes ("- **Play no
- *  longer stutters.** When ..."), or else its first list item, without the Markdown. */
+ *  longer stutters.** When ..."), or else its first list item, without the Markdown. An item too
+ *  long for one line gives way to the sentence the notes open with, if they have one. */
 function gist(notes) {
   const text = notes.replace(/\r/g, "").replace(/<!--[\s\S]*?-->/g, "");
+  const short = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*_]/g, "").replace(/\s+/g, " ").trim().replace(/[.:]$/, "");
   const found = text.match(/^\s*[-*] \*\*(.+?)\*\*/m)?.[1] ?? text.match(/^\s*[-*] (.+(?:\n {2,}\S.*)*)/m)?.[1]?.replace(/\n\s+/g, " ").split(/(?<=[.!?]) /)[0];
   if (!found) return null;
-  const plain = found.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*_]/g, "").replace(/\s+/g, " ").trim().replace(/[.:]$/, "");
+  const plain = short(found);
+  const opening = short(text.trim().split(/(?<=[.!?])\s/)[0]);
+  if (plain.length > 140 && /^[A-Z]/.test(opening) && opening.length <= 140) return opening;
   return plain.length > 140 ? `${plain.slice(0, 139).trimEnd()}…` : plain;
 }
 

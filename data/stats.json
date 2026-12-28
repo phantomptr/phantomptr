@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-28T01:43:21.099Z",
+  "generated": "2026-12-28T01:44:10.168Z",
   "totals": {
     "stars": 2165,
-    "downloads": 1394194,
+    "downloads": 1394201,
     "releases": 470
   },
   "repos": {
     "ps5upload": {
       "stars": 2107,
       "forks": 139,
-      "downloads": 1380073,
+      "downloads": 1380076,
       "releases": 339,
       "latest": "v14.0.13"
     },
     "ps4upload": {
       "stars": 40,
       "forks": 5,
-      "downloads": 9705,
+      "downloads": 9709,
       "releases": 45,
       "latest": "v14.0.12"
     },
@@ -58,13 +58,13 @@
     "mac": 145016,
     "linux": 154300,
     "android": 173089,
-    "ios": 20941,
+    "ios": 20948,
     "console": 141573,
     "other": 315
   },
   "checks": 1348158,
   "status": {
-    "checked": "2026-12-28T01:43:21.099Z",
+    "checked": "2026-12-28T01:44:10.168Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -95,7 +95,7 @@
       "tag": "v0.0.3",
       "at": "2026-12-27T19:54:31Z",
       "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3",
-      "note": "When an upload was stopped, its folder deleted on the SD card and another folder of the same name sent there, the new folder also got the f…"
+      "note": "A folder you send to the SD card no longer gets files from another upload"
     },
     {
       "repo": "ps4upload",
@@ -304,7 +304,7 @@
     ],
     [
       "2026-12-27",
-      58707
+      58662
     ]
   ],
   "calendar": {
