@@ -2,16 +2,16 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-27: 1,360,254 downloads · 2,128 stars · 460 releases.
+As of 2026-12-28: 1,394,194 downloads · 2,165 stars · 470 releases.
 
 ## Projects
 
-- [PS5Upload](https://ps5upload.phantomptr.com/): Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5. Latest release: v14.0.10. Source: https://github.com/phantomptr/ps5upload
-- [PS4Upload](https://ps4upload.phantomptr.com/): Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4. Latest release: v14.0.10. Source: https://github.com/phantomptr/ps4upload
-- [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller. Latest release: v0.0.46. Source: https://github.com/phantomptr/ns2bench
-- [NS2Upload](https://ns2upload.phantomptr.com/): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far. Latest release: v0.0.1. Source: https://github.com/phantomptr/ns2upload
-- [PS5Term](https://ps5term.phantomptr.com/): A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5. Latest release: 00.001.009. Source: https://github.com/phantomptr/ps5term
-- [AVA1](https://github.com/phantomptr/ava1): The file transfer inside PS5Upload and PS4Upload, as a library for Rust and C. Fast, encrypted, and when the connection drops it goes on where it stopped. Latest release: v1.0.29. Source: https://github.com/phantomptr/ava1
+- [PS5Upload](https://ps5upload.phantomptr.com/): Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5. Latest release: v14.0.13. Source: https://github.com/phantomptr/ps5upload
+- [PS4Upload](https://ps4upload.phantomptr.com/): Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4. Latest release: v14.0.12. Source: https://github.com/phantomptr/ps4upload
+- [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller. Latest release: v0.0.47. Source: https://github.com/phantomptr/ns2bench
+- [NS2Upload](https://ns2upload.phantomptr.com/): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far. Latest release: v0.0.3. Source: https://github.com/phantomptr/ns2upload
+- [PS5Term](https://ps5term.phantomptr.com/): A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5. Latest release: 00.001.010. Source: https://github.com/phantomptr/ps5term
+- [AVA1](https://github.com/phantomptr/ava1): The file transfer inside PS5Upload and PS4Upload, as a library for Rust and C. Fast, encrypted, and when the connection drops it goes on where it stopped. Latest release: v1.0.31. Source: https://github.com/phantomptr/ava1
 
 ## Not released yet (source only, no downloads)
 
@@ -19,10 +19,10 @@ As of 2026-12-27: 1,360,254 downloads · 2,128 stars · 460 releases.
 
 ## Shipped lately
 
-- 2026-12-26: [PS4Upload v14.0.10](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10)
-- 2026-12-26: [NS2Upload v0.0.1](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1)
-- 2026-12-26: [PS5Upload v14.0.10](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10)
-- 2026-12-25: [NS2Bench v0.0.46](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46)
+- 2026-12-27: [PS5Upload v14.0.13](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.13)
+- 2026-12-27: [NS2Bench v0.0.47](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.47)
+- 2026-12-27: [NS2Upload v0.0.3](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3)
+- 2026-12-27: [PS4Upload v14.0.12](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.12)
 
 ## Work with me
 

@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-27T11:50:51.029Z",
+  "generated": "2026-12-28T01:43:21.099Z",
   "totals": {
-    "stars": 2128,
-    "downloads": 1360254,
-    "releases": 460
+    "stars": 2165,
+    "downloads": 1394194,
+    "releases": 470
   },
   "repos": {
     "ps5upload": {
-      "stars": 2071,
-      "forks": 137,
-      "downloads": 1346796,
-      "releases": 336,
-      "latest": "v14.0.10"
+      "stars": 2107,
+      "forks": 139,
+      "downloads": 1380073,
+      "releases": 339,
+      "latest": "v14.0.13"
     },
     "ps4upload": {
-      "stars": 39,
+      "stars": 40,
       "forks": 5,
-      "downloads": 9220,
-      "releases": 44,
-      "latest": "v14.0.10"
+      "downloads": 9705,
+      "releases": 45,
+      "latest": "v14.0.12"
     },
     "ns2bench": {
       "stars": 9,
       "forks": 0,
-      "downloads": 2578,
-      "releases": 44,
-      "latest": "v0.0.46"
+      "downloads": 2628,
+      "releases": 45,
+      "latest": "v0.0.47"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 26,
-      "releases": 1,
-      "latest": "v0.0.1"
+      "downloads": 75,
+      "releases": 3,
+      "latest": "v0.0.3"
     },
     "ps5term": {
       "stars": 5,
       "forks": 2,
-      "downloads": 1583,
-      "releases": 10,
-      "latest": "00.001.009"
+      "downloads": 1658,
+      "releases": 11,
+      "latest": "00.001.010"
     },
     "ava1": {
       "stars": 2,
       "forks": 0,
-      "downloads": 51,
-      "releases": 25,
-      "latest": "v1.0.29"
+      "downloads": 55,
+      "releases": 27,
+      "latest": "v1.0.31"
     }
   },
   "community": {
-    "discord": 1767,
-    "crates": 21100
+    "discord": 1776,
+    "crates": 21392
   },
   "platforms": {
-    "windows": 739942,
-    "mac": 141892,
-    "linux": 151868,
-    "android": 169288,
-    "ios": 20015,
-    "console": 136947,
-    "other": 302
+    "windows": 758960,
+    "mac": 145016,
+    "linux": 154300,
+    "android": 173089,
+    "ios": 20941,
+    "console": 141573,
+    "other": 315
   },
-  "checks": 1324080,
+  "checks": 1348158,
   "status": {
-    "checked": "2026-12-27T11:50:51.029Z",
+    "checked": "2026-12-28T01:43:21.099Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -77,35 +77,45 @@
   },
   "log": [
     {
-      "repo": "ps4upload",
-      "tag": "v14.0.10",
-      "at": "2026-12-26T18:56:15Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10",
-      "note": "Restoring from your computer finds the saves of a PS4 backup"
-    },
-    {
-      "repo": "ns2upload",
-      "tag": "v0.0.1",
-      "at": "2026-12-26T17:03:49Z",
-      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1",
-      "note": "Copies all saves and your whole homebrew setup to your computer and keeps older versions"
-    },
-    {
       "repo": "ps5upload",
-      "tag": "v14.0.10",
-      "at": "2026-12-26T16:30:47Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10",
-      "note": "\"Skip these saves\" skips them"
+      "tag": "v14.0.13",
+      "at": "2026-12-27T23:22:35Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.13",
+      "note": "All DLCs of a game at once, on the PS5's own page (#1388)"
     },
     {
       "repo": "ns2bench",
-      "tag": "v0.0.46",
-      "at": "2026-12-25T03:08:21Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46",
-      "note": "Routes start sooner on a real console"
+      "tag": "v0.0.47",
+      "at": "2026-12-27T20:45:37Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.47",
+      "note": "A controller inside your Switch 2, without a board or cable"
+    },
+    {
+      "repo": "ns2upload",
+      "tag": "v0.0.3",
+      "at": "2026-12-27T19:54:31Z",
+      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3",
+      "note": "When an upload was stopped, its folder deleted on the SD card and another folder of the same name sent there, the new folder also got the f…"
+    },
+    {
+      "repo": "ps4upload",
+      "tag": "v14.0.12",
+      "at": "2026-12-27T19:19:56Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.12",
+      "note": "A download from the PS4 goes on after the PS4 went silent"
     }
   ],
   "recent": [
+    1798413755,
+    1798404337,
+    1798401271,
+    1798399196,
+    1798393524,
+    1798392314,
+    1798385518,
+    1798382424,
+    1798378782,
+    1798376143,
     1798319003,
     1798311375,
     1798304629,
@@ -273,11 +283,7 @@
     1795875649,
     1795871930,
     1795840924,
-    1795835017,
-    1795827564,
-    1795812588,
-    1795788289,
-    1795783228
+    1795835017
   ],
   "trend": [
     [
@@ -298,10 +304,11 @@
     ],
     [
       "2026-12-27",
-      57710
+      58707
     ]
   ],
   "calendar": {
+    "2026-12-27": 10,
     "2026-12-26": 12,
     "2026-12-25": 8,
     "2026-12-24": 11,

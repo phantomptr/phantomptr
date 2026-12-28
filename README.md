@@ -12,7 +12,7 @@ I'm a full stack software engineer. I make free, open-source tools for game cons
 Every row of windows up there is a release. [Walk through the city](https://phantomptr.com/), or [play a game](https://phantomptr.com/play) while you are there.
 
 <!-- stats:start -->
-**1.3M downloads · 2.1K stars · 460 releases.** Shipped lately: [PS4Upload v14.0.10](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10) · [NS2Upload v0.0.1](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1) · [PS5Upload v14.0.10](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10) · [NS2Bench v0.0.46](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.46)
+**1.3M downloads · 2.1K stars · 470 releases.** Shipped lately: [PS5Upload v14.0.13](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.13) · [NS2Bench v0.0.47](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.47) · [NS2Upload v0.0.3](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3) · [PS4Upload v14.0.12](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.12)
 <!-- stats:end -->
 
 ### What I make
