@@ -5,8 +5,56 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-28T11:23:47Z</updated>
+  <updated>2026-12-29T13:13:03Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4</id>
+    <title>NS2Upload v0.0.4</title>
+    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4" />
+    <updated>2026-12-29T13:13:03Z</updated>
+    <category term="ns2upload" />
+    <summary>On the first start you no longer have to type the console's address</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16</id>
+    <title>PS4Upload v14.0.16</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16" />
+    <updated>2026-12-29T06:39:37Z</updated>
+    <category term="ps4upload" />
+    <summary>Remote Play shows its picture on a PlayStation Portal,</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.15</id>
+    <title>PS4Upload v14.0.15</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.15" />
+    <updated>2026-12-29T05:19:55Z</updated>
+    <category term="ps4upload" />
+    <summary>Folders with many small files copy faster from a server to the PS4</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.15</id>
+    <title>PS5Upload v14.0.15</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.15" />
+    <updated>2026-12-29T04:19:10Z</updated>
+    <category term="ps5upload" />
+    <summary>Cheats no longer stop with &quot;module 6 is not loaded&quot; (#1401)</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.49</id>
+    <title>NS2Bench v0.0.49</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.49" />
+    <updated>2026-12-28T17:44:54Z</updated>
+    <category term="ns2bench" />
+    <summary>One button that fits the moment</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.011</id>
+    <title>PS5Term 00.001.011</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.011" />
+    <updated>2026-12-28T15:20:45Z</updated>
+    <category term="ps5term" />
+    <summary>run, lx, games and launch can start on firmware 14.23, 14.40 and 14.42</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.48</id>
     <title>NS2Bench v0.0.48</title>
@@ -198,54 +246,6 @@
     <updated>2026-12-26T01:40:39Z</updated>
     <category term="ps5upload" />
     <summary>Update the helper when port 9021 is closed (#1335, #1353)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.5</id>
-    <title>PS4Upload v14.0.5</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.5" />
-    <updated>2026-12-26T00:19:52Z</updated>
-    <category term="ps4upload" />
-    <summary>Copying a folder from an FTP server</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.5</id>
-    <title>PS5Upload v14.0.5</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.5" />
-    <updated>2026-12-25T22:42:38Z</updated>
-    <category term="ps5upload" />
-    <summary>Upload queue</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.4</id>
-    <title>PS4Upload v14.0.4</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.4" />
-    <updated>2026-12-25T21:14:44Z</updated>
-    <category term="ps4upload" />
-    <summary>A crash through Tailscale</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.4</id>
-    <title>PS5Upload v14.0.4</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.4" />
-    <updated>2026-12-25T19:11:27Z</updated>
-    <category term="ps5upload" />
-    <summary>Important for firmware 14.00 to 14.42: Dump this game no longer decrypts there</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.3</id>
-    <title>PS4Upload v14.0.3</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.3" />
-    <updated>2026-12-25T12:49:09Z</updated>
-    <category term="ps4upload" />
-    <summary>A large upload no longer starts over because of one damaged block</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.3</id>
-    <title>PS5Upload v14.0.3</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.3" />
-    <updated>2026-12-25T10:24:10Z</updated>
-    <category term="ps5upload" />
-    <summary>A large upload no longer starts over at 100 % because of one damaged block</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>

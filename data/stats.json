@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-28T14:24:52.294Z",
+  "generated": "2026-12-29T13:36:24.055Z",
   "totals": {
-    "stars": 2188,
-    "downloads": 1417695,
-    "releases": 473
+    "stars": 2244,
+    "downloads": 1465647,
+    "releases": 479
   },
   "repos": {
     "ps5upload": {
-      "stars": 2130,
-      "forks": 141,
-      "downloads": 1403108,
-      "releases": 340,
-      "latest": "v14.0.14"
+      "stars": 2180,
+      "forks": 142,
+      "downloads": 1450249,
+      "releases": 341,
+      "latest": "v14.0.15"
     },
     "ps4upload": {
-      "stars": 40,
+      "stars": 42,
       "forks": 5,
-      "downloads": 10069,
-      "releases": 46,
-      "latest": "v14.0.14"
+      "downloads": 10654,
+      "releases": 48,
+      "latest": "v14.0.16"
     },
     "ns2bench": {
-      "stars": 9,
+      "stars": 10,
       "forks": 0,
-      "downloads": 2674,
-      "releases": 46,
-      "latest": "v0.0.48"
+      "downloads": 2744,
+      "releases": 47,
+      "latest": "v0.0.49"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 79,
-      "releases": 3,
-      "latest": "v0.0.3"
+      "downloads": 118,
+      "releases": 4,
+      "latest": "v0.0.4"
     },
     "ps5term": {
-      "stars": 5,
+      "stars": 7,
       "forks": 2,
-      "downloads": 1710,
-      "releases": 11,
-      "latest": "00.001.010"
+      "downloads": 1826,
+      "releases": 12,
+      "latest": "00.001.011"
     },
     "ava1": {
-      "stars": 2,
+      "stars": 3,
       "forks": 0,
-      "downloads": 55,
+      "downloads": 56,
       "releases": 27,
       "latest": "v1.0.31"
     }
   },
   "community": {
-    "discord": 1781,
-    "crates": 21505
+    "discord": 1790,
+    "crates": 21781
   },
   "platforms": {
-    "windows": 772140,
-    "mac": 147252,
-    "linux": 156095,
-    "android": 175616,
-    "ios": 21471,
-    "console": 144803,
-    "other": 318
+    "windows": 795852,
+    "mac": 152522,
+    "linux": 162713,
+    "android": 180445,
+    "ios": 22785,
+    "console": 151004,
+    "other": 326
   },
-  "checks": 1366741,
+  "checks": 1401269,
   "status": {
-    "checked": "2026-12-28T14:24:52.294Z",
+    "checked": "2026-12-29T13:36:24.055Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -77,35 +77,41 @@
   },
   "log": [
     {
-      "repo": "ns2bench",
-      "tag": "v0.0.48",
-      "at": "2026-12-28T11:23:47Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.48",
-      "note": "Switch between board and plugin in the main window"
+      "repo": "ns2upload",
+      "tag": "v0.0.4",
+      "at": "2026-12-29T13:13:03Z",
+      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4",
+      "note": "On the first start you no longer have to type the console's address"
     },
     {
       "repo": "ps4upload",
-      "tag": "v14.0.14",
-      "at": "2026-12-28T06:41:09Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.14",
-      "note": "You can set a game's play time yourself"
+      "tag": "v14.0.16",
+      "at": "2026-12-29T06:39:37Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16",
+      "note": "Remote Play shows its picture on a PlayStation Portal,"
     },
     {
       "repo": "ps5upload",
-      "tag": "v14.0.14",
-      "at": "2026-12-28T04:30:04Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.14",
-      "note": "Game dumps can decrypt on firmware 14.00, 14.10, 14.20, 14.22, 14.23 and 14.40"
+      "tag": "v14.0.15",
+      "at": "2026-12-29T04:19:10Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.15",
+      "note": "Cheats no longer stop with \"module 6 is not loaded\" (#1401)"
     },
     {
-      "repo": "ns2upload",
-      "tag": "v0.0.3",
-      "at": "2026-12-27T19:54:31Z",
-      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3",
-      "note": "A folder you send to the SD card no longer gets files from another upload"
+      "repo": "ns2bench",
+      "tag": "v0.0.49",
+      "at": "2026-12-28T17:44:54Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.49",
+      "note": "One button that fits the moment"
     }
   ],
   "recent": [
+    1798549983,
+    1798526377,
+    1798521595,
+    1798517950,
+    1798479894,
+    1798471245,
     1798457027,
     1798440069,
     1798432204,
@@ -277,12 +283,7 @@
     1796024439,
     1796005553,
     1795995626,
-    1795977535,
-    1795922438,
-    1795910935,
-    1795903574,
-    1795897777,
-    1795893278
+    1795977535
   ],
   "trend": [
     [
@@ -308,10 +309,15 @@
     [
       "2026-12-28",
       51891
+    ],
+    [
+      "2026-12-29",
+      49622
     ]
   ],
   "calendar": {
-    "2026-12-28": 3,
+    "2026-12-29": 4,
+    "2026-12-28": 5,
     "2026-12-27": 10,
     "2026-12-26": 12,
     "2026-12-25": 8,
