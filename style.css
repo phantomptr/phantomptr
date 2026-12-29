@@ -1147,36 +1147,106 @@ article.card:hover {
   text-align: end;
 }
 
-/* The guestbook: the lines that were let in. */
+/* The guestbook: a night full of ghosts, one for everybody who signed, each with what they said. */
+.card.guest {
+  overflow: hidden;
+}
 .guest .lead {
   margin: 0;
   color: var(--text);
   font-size: 16px;
 }
 .guests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0 0;
-  padding: 0;
+  display: grid;
+  gap: 18px;
+  max-height: 560px;
+  margin: -22px -22px 20px;
+  padding: 26px 22px 30px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 12% 18%, #fff9 0 1px, transparent 1.6px) 0 0 / 130px 110px,
+    radial-gradient(circle at 70% 62%, #fff6 0 1px, transparent 1.6px) 0 0 / 90px 140px,
+    linear-gradient(#0b0d2a, #232154 65%, #5b3a70);
   list-style: none;
 }
-.guests li {
-  flex: 1 1 240px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
+.guests[hidden] {
+  display: none;
 }
-.guests li p {
+.guests li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.guests li:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.guest-ghost {
+  flex: none;
+  width: 46px;
+  height: 61px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, hsl(var(--hue) 90% 74%), hsl(calc(var(--hue) + 70) 85% 68%));
+  mask: url("/assets/ghost-guest.svg") center / contain no-repeat;
+}
+.guest-said {
+  flex: 0 1 460px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border-start-start-radius: 4px;
+  background: #fbfaff;
+  color: #1d1d2b;
+}
+.guests li:nth-child(even) .guest-said {
+  border-start-start-radius: 18px;
+  border-start-end-radius: 4px;
+}
+.guest .guest-said p {
   margin: 0;
-  color: var(--text);
-  font-size: 14.5px;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.guests li a {
-  color: var(--muted);
+.guest-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 6px;
+  color: #5d5b73;
   font-size: 13px;
+}
+.guest-by a {
+  color: #4a3fb5;
+  font-weight: 600;
+}
+.guest-reply {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #e9e6ff;
+}
+.guest-reply strong {
+  color: #4a3fb5;
+  font-size: 13px;
+}
+.guest .guest-reply p {
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guest-ghost {
+    animation: guest-float 5s ease-in-out infinite;
+  }
+}
+@keyframes guest-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@media (forced-colors: active) {
+  .guest-ghost {
+    background: CanvasText;
+  }
 }
 
 /* The pages beside the homepage (now, uses): a plain list in a card. */

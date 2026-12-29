@@ -5,6 +5,8 @@ name: guestbook
 on:
   issues:
     types: [labeled, unlabeled, deleted]
+  issue_comment:
+    types: [created, edited, deleted] # the owner's answer to a line
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +14,7 @@ permissions:
 concurrency: stats # the same queue as the daily numbers: both push to main
 jobs:
   guestbook:
-    if: github.event_name == 'workflow_dispatch' || github.event.action == 'deleted' || github.event.label.name == 'guestbook'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && (github.event.action == 'deleted' || github.event.label.name == 'guestbook')) || (github.event_name == 'issue_comment' && github.event.comment.author_association == 'OWNER' && contains(github.event.issue.labels.*.name, 'guestbook'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

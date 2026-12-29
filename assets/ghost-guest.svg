@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="126 98 260 342">
+  <!-- A mask: the ghost's shape, with its eyes cut out. -->
+  <mask id="m"><path fill="#fff" d="M136 250 C136 160 190 104 256 104 C322 104 376 160 376 250 L376 410 Q356 440 336 410 Q316 380 296 410 Q276 440 256 410 Q236 380 216 410 Q196 440 176 410 Q156 380 136 410 Z"/><g fill="none" stroke="#000" stroke-width="15" stroke-linecap="round"><path d="M212 228 V276 M191 240 L233 264 M191 264 L233 240 M300 228 V276 M279 240 L321 264 M279 264 L321 240"/></g></mask>
+  <path mask="url(#m)" d="M126 98 H386 V440 H126 Z"/>
+</svg>

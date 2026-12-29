@@ -1,0 +1,24 @@
+# Holds back new issues and comments with obscene words or advertising (scripts/guest-filter.mjs).
+# Anyone can set this off, so it may only touch issues, and their text never gets into a command.
+name: guest-filter
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+jobs:
+  filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node scripts/guest-filter.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

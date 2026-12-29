@@ -955,16 +955,47 @@ if ($("guests")) {
     .then((r) => (r.ok ? r.json() : []))
     .then((entries) => {
       const list = $("guests");
-      for (const entry of entries.slice(0, 30)) {
+      const make = (tag, name, text) => {
+        const el = document.createElement(tag);
+        if (name) el.className = name;
+        if (text) el.textContent = text;
+        return el;
+      };
+      const say = (text) => {
+        const p = make("p", "", text);
+        p.dir = "auto";
+        return p;
+      };
+      // Everybody's ghost has a color of its own, made from the name: always the same one.
+      const ghost = (login) => {
+        const el = make("span", "guest-ghost");
+        el.setAttribute("aria-hidden", "true");
+        const hue = [...login.toLowerCase()].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 360, 7);
+        el.style.setProperty("--hue", hue);
+        el.style.animationDelay = `${-(hue % 50) / 10}s`;
+        return el;
+      };
+      for (const entry of entries.slice(0, 24)) {
         if (!/^[a-z\d-]{1,39}$/i.test(entry.login) || typeof entry.text !== "string") continue;
-        const li = document.createElement("li");
-        const text = document.createElement("p");
-        text.textContent = entry.text;
-        text.dir = "auto";
-        const who = document.createElement("a");
+        const li = make("li");
+        const said = make("div", "guest-said");
+        const by = make("div", "guest-by");
+        const who = make("a", "", `@${entry.login}`);
         who.href = `https://github.com/${entry.login}`;
-        who.textContent = `@${entry.login}`;
-        li.append(text, who);
+        by.append(who);
+        const at = new Date(entry.at);
+        if (!Number.isNaN(at.getTime())) {
+          const when = make("time", "", new Intl.DateTimeFormat(document.documentElement.lang, { year: "numeric", month: "short", day: "numeric" }).format(at));
+          when.dateTime = entry.at;
+          by.append(when);
+        }
+        said.append(say(entry.text), by);
+        if (typeof entry.reply === "string") {
+          const reply = make("div", "guest-reply");
+          reply.append(make("strong", "", "PhantomPtr"), say(entry.reply));
+          said.append(reply);
+        }
+        li.append(ghost(entry.login), said);
         list.append(li);
       }
       list.hidden = !list.children.length;

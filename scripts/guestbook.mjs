@@ -5,7 +5,8 @@
 //
 // What is published is what was read: an entry is written when its issue is first seen with the
 // label and never rewritten, so editing the issue afterwards changes nothing here. To take an
-// edit in, take the label off and put it back.
+// edit in, take the label off and put it back. The owner's first comment on the issue is shown as
+// the answer; that one is read anew each time.
 //
 //   node scripts/guestbook.mjs      rewrite data/guestbook.json (GITHUB_TOKEN or GH_TOKEN)
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -49,6 +50,16 @@ if (import.meta.url === new URL(process.argv[1], "file:").href) {
     if (entries.some((e) => e.id === issue.number)) continue;
     const text = line(issue.body);
     if (text) entries.push({ id: issue.number, login: issue.user.login, text, at: new Date().toISOString() });
+  }
+  for (const entry of entries) {
+    delete entry.reply;
+    if (!issues.find((i) => i.number === entry.id).comments) continue;
+    const res = await fetch(`https://api.github.com/repos/${REPO}/issues/${entry.id}/comments?per_page=100`, {
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "site-guestbook", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    });
+    if (!res.ok) throw new Error(`comments: ${res.status}`);
+    const reply = line((await res.json()).find((c) => c.author_association === "OWNER")?.body);
+    if (reply) entry.reply = reply;
   }
   entries.sort((a, b) => b.at.localeCompare(a.at));
   writeFileSync(file, `${JSON.stringify(entries, null, 2)}\n`);

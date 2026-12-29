@@ -94,6 +94,12 @@ async function look(path, lang, width, scheme) {
   if (!state.h1) fail("no heading");
   if (path === "/" && !(await page.locator("#log-list li").count())) fail("no releases in the list");
   if (path === "/" && !/\d/.test(await page.locator("#stat-downloads").textContent())) fail("no downloads figure");
+  if (path === "/") {
+    const signed = JSON.parse(await readFile(new URL("../data/guestbook.json", import.meta.url), "utf8")).slice(0, 24);
+    await page.locator("#guests li").first().waitFor({ timeout: 5000 }).catch(() => {});
+    if ((await page.locator("#guests li").count()) !== signed.length) fail("not everybody who signed is in the guestbook");
+    if ((await page.locator(".guest-reply").count()) !== signed.filter((e) => e.reply).length) fail("an answer in the guestbook is missing");
+  }
   const { violations } = await new AxeBuilder({ page }).analyze();
   for (const v of violations.filter((x) => ["serious", "critical"].includes(x.impact))) fail(`axe ${v.id} (${v.impact}): ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
   await page.context().close();
