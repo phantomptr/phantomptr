@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-29T13:36:24.055Z",
+  "generated": "2026-12-29T20:13:39.412Z",
   "totals": {
-    "stars": 2244,
-    "downloads": 1465647,
-    "releases": 479
+    "stars": 2256,
+    "downloads": 1480026,
+    "releases": 482
   },
   "repos": {
     "ps5upload": {
-      "stars": 2180,
-      "forks": 142,
-      "downloads": 1450249,
-      "releases": 341,
-      "latest": "v14.0.15"
+      "stars": 2191,
+      "forks": 144,
+      "downloads": 1464201,
+      "releases": 342,
+      "latest": "v14.0.17"
     },
     "ps4upload": {
       "stars": 42,
       "forks": 5,
-      "downloads": 10654,
+      "downloads": 10906,
       "releases": 48,
       "latest": "v14.0.16"
     },
     "ns2bench": {
-      "stars": 10,
+      "stars": 11,
       "forks": 0,
-      "downloads": 2744,
+      "downloads": 2825,
       "releases": 47,
       "latest": "v0.0.49"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 118,
+      "downloads": 147,
       "releases": 4,
       "latest": "v0.0.4"
     },
     "ps5term": {
       "stars": 7,
       "forks": 2,
-      "downloads": 1826,
-      "releases": 12,
-      "latest": "00.001.011"
+      "downloads": 1887,
+      "releases": 13,
+      "latest": "00.001.012"
     },
     "ava1": {
       "stars": 3,
       "forks": 0,
-      "downloads": 56,
-      "releases": 27,
-      "latest": "v1.0.31"
+      "downloads": 60,
+      "releases": 28,
+      "latest": "v1.0.32"
     }
   },
   "community": {
-    "discord": 1790,
-    "crates": 21781
+    "discord": 1792,
+    "crates": 21871
   },
   "platforms": {
-    "windows": 795852,
-    "mac": 152522,
-    "linux": 162713,
-    "android": 180445,
-    "ios": 22785,
-    "console": 151004,
-    "other": 326
+    "windows": 803234,
+    "mac": 154101,
+    "linux": 164389,
+    "android": 181976,
+    "ios": 23113,
+    "console": 152872,
+    "other": 341
   },
-  "checks": 1401269,
+  "checks": 1412352,
   "status": {
-    "checked": "2026-12-29T13:36:24.055Z",
+    "checked": "2026-12-29T20:13:39.412Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -76,6 +76,20 @@
     }
   },
   "log": [
+    {
+      "repo": "ps5upload",
+      "tag": "v14.0.17",
+      "at": "2026-12-29T19:55:47Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.17",
+      "note": "Play in full screen with keyboard and mouse: a quick Esc goes to the game (#1414)"
+    },
+    {
+      "repo": "ps5term",
+      "tag": "00.001.012",
+      "at": "2026-12-29T16:22:33Z",
+      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.012",
+      "note": "run, lx, games and launch work on firmware 14.42 without a trick"
+    },
     {
       "repo": "ns2upload",
       "tag": "v0.0.4",
@@ -89,23 +103,12 @@
       "at": "2026-12-29T06:39:37Z",
       "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16",
       "note": "Remote Play shows its picture on a PlayStation Portal,"
-    },
-    {
-      "repo": "ps5upload",
-      "tag": "v14.0.15",
-      "at": "2026-12-29T04:19:10Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.15",
-      "note": "Cheats no longer stop with \"module 6 is not loaded\" (#1401)"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.49",
-      "at": "2026-12-28T17:44:54Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.49",
-      "note": "One button that fits the moment"
     }
   ],
   "recent": [
+    1798574147,
+    1798562851,
+    1798561353,
     1798549983,
     1798526377,
     1798521595,
@@ -282,8 +285,7 @@
     1796032133,
     1796024439,
     1796005553,
-    1795995626,
-    1795977535
+    1795995626
   ],
   "trend": [
     [
@@ -312,11 +314,11 @@
     ],
     [
       "2026-12-29",
-      49622
+      50177
     ]
   ],
   "calendar": {
-    "2026-12-29": 4,
+    "2026-12-29": 7,
     "2026-12-28": 5,
     "2026-12-27": 10,
     "2026-12-26": 12,

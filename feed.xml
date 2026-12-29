@@ -5,8 +5,32 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-29T13:13:03Z</updated>
+  <updated>2026-12-29T19:55:47Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.17</id>
+    <title>PS5Upload v14.0.17</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.17" />
+    <updated>2026-12-29T19:55:47Z</updated>
+    <category term="ps5upload" />
+    <summary>Play in full screen with keyboard and mouse: a quick Esc goes to the game (#1414)</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.32</id>
+    <title>AVA1 v1.0.32</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.32" />
+    <updated>2026-12-29T16:47:31Z</updated>
+    <category term="ava1" />
+    <summary>Two fixes in the C library</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.012</id>
+    <title>PS5Term 00.001.012</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.012" />
+    <updated>2026-12-29T16:22:33Z</updated>
+    <category term="ps5term" />
+    <summary>run, lx, games and launch work on firmware 14.42 without a trick</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4</id>
     <title>NS2Upload v0.0.4</title>
@@ -222,30 +246,6 @@
     <updated>2026-12-26T06:48:20Z</updated>
     <category term="ps4upload" />
     <summary>FTP servers that allow only a few connections</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.7</id>
-    <title>PS5Upload v14.0.7</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.7" />
-    <updated>2026-12-26T06:00:36Z</updated>
-    <category term="ps5upload" />
-    <summary>An unfinished package is no longer sent to the PS5's installer</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.6</id>
-    <title>PS4Upload v14.0.6</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.6" />
-    <updated>2026-12-26T04:11:12Z</updated>
-    <category term="ps4upload" />
-    <summary>Packages that aren't complete yet</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.6</id>
-    <title>PS5Upload v14.0.6</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.6" />
-    <updated>2026-12-26T01:40:39Z</updated>
-    <category term="ps5upload" />
-    <summary>Update the helper when port 9021 is closed (#1335, #1353)</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>
