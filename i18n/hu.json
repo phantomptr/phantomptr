@@ -77,6 +77,8 @@
   "log.title": "Legutóbbi kiadások",
   "meta.description": "PhantomPtr full stack szoftvermérnök, aki nyílt forráskódú eszközöket ad ki, és MI-vel vibe codingol egy gyors építs-tanulj-adj ki ciklusban.",
   "meta.og": "Full stack mérnök, nyílt forráskódú építő, vibe coder. Működik, amíg nem.",
+  "mirror.ask": "Lassú vagy nem érhető el a GitHub?",
+  "mirror.get": "Letöltés a SourceForge-ról",
   "more.play": "Hat kis játék és egy titkokkal teli vitrin.",
   "more.title": "Fedezz fel többet",
   "more.tools": "Meddig tart? Valódi ez a fájl? Működik az oldal?",

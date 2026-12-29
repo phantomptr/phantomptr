@@ -2249,6 +2249,10 @@ h2 > a {
   margin: -8px 0 18px;
   color: var(--muted);
 }
+.under a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .note .cover {
   border-radius: 14px;
 }

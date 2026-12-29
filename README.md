@@ -26,6 +26,8 @@ Every row of windows up there is a release. [Walk through the city](https://phan
 | <img src="assets/ns2upload.svg" width="40" alt=""> | **[NS2Upload](https://ns2upload.phantomptr.com/)**<br>[source](https://github.com/phantomptr/ns2upload) | A time machine for your Switch 2: it backs up saves and homebrew, and puts back the version that worked. New, and tried on one console so far. Needs kaiHEN. |
 | <img src="assets/ava1.svg" width="40" alt=""> | **[AVA1](https://github.com/phantomptr/ava1)**<br>[crate](https://crates.io/crates/ava1) · [docs](https://docs.rs/ava1) | The file transfer inside PS5Upload and PS4Upload, as a library for Rust and C. Encrypted, and it goes on where it stopped. |
 
+GitHub slow or blocked? GitHub 下载慢或打不开？ → [SourceForge](https://sourceforge.net/projects/phantomptr/files/)
+
 ### Coming next
 
 Not released yet, but you can follow along:

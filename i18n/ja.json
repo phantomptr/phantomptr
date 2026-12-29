@@ -77,6 +77,8 @@
   "log.title": "最近のリリース",
   "meta.description": "PhantomPtr はオープンソースのツールを公開するフルスタックのソフトウェアエンジニア。AI と一緒に、作る・学ぶ・出すの速いサイクルで vibe coding しています。",
   "meta.og": "フルスタックエンジニア、オープンソース作者、vibe coder。動かなくなるまでは動く。",
+  "mirror.ask": "GitHub が遅い、またはつながらない場合",
+  "mirror.get": "SourceForge からダウンロード",
   "more.play": "6つの小さなゲームと、秘密の詰まった棚。",
   "more.title": "もっと見る",
   "more.tools": "どのくらいかかる？このファイルは本物？サイトは動いてる？",
