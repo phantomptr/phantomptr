@@ -170,7 +170,7 @@ const log = shipped
  *  long for one line gives way to the sentence the notes open with, if they have one. */
 function gist(notes) {
   const text = notes.replace(/\r/g, "").replace(/<!--[\s\S]*?-->/g, "");
-  const short = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*_]/g, "").replace(/\s+/g, " ").trim().replace(/[.:]$/, "");
+  const short = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*_]/g, "").replace(/\s+/g, " ").trim().replace(/[.:,]$/, "");
   const found = text.match(/^\s*[-*] \*\*(.+?)\*\*/m)?.[1] ?? text.match(/^\s*[-*] (.+(?:\n {2,}\S.*)*)/m)?.[1]?.replace(/\n\s+/g, " ").split(/(?<=[.!?]) /)[0];
   if (!found) return null;
   const plain = short(found);

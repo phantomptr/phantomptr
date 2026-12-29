@@ -1,22 +1,22 @@
 {
-  "generated": "2026-12-29T20:13:39.412Z",
+  "generated": "2026-12-29T20:15:39.879Z",
   "totals": {
     "stars": 2256,
-    "downloads": 1480026,
+    "downloads": 1480032,
     "releases": 482
   },
   "repos": {
     "ps5upload": {
       "stars": 2191,
-      "forks": 144,
-      "downloads": 1464201,
+      "forks": 145,
+      "downloads": 1464206,
       "releases": 342,
       "latest": "v14.0.17"
     },
     "ps4upload": {
       "stars": 42,
       "forks": 5,
-      "downloads": 10906,
+      "downloads": 10907,
       "releases": 48,
       "latest": "v14.0.16"
     },
@@ -54,17 +54,17 @@
     "crates": 21871
   },
   "platforms": {
-    "windows": 803234,
+    "windows": 803235,
     "mac": 154101,
     "linux": 164389,
     "android": 181976,
     "ios": 23113,
-    "console": 152872,
+    "console": 152877,
     "other": 341
   },
   "checks": 1412352,
   "status": {
-    "checked": "2026-12-29T20:13:39.412Z",
+    "checked": "2026-12-29T20:15:39.879Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -102,7 +102,7 @@
       "tag": "v14.0.16",
       "at": "2026-12-29T06:39:37Z",
       "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16",
-      "note": "Remote Play shows its picture on a PlayStation Portal,"
+      "note": "Remote Play shows its picture on a PlayStation Portal"
     }
   ],
   "recent": [
@@ -314,7 +314,7 @@
     ],
     [
       "2026-12-29",
-      50177
+      50126
     ]
   ],
   "calendar": {
