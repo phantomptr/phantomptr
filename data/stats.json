@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-29T20:15:39.879Z",
+  "generated": "2026-12-30T12:53:40.242Z",
   "totals": {
-    "stars": 2256,
-    "downloads": 1480032,
-    "releases": 482
+    "stars": 2294,
+    "downloads": 1511028,
+    "releases": 491
   },
   "repos": {
     "ps5upload": {
-      "stars": 2191,
-      "forks": 145,
-      "downloads": 1464206,
-      "releases": 342,
-      "latest": "v14.0.17"
+      "stars": 2229,
+      "forks": 146,
+      "downloads": 1494532,
+      "releases": 344,
+      "latest": "v14.0.19"
     },
     "ps4upload": {
       "stars": 42,
       "forks": 5,
-      "downloads": 10907,
-      "releases": 48,
-      "latest": "v14.0.16"
+      "downloads": 11370,
+      "releases": 49,
+      "latest": "v14.0.18"
     },
     "ns2bench": {
       "stars": 11,
       "forks": 0,
-      "downloads": 2825,
-      "releases": 47,
-      "latest": "v0.0.49"
+      "downloads": 2889,
+      "releases": 48,
+      "latest": "v0.0.50"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 147,
-      "releases": 4,
-      "latest": "v0.0.4"
+      "downloads": 215,
+      "releases": 6,
+      "latest": "v0.0.6"
     },
     "ps5term": {
       "stars": 7,
       "forks": 2,
-      "downloads": 1887,
+      "downloads": 1952,
       "releases": 13,
       "latest": "00.001.012"
     },
     "ava1": {
       "stars": 3,
       "forks": 0,
-      "downloads": 60,
-      "releases": 28,
-      "latest": "v1.0.32"
+      "downloads": 70,
+      "releases": 31,
+      "latest": "v1.0.35"
     }
   },
   "community": {
-    "discord": 1792,
-    "crates": 21871
+    "discord": 1798,
+    "crates": 22291
   },
   "platforms": {
-    "windows": 803235,
-    "mac": 154101,
-    "linux": 164389,
-    "android": 181976,
-    "ios": 23113,
-    "console": 152877,
-    "other": 341
+    "windows": 819773,
+    "mac": 157243,
+    "linux": 167718,
+    "android": 185219,
+    "ios": 24102,
+    "console": 156610,
+    "other": 363
   },
-  "checks": 1412352,
+  "checks": 1436585,
   "status": {
-    "checked": "2026-12-29T20:15:39.879Z",
+    "checked": "2026-12-30T12:53:40.242Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -77,35 +77,44 @@
   },
   "log": [
     {
-      "repo": "ps5upload",
-      "tag": "v14.0.17",
-      "at": "2026-12-29T19:55:47Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.17",
-      "note": "Play in full screen with keyboard and mouse: a quick Esc goes to the game (#1414)"
-    },
-    {
-      "repo": "ps5term",
-      "tag": "00.001.012",
-      "at": "2026-12-29T16:22:33Z",
-      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.012",
-      "note": "run, lx, games and launch work on firmware 14.42 without a trick"
-    },
-    {
       "repo": "ns2upload",
-      "tag": "v0.0.4",
-      "at": "2026-12-29T13:13:03Z",
-      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4",
-      "note": "On the first start you no longer have to type the console's address"
+      "tag": "v0.0.6",
+      "at": "2026-12-30T12:13:16Z",
+      "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6",
+      "note": "When the connection to the console broke again and again, the backup of a large file or save could stand still for good"
+    },
+    {
+      "repo": "ps5upload",
+      "tag": "v14.0.19",
+      "at": "2026-12-30T07:29:56Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.19",
+      "note": "Putting an uninstalled game back says at once when it can't work (#1378)"
+    },
+    {
+      "repo": "ns2bench",
+      "tag": "v0.0.50",
+      "at": "2026-12-30T06:15:19Z",
+      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50",
+      "note": "Updates arrive even where GitHub doesn't load"
     },
     {
       "repo": "ps4upload",
-      "tag": "v14.0.16",
-      "at": "2026-12-29T06:39:37Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16",
-      "note": "Remote Play shows its picture on a PlayStation Portal"
+      "tag": "v14.0.18",
+      "at": "2026-12-30T02:37:36Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.18",
+      "note": "A running automatic save backup shows among the running tasks"
     }
   ],
   "recent": [
+    1798632796,
+    1798628559,
+    1798619321,
+    1798615796,
+    1798611319,
+    1798604591,
+    1798602574,
+    1798598256,
+    1798592271,
     1798574147,
     1798562851,
     1798561353,
@@ -280,12 +289,7 @@
     1796100165,
     1796085850,
     1796070628,
-    1796058189,
-    1796041516,
-    1796032133,
-    1796024439,
-    1796005553,
-    1795995626
+    1796058189
   ],
   "trend": [
     [
@@ -315,9 +319,14 @@
     [
       "2026-12-29",
       50126
+    ],
+    [
+      "2026-12-30",
+      44723
     ]
   ],
   "calendar": {
+    "2026-12-30": 9,
     "2026-12-29": 7,
     "2026-12-28": 5,
     "2026-12-27": 10,

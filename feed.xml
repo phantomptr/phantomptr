@@ -5,8 +5,80 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-29T19:55:47Z</updated>
+  <updated>2026-12-30T12:13:16Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6</id>
+    <title>NS2Upload v0.0.6</title>
+    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6" />
+    <updated>2026-12-30T12:13:16Z</updated>
+    <category term="ns2upload" />
+    <summary>When the connection to the console broke again and again, the backup of a large file or save could stand still for good</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.35</id>
+    <title>AVA1 v1.0.35</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.35" />
+    <updated>2026-12-30T11:02:39Z</updated>
+    <category term="ava1" />
+    <summary>Downloads over a connection that keeps breaking, second part</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.34</id>
+    <title>AVA1 v1.0.34</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.34" />
+    <updated>2026-12-30T08:28:41Z</updated>
+    <category term="ava1" />
+    <summary>A transfer over a connection that breaks again and again now gets on every time</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.19</id>
+    <title>PS5Upload v14.0.19</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.19" />
+    <updated>2026-12-30T07:29:56Z</updated>
+    <category term="ps5upload" />
+    <summary>Putting an uninstalled game back says at once when it can't work (#1378)</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50</id>
+    <title>NS2Bench v0.0.50</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50" />
+    <updated>2026-12-30T06:15:19Z</updated>
+    <category term="ns2bench" />
+    <summary>Updates arrive even where GitHub doesn't load</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.5</id>
+    <title>NS2Upload v0.0.5</title>
+    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.5" />
+    <updated>2026-12-30T04:23:11Z</updated>
+    <category term="ns2upload" />
+    <summary>Once a day it looks for a new version</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.33</id>
+    <title>AVA1 v1.0.33</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.33" />
+    <updated>2026-12-30T03:49:34Z</updated>
+    <category term="ava1" />
+    <summary>A copy or move on the console that is cancelled in its last moment now says what happened, and two small fixes for unfinished uploads</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.18</id>
+    <title>PS4Upload v14.0.18</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.18" />
+    <updated>2026-12-30T02:37:36Z</updated>
+    <category term="ps4upload" />
+    <summary>A running automatic save backup shows among the running tasks</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.18</id>
+    <title>PS5Upload v14.0.18</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.18" />
+    <updated>2026-12-30T00:57:51Z</updated>
+    <category term="ps5upload" />
+    <summary>Updates also work where github.com can't be reached</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.17</id>
     <title>PS5Upload v14.0.17</title>
@@ -174,78 +246,6 @@
     <updated>2026-12-27T13:39:42Z</updated>
     <category term="ava1" />
     <summary>Two fixes: a transfer that stood still after bad moments of the network, and a file missing from a folder that was reported as done</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.11</id>
-    <title>PS5Upload v14.0.11</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.11" />
-    <updated>2026-12-27T12:55:43Z</updated>
-    <category term="ps5upload" />
-    <summary>A folder download or backup no longer says &quot;done&quot; with a file missing</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.29</id>
-    <title>AVA1 v1.0.29</title>
-    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.29" />
-    <updated>2026-12-26T21:03:23Z</updated>
-    <category term="ava1" />
-    <summary>It took an application that keeps one LocalSink for all attempts of a job, and a connection that dropped</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10</id>
-    <title>PS4Upload v14.0.10</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.10" />
-    <updated>2026-12-26T18:56:15Z</updated>
-    <category term="ps4upload" />
-    <summary>Restoring from your computer finds the saves of a PS4 backup</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1</id>
-    <title>NS2Upload v0.0.1</title>
-    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.1" />
-    <updated>2026-12-26T17:03:49Z</updated>
-    <category term="ns2upload" />
-    <summary>Copies all saves and your whole homebrew setup to your computer and keeps older versions</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10</id>
-    <title>PS5Upload v14.0.10</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.10" />
-    <updated>2026-12-26T16:30:47Z</updated>
-    <category term="ps5upload" />
-    <summary>&quot;Skip these saves&quot; skips them</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.9</id>
-    <title>PS5Upload v14.0.9</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.9" />
-    <updated>2026-12-26T13:35:47Z</updated>
-    <category term="ps5upload" />
-    <summary>Backup &amp; Restore brings your saves back again</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.8</id>
-    <title>PS4Upload v14.0.8</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.8" />
-    <updated>2026-12-26T11:45:02Z</updated>
-    <category term="ps4upload" />
-    <summary>Your devices no longer share settings and the console list through a PS4 by themselves</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8</id>
-    <title>PS5Upload v14.0.8</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.8" />
-    <updated>2026-12-26T09:37:06Z</updated>
-    <category term="ps5upload" />
-    <summary>Your set-up stays with you. Please update all your devices</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7</id>
-    <title>PS4Upload v14.0.7</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.7" />
-    <updated>2026-12-26T06:48:20Z</updated>
-    <category term="ps4upload" />
-    <summary>FTP servers that allow only a few connections</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>
