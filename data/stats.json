@@ -1,43 +1,43 @@
 {
-  "generated": "2026-12-31T08:19:23.012Z",
+  "generated": "2026-12-31T13:11:25.197Z",
   "totals": {
-    "stars": 2330,
-    "downloads": 1542460,
+    "stars": 2337,
+    "downloads": 1550625,
     "releases": 495
   },
   "repos": {
     "ps5upload": {
-      "stars": 2265,
+      "stars": 2271,
       "forks": 146,
-      "downloads": 1525186,
+      "downloads": 1533157,
       "releases": 346,
       "latest": "v14.0.21"
     },
     "ps4upload": {
-      "stars": 42,
+      "stars": 43,
       "forks": 5,
-      "downloads": 12063,
+      "downloads": 12239,
       "releases": 51,
       "latest": "v14.0.21"
     },
     "ns2bench": {
       "stars": 11,
       "forks": 0,
-      "downloads": 2901,
+      "downloads": 2912,
       "releases": 48,
       "latest": "v0.0.50"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 235,
+      "downloads": 237,
       "releases": 6,
       "latest": "v0.0.6"
     },
     "ps5term": {
       "stars": 7,
       "forks": 2,
-      "downloads": 2003,
+      "downloads": 2008,
       "releases": 13,
       "latest": "00.001.012"
     },
@@ -50,21 +50,21 @@
     }
   },
   "community": {
-    "discord": 1805,
-    "crates": 22511
+    "discord": 1806,
+    "crates": 22572
   },
   "platforms": {
-    "windows": 837507,
-    "mac": 160095,
-    "linux": 169739,
-    "android": 188901,
-    "ios": 25000,
-    "console": 160850,
-    "other": 368
+    "windows": 842033,
+    "mac": 160938,
+    "linux": 170491,
+    "android": 189729,
+    "ios": 25150,
+    "console": 161913,
+    "other": 371
   },
-  "checks": 1468626,
+  "checks": 1479638,
   "status": {
-    "checked": "2026-12-31T08:19:23.012Z",
+    "checked": "2026-12-31T13:11:25.197Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -322,7 +322,11 @@
     ],
     [
       "2026-12-30",
-      38828
+      44723
+    ],
+    [
+      "2026-12-31",
+      39115
     ]
   ],
   "calendar": {
