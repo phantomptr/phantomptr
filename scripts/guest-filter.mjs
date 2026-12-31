@@ -29,6 +29,9 @@ const ADVERTS = [
   /\b(?:guaranteed (?:profit|returns?)|double your (?:money|bitcoin)|recover (?:your )?(?:lost|stolen) (?:crypto|bitcoin|funds?)|free (?:gift cards?|robux|v-?bucks))\b/iu,
 ];
 
+// Dutch builds long words from a short one, which the lists only have alone.
+const COMPOUND = /(?<!\p{L})kut(?:ten|je|wijf)\p{L}*/u;
+
 export function rules(lists) {
   const spaced = new Set();
   const packed = [];
@@ -42,6 +45,7 @@ export function rules(lists) {
   return (text) => {
     const said = plain(text);
     if (ADVERTS.some((r) => r.test(said)) || (said.match(/https?:\/\//g) ?? []).length > 3) return "spam";
+    if (COMPOUND.test(said)) return "offensive";
     if (packed.some((w) => said.includes(w))) return "offensive";
     for (const s of [said, unmask(said)]) {
       const words = s.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
@@ -51,7 +55,7 @@ export function rules(lists) {
   };
 }
 
-const lists = () => Promise.all(LANGS.map(async (l) => {
+export const lists = () => Promise.all(LANGS.map(async (l) => {
   const res = await fetch(LIST + l, { signal: AbortSignal.timeout(20_000) });
   if (!res.ok) throw new Error(`the word list ${l}: ${res.status}`);
   return res.text();
@@ -108,4 +112,4 @@ async function main() {
   }
 }
 
-await (process.argv[2] === "--test" ? test() : main());
+if (import.meta.url === new URL(process.argv[1], "file:").href) await (process.argv[2] === "--test" ? test() : main());

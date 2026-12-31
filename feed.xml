@@ -5,8 +5,40 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-30T12:13:16Z</updated>
+  <updated>2026-12-31T07:05:07Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21</id>
+    <title>PS4Upload v14.0.21</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21" />
+    <updated>2026-12-31T07:05:07Z</updated>
+    <category term="ps4upload" />
+    <summary>The helper as one file, ps4upload-helper.bin</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.21</id>
+    <title>PS5Upload v14.0.21</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.21" />
+    <updated>2026-12-31T04:07:58Z</updated>
+    <category term="ps5upload" />
+    <summary>Google Drive, OneDrive and Baidu Netdisk as sources</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.20</id>
+    <title>PS4Upload v14.0.20</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.20" />
+    <updated>2026-12-30T14:40:46Z</updated>
+    <category term="ps4upload" />
+    <summary>Web page: drop files and whole folders anywhere on Upload &amp; Install</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.20</id>
+    <title>PS5Upload v14.0.20</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.20" />
+    <updated>2026-12-30T13:52:06Z</updated>
+    <category term="ps5upload" />
+    <summary>Very large files get through even when the connection keeps breaking</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6</id>
     <title>NS2Upload v0.0.6</title>
@@ -214,38 +246,6 @@
     <updated>2026-12-27T17:45:24Z</updated>
     <category term="ps5term" />
     <summary>SSH no longer gets stuck full</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.12</id>
-    <title>PS5Upload v14.0.12</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.12" />
-    <updated>2026-12-27T17:25:14Z</updated>
-    <category term="ps5upload" />
-    <summary>Uploads and downloads go on after connection trouble</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.31</id>
-    <title>AVA1 v1.0.31</title>
-    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.31" />
-    <updated>2026-12-27T15:31:58Z</updated>
-    <category term="ava1" />
-    <summary>A new folder: everything copied so far stayed in &lt;name&gt;.ava-part, next to an empty folder that made the next try fail with &quot;it exists&quot;</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.2</id>
-    <title>NS2Upload v0.0.2</title>
-    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.2" />
-    <updated>2026-12-27T14:40:24Z</updated>
-    <category term="ns2upload" />
-    <summary>When a program on the console has a file open, only that file is left out of the backup, and NS2Upload tells you which one</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.30</id>
-    <title>AVA1 v1.0.30</title>
-    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.30" />
-    <updated>2026-12-27T13:39:42Z</updated>
-    <category term="ava1" />
-    <summary>Two fixes: a transfer that stood still after bad moments of the network, and a file missing from a folder that was reported as done</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>

@@ -40,6 +40,7 @@ function build() {
   add(w.pages, w.blog, "/blog/", "blog posts articles", true);
   add(w.pages, w.work, "/#connect-title", "hire job contact email work", true);
   add(w.pages, w.guestbook, "/#guest-title", "guestbook sign");
+  add(w.pages, w.thanks, "/#thanks", "thank you supporters donors");
   for (const [id, name] of Object.entries(ctx.projects)) {
     const site = id === "ava1" ? "https://github.com/phantomptr/ava1" : `https://${id}.phantomptr.com/?lang=${ctx.lang}`;
     add(w.projects, name, site, `${id} ${document.querySelector(`#${id} > p`)?.textContent ?? ""} download ps5 ps4 switch console backup`, true);

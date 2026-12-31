@@ -15,6 +15,7 @@
 //
 //   node scripts/stats.mjs      rewrite them (GITHUB_TOKEN or GH_TOKEN raises the limit)
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { lists, rules } from "./guest-filter.mjs";
 
 const OWNER = "phantomptr";
 const SITE = "https://phantomptr.com";
@@ -410,3 +411,18 @@ ${entries.map((e) => e.xml).join("\n")}
 }
 
 console.log(`stars ${totals.stars}, downloads ${totals.downloads}, releases ${totals.releases}, ${Object.keys(calendar).length} days with a release, ${history.length} days of history`);
+
+// ── The people who gave something: PS5Upload keeps the one list for all projects. ──
+// A name with an obscene word in it stays off this page. Without an answer the last list stays.
+try {
+  const res = await fetch("https://raw.githubusercontent.com/phantomptr/ps5upload/main/client/src/data/supporters.json", { signal: AbortSignal.timeout(20_000) });
+  if (!res.ok) throw new Error(String(res.status));
+  const { names, anonymous } = await res.json();
+  if (!Array.isArray(names) || !names.length || !names.every((n) => typeof n === "string") || !Number.isInteger(anonymous)) throw new Error("not the list");
+  const judge = rules(await lists());
+  const shown = names.filter((n) => !judge(n));
+  write("data/supporters.json", `${JSON.stringify({ names: shown, anonymous }, null, 2)}\n`);
+  console.log(`${shown.length} supporters, ${names.length - shown.length} left out`);
+} catch (e) {
+  console.log(`supporters: ${e.message}, the last list stays`);
+}

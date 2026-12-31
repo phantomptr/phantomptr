@@ -12,7 +12,7 @@ I'm a full stack software engineer. I make free, open-source tools for game cons
 Every row of windows up there is a release. [Walk through the city](https://phantomptr.com/), or [play a game](https://phantomptr.com/play) while you are there.
 
 <!-- stats:start -->
-**1.5M downloads · 2.2K stars · 491 releases.** Shipped lately: [NS2Upload v0.0.6](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6) · [PS5Upload v14.0.19](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.19) · [NS2Bench v0.0.50](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50) · [PS4Upload v14.0.18](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.18)
+**1.5M downloads · 2.3K stars · 495 releases.** Shipped lately: [PS4Upload v14.0.21](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21) · [PS5Upload v14.0.21](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.21) · [NS2Upload v0.0.6](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6) · [NS2Bench v0.0.50](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50)
 <!-- stats:end -->
 
 ### What I make
@@ -45,3 +45,5 @@ Not released yet, but you can follow along:
 Hiring, or need something built? Open to full-time roles, founding or early engineer at a startup, contract and consulting, and advising on AI-assisted development.
 
 [Email](mailto:phantomptr@gmail.com) · [X](https://x.com/phantomptr) · [Discord: UndefinedLab](https://discord.gg/fzK3xddtrM) · [☕ Coffee or tokens](https://ko-fi.com/B0B81S0WUA)
+
+Everybody who gave something has [a star on my site](https://phantomptr.com/#thanks). Thank you! 💜

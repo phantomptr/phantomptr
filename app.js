@@ -325,6 +325,7 @@ const search = async () => {
       blog: t("blog.heading", "Blog"),
       work: t("connect.title", "Work with me"),
       guestbook: t("guest.title", "Guestbook"),
+      thanks: t("thanks.title", "Thank you"),
       daily: t("daily.btn", "Today's bug"),
       time: t("time.title", "How long will it take?"),
       file: t("file.title", "Is this file the real one?"),
@@ -948,6 +949,37 @@ if ($("find")) {
   });
 }
 
+// Thank you: a star for everybody who gave something, and their names (data/supporters.json).
+if ($("thanks")) {
+  fetch("/data/supporters.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((given) => {
+      if (!given?.names?.length) return;
+      const { names, anonymous = 0 } = given;
+      $("thanks-count").textContent = [t("thanks.named", "{n} supporters").replace("{n}", names.length), anonymous && t("thanks.anonymous", "+{n} anonymous").replace("{n}", anonymous)].filter(Boolean).join(", ");
+      $("thanks-names").append(...names.map((name) => {
+        const li = document.createElement("li");
+        li.dir = "auto";
+        li.textContent = name;
+        return li;
+      }));
+      $("thanks").hidden = false;
+      const near = new IntersectionObserver(async ([e]) => {
+        if (!e.isIntersecting) return;
+        near.disconnect();
+        const { drawStarHeart } = await import("/star-heart.js");
+        const heart = drawStarHeart($("star-heart"), { names, anonymous, rest: t("thanks.title", "Thank you"), still: matchMedia("(prefers-reduced-motion: reduce)").matches });
+        const list = $("thanks-names");
+        list.addEventListener("pointerover", (ev) => {
+          const i = [...list.children].indexOf(ev.target);
+          if (i >= 0) heart.light(i);
+        });
+        list.addEventListener("pointerleave", () => heart.light(null));
+      });
+      near.observe($("star-heart"));
+    })
+    .catch(() => {});
+}
 // The guestbook: the lines people left (data/guestbook.json, which only holds what was read and
 // let in: scripts/guestbook.mjs). A line is text, never markup.
 if ($("guests")) {

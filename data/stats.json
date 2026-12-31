@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-30T12:53:40.242Z",
+  "generated": "2026-12-31T08:19:23.012Z",
   "totals": {
-    "stars": 2294,
-    "downloads": 1511028,
-    "releases": 491
+    "stars": 2330,
+    "downloads": 1542460,
+    "releases": 495
   },
   "repos": {
     "ps5upload": {
-      "stars": 2229,
+      "stars": 2265,
       "forks": 146,
-      "downloads": 1494532,
-      "releases": 344,
-      "latest": "v14.0.19"
+      "downloads": 1525186,
+      "releases": 346,
+      "latest": "v14.0.21"
     },
     "ps4upload": {
       "stars": 42,
       "forks": 5,
-      "downloads": 11370,
-      "releases": 49,
-      "latest": "v14.0.18"
+      "downloads": 12063,
+      "releases": 51,
+      "latest": "v14.0.21"
     },
     "ns2bench": {
       "stars": 11,
       "forks": 0,
-      "downloads": 2889,
+      "downloads": 2901,
       "releases": 48,
       "latest": "v0.0.50"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 215,
+      "downloads": 235,
       "releases": 6,
       "latest": "v0.0.6"
     },
     "ps5term": {
       "stars": 7,
       "forks": 2,
-      "downloads": 1952,
+      "downloads": 2003,
       "releases": 13,
       "latest": "00.001.012"
     },
     "ava1": {
       "stars": 3,
       "forks": 0,
-      "downloads": 70,
+      "downloads": 72,
       "releases": 31,
       "latest": "v1.0.35"
     }
   },
   "community": {
-    "discord": 1798,
-    "crates": 22291
+    "discord": 1805,
+    "crates": 22511
   },
   "platforms": {
-    "windows": 819773,
-    "mac": 157243,
-    "linux": 167718,
-    "android": 185219,
-    "ios": 24102,
-    "console": 156610,
-    "other": 363
+    "windows": 837507,
+    "mac": 160095,
+    "linux": 169739,
+    "android": 188901,
+    "ios": 25000,
+    "console": 160850,
+    "other": 368
   },
-  "checks": 1436585,
+  "checks": 1468626,
   "status": {
-    "checked": "2026-12-30T12:53:40.242Z",
+    "checked": "2026-12-31T08:19:23.012Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -77,6 +77,20 @@
   },
   "log": [
     {
+      "repo": "ps4upload",
+      "tag": "v14.0.21",
+      "at": "2026-12-31T07:05:07Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21",
+      "note": "The helper as one file, ps4upload-helper.bin"
+    },
+    {
+      "repo": "ps5upload",
+      "tag": "v14.0.21",
+      "at": "2026-12-31T04:07:58Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.21",
+      "note": "Google Drive, OneDrive and Baidu Netdisk as sources"
+    },
+    {
       "repo": "ns2upload",
       "tag": "v0.0.6",
       "at": "2026-12-30T12:13:16Z",
@@ -84,28 +98,18 @@
       "note": "When the connection to the console broke again and again, the backup of a large file or save could stand still for good"
     },
     {
-      "repo": "ps5upload",
-      "tag": "v14.0.19",
-      "at": "2026-12-30T07:29:56Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.19",
-      "note": "Putting an uninstalled game back says at once when it can't work (#1378)"
-    },
-    {
       "repo": "ns2bench",
       "tag": "v0.0.50",
       "at": "2026-12-30T06:15:19Z",
       "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50",
       "note": "Updates arrive even where GitHub doesn't load"
-    },
-    {
-      "repo": "ps4upload",
-      "tag": "v14.0.18",
-      "at": "2026-12-30T02:37:36Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.18",
-      "note": "A running automatic save backup shows among the running tasks"
     }
   ],
   "recent": [
+    1798700707,
+    1798690078,
+    1798641646,
+    1798638726,
     1798632796,
     1798628559,
     1798619321,
@@ -285,11 +289,7 @@
     1796240383,
     1796197890,
     1796188851,
-    1796173116,
-    1796100165,
-    1796085850,
-    1796070628,
-    1796058189
+    1796173116
   ],
   "trend": [
     [
@@ -322,11 +322,12 @@
     ],
     [
       "2026-12-30",
-      44723
+      38828
     ]
   ],
   "calendar": {
-    "2026-12-30": 9,
+    "2026-12-31": 2,
+    "2026-12-30": 11,
     "2026-12-29": 7,
     "2026-12-28": 5,
     "2026-12-27": 10,

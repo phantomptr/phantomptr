@@ -2,12 +2,12 @@
 
 > PhantomPtr is a full stack software engineer who ships free, open-source tools for game consoles (PS5, PS4, Nintendo Switch 2) and builds them with AI in fast cycles. Tagline: works until it doesn't.
 
-As of 2026-12-30: 1,511,028 downloads · 2,294 stars · 491 releases.
+As of 2026-12-31: 1,542,460 downloads · 2,330 stars · 495 releases.
 
 ## Projects
 
-- [PS5Upload](https://ps5upload.phantomptr.com/): Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5. Latest release: v14.0.19. Source: https://github.com/phantomptr/ps5upload
-- [PS4Upload](https://ps4upload.phantomptr.com/): Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4. Latest release: v14.0.18. Source: https://github.com/phantomptr/ps4upload
+- [PS5Upload](https://ps5upload.phantomptr.com/): Play your PS5 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Needs a jailbroken PS5. Latest release: v14.0.21. Source: https://github.com/phantomptr/ps5upload
+- [PS4Upload](https://ps4upload.phantomptr.com/): Play your PS4 on your computer, phone or browser, let friends join your game from a link, and put games, saves and files on it. Still young. Needs a jailbroken PS4. Latest release: v14.0.21. Source: https://github.com/phantomptr/ps4upload
 - [NS2Bench](https://ns2bench.phantomptr.com/): See, hear and drive a Nintendo Switch 2 from your computer, by hand or with an AI agent. No jailbreak needed: the console thinks it has a TV and a controller. Latest release: v0.0.50. Source: https://github.com/phantomptr/ns2bench
 - [NS2Upload](https://ns2upload.phantomptr.com/): A time machine for your Switch 2: it backs up your saves and homebrew, and puts back the version that worked. Needs kaiHEN. Tried on one console so far. Latest release: v0.0.6. Source: https://github.com/phantomptr/ns2upload
 - [PS5Term](https://ps5term.phantomptr.com/): A terminal on the PS5's own screen, with a real Linux shell, SSH and SFTP. Works with a keyboard, a mouse or just the controller. Needs a jailbroken PS5. Latest release: 00.001.012. Source: https://github.com/phantomptr/ps5term
@@ -19,10 +19,10 @@ As of 2026-12-30: 1,511,028 downloads · 2,294 stars · 491 releases.
 
 ## Shipped lately
 
+- 2026-12-31: [PS4Upload v14.0.21](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21)
+- 2026-12-31: [PS5Upload v14.0.21](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.21)
 - 2026-12-30: [NS2Upload v0.0.6](https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6)
-- 2026-12-30: [PS5Upload v14.0.19](https://github.com/phantomptr/ps5upload/releases/tag/v14.0.19)
 - 2026-12-30: [NS2Bench v0.0.50](https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50)
-- 2026-12-30: [PS4Upload v14.0.18](https://github.com/phantomptr/ps4upload/releases/tag/v14.0.18)
 
 ## Work with me
 

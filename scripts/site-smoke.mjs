@@ -95,6 +95,13 @@ async function look(path, lang, width, scheme) {
   if (path === "/" && !(await page.locator("#log-list li").count())) fail("no releases in the list");
   if (path === "/" && !/\d/.test(await page.locator("#stat-downloads").textContent())) fail("no downloads figure");
   if (path === "/") {
+    const { names } = JSON.parse(await readFile(new URL("../data/supporters.json", import.meta.url), "utf8"));
+    await page.locator("#thanks-names li").first().waitFor({ state: "attached", timeout: 5000 }).catch(() => {});
+    if ((await page.locator("#thanks-names li").count()) !== names.length) fail("not everybody who gave something is thanked");
+    await page.locator("#thanks summary").click();
+    await page.locator("#star-heart .star").first().waitFor({ state: "attached", timeout: 5000 }).catch(() => fail("no heart of stars"));
+  }
+  if (path === "/") {
     const signed = JSON.parse(await readFile(new URL("../data/guestbook.json", import.meta.url), "utf8")).slice(0, 24);
     await page.locator("#guests li").first().waitFor({ timeout: 5000 }).catch(() => {});
     if ((await page.locator("#guests li").count()) !== signed.length) fail("not everybody who signed is in the guestbook");
@@ -240,7 +247,13 @@ async function useCity() {
     for (let i = 3; i < d.length; i += 400) if (d[i]) n++;
     return n;
   });
-  if ((await lit()) < 200) problems.push("the city: nothing is drawn");
+  // A busy machine takes its time to draw it.
+  let points = await lit();
+  for (let i = 0; i < 25 && points < 200; i++) {
+    await page.waitForTimeout(200);
+    points = await lit();
+  }
+  if (points < 200) problems.push("the city: nothing is drawn");
   if (!/\d/.test(await page.locator("#city-text").textContent())) problems.push("the city: says no number");
   await page.locator("#orb").click();
   const scheme = await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
