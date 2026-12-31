@@ -107,6 +107,12 @@ async function look(path, lang, width, scheme) {
     if ((await page.locator("#guests li").count()) !== signed.length) fail("not everybody who signed is in the guestbook");
     if ((await page.locator(".guest-reply").count()) !== signed.filter((e) => e.reply).length) fail("an answer in the guestbook is missing");
   }
+  // The short message fades in and out; halfway its colors are not the ones people read.
+  await page.evaluate(() => {
+    const still = new CSSStyleSheet();
+    still.replaceSync(".toast { transition: none !important }");
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, still];
+  });
   const { violations } = await new AxeBuilder({ page }).analyze();
   for (const v of violations.filter((x) => ["serious", "critical"].includes(x.impact))) fail(`axe ${v.id} (${v.impact}): ${v.nodes.slice(0, 4).map((n) => `${n.target.join(" ")} ${n.any[0]?.message ?? ""}`).join(" | ")}`);
   await page.context().close();
