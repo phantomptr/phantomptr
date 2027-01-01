@@ -5,8 +5,72 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2026-12-31T07:05:07Z</updated>
+  <updated>2027-01-01T12:05:41Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.24</id>
+    <title>PS5Upload v14.0.24</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.24" />
+    <updated>2027-01-01T12:05:41Z</updated>
+    <category term="ps5upload" />
+    <summary>Play my year (#1433)</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.37</id>
+    <title>AVA1 v1.0.37</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.37" />
+    <updated>2027-01-01T10:12:22Z</updated>
+    <category term="ava1" />
+    <summary>Rust: an error that an application's own source gives (a damaged archive, for example) reaches the application unchanged again</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ava1/releases/tag/v1.0.36</id>
+    <title>AVA1 v1.0.36</title>
+    <link href="https://github.com/phantomptr/ava1/releases/tag/v1.0.36" />
+    <updated>2027-01-01T08:05:46Z</updated>
+    <category term="ava1" />
+    <summary>A transfer that is stopped and started again at once, on the same connection: pieces of the first run that were still on their way could en…</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.23</id>
+    <title>PS4Upload v14.0.23</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.23" />
+    <updated>2027-01-01T04:27:37Z</updated>
+    <category term="ps4upload" />
+    <summary>A deleted add-on is gone from the list at once</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.23</id>
+    <title>PS5Upload v14.0.23</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.23" />
+    <updated>2027-01-01T02:50:35Z</updated>
+    <category term="ps5upload" />
+    <summary>A dump stays in view after you close the browser (#1456)</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.22</id>
+    <title>PS4Upload v14.0.22</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.22" />
+    <updated>2026-12-31T22:50:21Z</updated>
+    <category term="ps4upload" />
+    <summary>The app works on a freshly installed Windows</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.22</id>
+    <title>PS5Upload v14.0.22</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.22" />
+    <updated>2026-12-31T20:11:21Z</updated>
+    <category term="ps5upload" />
+    <summary>A sharper picture, up to 4K</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.013</id>
+    <title>PS5Term 00.001.013</title>
+    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.013" />
+    <updated>2026-12-31T17:22:34Z</updated>
+    <category term="ps5term" />
+    <summary>A thank-you to everyone who supports us</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21</id>
     <title>PS4Upload v14.0.21</title>
@@ -182,70 +246,6 @@
     <updated>2026-12-28T15:20:45Z</updated>
     <category term="ps5term" />
     <summary>run, lx, games and launch can start on firmware 14.23, 14.40 and 14.42</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.48</id>
-    <title>NS2Bench v0.0.48</title>
-    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.48" />
-    <updated>2026-12-28T11:23:47Z</updated>
-    <category term="ns2bench" />
-    <summary>Switch between board and plugin in the main window</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.14</id>
-    <title>PS4Upload v14.0.14</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.14" />
-    <updated>2026-12-28T06:41:09Z</updated>
-    <category term="ps4upload" />
-    <summary>You can set a game's play time yourself</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.14</id>
-    <title>PS5Upload v14.0.14</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.14" />
-    <updated>2026-12-28T04:30:04Z</updated>
-    <category term="ps5upload" />
-    <summary>Game dumps can decrypt on firmware 14.00, 14.10, 14.20, 14.22, 14.23 and 14.40</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.13</id>
-    <title>PS5Upload v14.0.13</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.13" />
-    <updated>2026-12-27T23:22:35Z</updated>
-    <category term="ps5upload" />
-    <summary>All DLCs of a game at once, on the PS5's own page (#1388)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.47</id>
-    <title>NS2Bench v0.0.47</title>
-    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.47" />
-    <updated>2026-12-27T20:45:37Z</updated>
-    <category term="ns2bench" />
-    <summary>A controller inside your Switch 2, without a board or cable</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3</id>
-    <title>NS2Upload v0.0.3</title>
-    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.3" />
-    <updated>2026-12-27T19:54:31Z</updated>
-    <category term="ns2upload" />
-    <summary>A folder you send to the SD card no longer gets files from another upload</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.12</id>
-    <title>PS4Upload v14.0.12</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.12" />
-    <updated>2026-12-27T19:19:56Z</updated>
-    <category term="ps4upload" />
-    <summary>A download from the PS4 goes on after the PS4 went silent</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.010</id>
-    <title>PS5Term 00.001.010</title>
-    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.010" />
-    <updated>2026-12-27T17:45:24Z</updated>
-    <category term="ps5term" />
-    <summary>SSH no longer gets stuck full</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>

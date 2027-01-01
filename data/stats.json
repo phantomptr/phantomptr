@@ -1,70 +1,70 @@
 {
-  "generated": "2026-12-31T17:09:45.096Z",
+  "generated": "2027-01-01T13:42:57.820Z",
   "totals": {
-    "stars": 2340,
-    "downloads": 1558414,
-    "releases": 495
+    "stars": 2360,
+    "downloads": 1590641,
+    "releases": 503
   },
   "repos": {
     "ps5upload": {
-      "stars": 2274,
-      "forks": 146,
-      "downloads": 1540814,
-      "releases": 346,
-      "latest": "v14.0.21"
+      "stars": 2294,
+      "forks": 149,
+      "downloads": 1572127,
+      "releases": 349,
+      "latest": "v14.0.24"
     },
     "ps4upload": {
       "stars": 43,
       "forks": 5,
-      "downloads": 12355,
-      "releases": 51,
-      "latest": "v14.0.21"
+      "downloads": 13153,
+      "releases": 53,
+      "latest": "v14.0.23"
     },
     "ns2bench": {
       "stars": 11,
       "forks": 0,
-      "downloads": 2915,
+      "downloads": 2925,
       "releases": 48,
       "latest": "v0.0.50"
     },
     "ns2upload": {
       "stars": 2,
       "forks": 0,
-      "downloads": 238,
+      "downloads": 240,
       "releases": 6,
       "latest": "v0.0.6"
     },
     "ps5term": {
       "stars": 7,
       "forks": 2,
-      "downloads": 2020,
-      "releases": 13,
-      "latest": "00.001.012"
+      "downloads": 2119,
+      "releases": 14,
+      "latest": "00.001.013"
     },
     "ava1": {
       "stars": 3,
       "forks": 0,
-      "downloads": 72,
-      "releases": 31,
-      "latest": "v1.0.35"
+      "downloads": 77,
+      "releases": 33,
+      "latest": "v1.0.37"
     }
   },
   "community": {
-    "discord": 1807,
-    "crates": 22572
+    "discord": 1810,
+    "crates": 22962
   },
   "platforms": {
-    "windows": 846185,
-    "mac": 161768,
-    "linux": 171285,
-    "android": 190533,
-    "ios": 25381,
-    "console": 162889,
-    "other": 373
+    "windows": 864060,
+    "mac": 164902,
+    "linux": 174128,
+    "android": 193876,
+    "ios": 26312,
+    "console": 166975,
+    "other": 388
   },
-  "checks": 1489725,
+  "checks": 1536691,
   "status": {
-    "checked": "2026-12-31T17:09:45.096Z",
+    "checked": "2027-01-01T13:42:57.820Z",
     "sites": {
       "phantomptr.com": true,
       "ps5upload.phantomptr.com": true,
@@ -77,18 +77,25 @@
   },
   "log": [
     {
-      "repo": "ps4upload",
-      "tag": "v14.0.21",
-      "at": "2026-12-31T07:05:07Z",
-      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.21",
-      "note": "The helper as one file, ps4upload-helper.bin"
+      "repo": "ps5upload",
+      "tag": "v14.0.24",
+      "at": "2027-01-01T12:05:41Z",
+      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.24",
+      "note": "Play my year (#1433)"
     },
     {
-      "repo": "ps5upload",
-      "tag": "v14.0.21",
-      "at": "2026-12-31T04:07:58Z",
-      "url": "https://github.com/phantomptr/ps5upload/releases/tag/v14.0.21",
-      "note": "Google Drive, OneDrive and Baidu Netdisk as sources"
+      "repo": "ps4upload",
+      "tag": "v14.0.23",
+      "at": "2027-01-01T04:27:37Z",
+      "url": "https://github.com/phantomptr/ps4upload/releases/tag/v14.0.23",
+      "note": "A deleted add-on is gone from the list at once"
+    },
+    {
+      "repo": "ps5term",
+      "tag": "00.001.013",
+      "at": "2026-12-31T17:22:34Z",
+      "url": "https://github.com/phantomptr/ps5term/releases/tag/00.001.013",
+      "note": "A thank-you to everyone who supports us"
     },
     {
       "repo": "ns2upload",
@@ -96,16 +103,17 @@
       "at": "2026-12-30T12:13:16Z",
       "url": "https://github.com/phantomptr/ns2upload/releases/tag/v0.0.6",
       "note": "When the connection to the console broke again and again, the backup of a large file or save could stand still for good"
-    },
-    {
-      "repo": "ns2bench",
-      "tag": "v0.0.50",
-      "at": "2026-12-30T06:15:19Z",
-      "url": "https://github.com/phantomptr/ns2bench/releases/tag/v0.0.50",
-      "note": "Updates arrive even where GitHub doesn't load"
     }
   ],
   "recent": [
+    1798805141,
+    1798798342,
+    1798790746,
+    1798777657,
+    1798771835,
+    1798757421,
+    1798747881,
+    1798737754,
     1798700707,
     1798690078,
     1798641646,
@@ -286,10 +294,7 @@
     1796339370,
     1796284261,
     1796256327,
-    1796240383,
-    1796197890,
-    1796188851,
-    1796173116
+    1796240383
   ],
   "trend": [
     [
@@ -327,10 +332,15 @@
     [
       "2026-12-31",
       40231
+    ],
+    [
+      "2027-01-01",
+      37631
     ]
   ],
   "calendar": {
-    "2026-12-31": 2,
+    "2027-01-01": 5,
+    "2026-12-31": 5,
     "2026-12-30": 11,
     "2026-12-29": 7,
     "2026-12-28": 5,
