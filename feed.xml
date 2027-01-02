@@ -5,8 +5,56 @@
   <subtitle>Releases of PS5Upload, PS4Upload, NS2Bench, NS2Upload, PS5Term, AVA1, and short posts</subtitle>
   <link href="https://phantomptr.com/" />
   <link rel="self" href="https://phantomptr.com/feed.xml" />
-  <updated>2027-01-01T12:05:41Z</updated>
+  <updated>2027-01-02T00:17:03Z</updated>
   <author><name>PhantomPtr</name><uri>https://phantomptr.com/</uri></author>
+  <entry>
+    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.51</id>
+    <title>NS2Bench v0.0.51</title>
+    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.51" />
+    <updated>2027-01-02T00:17:03Z</updated>
+    <category term="ns2bench" />
+    <summary>Everyone who supported the project, as a heart of stars</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.26</id>
+    <title>PS4Upload v14.0.26</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.26" />
+    <updated>2027-01-01T23:54:07Z</updated>
+    <category term="ps4upload" />
+    <summary>A payload can wait for an install to finish</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.26</id>
+    <title>PS5Upload v14.0.26</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.26" />
+    <updated>2027-01-01T21:54:47Z</updated>
+    <category term="ps5upload" />
+    <summary>PlayStation Portal: gyro aiming works with Motion controls (experimental) on</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.8</id>
+    <title>NS2Upload v0.0.8</title>
+    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.8" />
+    <updated>2027-01-01T17:56:39Z</updated>
+    <category term="ns2upload" />
+    <summary>NS2Upload on the console now has a real screen instead of plain text</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.25</id>
+    <title>PS4Upload v14.0.25</title>
+    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.25" />
+    <updated>2027-01-01T17:01:03Z</updated>
+    <category term="ps4upload" />
+    <summary>Play my year</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.25</id>
+    <title>PS5Upload v14.0.25</title>
+    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.25" />
+    <updated>2027-01-01T14:29:35Z</updated>
+    <category term="ps5upload" />
+    <summary>Fine vibration for the PlayStation Portal's own controls (#1435)</summary>
+  </entry>
   <entry>
     <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.24</id>
     <title>PS5Upload v14.0.24</title>
@@ -198,54 +246,6 @@
     <updated>2026-12-29T16:22:33Z</updated>
     <category term="ps5term" />
     <summary>run, lx, games and launch work on firmware 14.42 without a trick</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4</id>
-    <title>NS2Upload v0.0.4</title>
-    <link href="https://github.com/phantomptr/ns2upload/releases/tag/v0.0.4" />
-    <updated>2026-12-29T13:13:03Z</updated>
-    <category term="ns2upload" />
-    <summary>On the first start you no longer have to type the console's address</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16</id>
-    <title>PS4Upload v14.0.16</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.16" />
-    <updated>2026-12-29T06:39:37Z</updated>
-    <category term="ps4upload" />
-    <summary>Remote Play shows its picture on a PlayStation Portal</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps4upload/releases/tag/v14.0.15</id>
-    <title>PS4Upload v14.0.15</title>
-    <link href="https://github.com/phantomptr/ps4upload/releases/tag/v14.0.15" />
-    <updated>2026-12-29T05:19:55Z</updated>
-    <category term="ps4upload" />
-    <summary>Folders with many small files copy faster from a server to the PS4</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5upload/releases/tag/v14.0.15</id>
-    <title>PS5Upload v14.0.15</title>
-    <link href="https://github.com/phantomptr/ps5upload/releases/tag/v14.0.15" />
-    <updated>2026-12-29T04:19:10Z</updated>
-    <category term="ps5upload" />
-    <summary>Cheats no longer stop with &quot;module 6 is not loaded&quot; (#1401)</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ns2bench/releases/tag/v0.0.49</id>
-    <title>NS2Bench v0.0.49</title>
-    <link href="https://github.com/phantomptr/ns2bench/releases/tag/v0.0.49" />
-    <updated>2026-12-28T17:44:54Z</updated>
-    <category term="ns2bench" />
-    <summary>One button that fits the moment</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/phantomptr/ps5term/releases/tag/00.001.011</id>
-    <title>PS5Term 00.001.011</title>
-    <link href="https://github.com/phantomptr/ps5term/releases/tag/00.001.011" />
-    <updated>2026-12-28T15:20:45Z</updated>
-    <category term="ps5term" />
-    <summary>run, lx, games and launch can start on firmware 14.23, 14.40 and 14.42</summary>
   </entry>
   <entry>
     <id>https://phantomptr.com/blog/ps4-in-a-day</id>
